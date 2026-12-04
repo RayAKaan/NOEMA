@@ -1,0 +1,223 @@
+{
+  "mypy": {
+    "adapters/hf_hooks.py": {
+      "no-any-return": 2,
+      "no-untyped-call": 21
+    },
+    "api/app.py": {
+      "assignment": 1,
+      "attr-defined": 1
+    },
+    "core/checkpoint/lifecycle.py": {
+      "call-overload": 1
+    },
+    "core/continuation.py": {
+      "union-attr": 9
+    },
+    "core/decision/providers/deterministic_v2.py": {
+      "arg-type": 2,
+      "assignment": 1
+    },
+    "core/decision/providers/laya_http.py": {
+      "union-attr": 2
+    },
+    "core/runtime/transparency.py": {
+      "arg-type": 1,
+      "no-any-return": 1
+    }
+  },
+  "ruff": {
+    "experiments/check_reproducibility.py": {
+      "B905": 1
+    },
+    "experiments/lab/b11_isolation.py": {
+      "B023": 2,
+      "F841": 3
+    },
+    "experiments/lab/b2_cache_correctness.py": {
+      "B905": 3,
+      "SIM102": 1
+    },
+    "experiments/lab/exp10_nnsight_verify.py": {
+      "B007": 1,
+      "E402": 2,
+      "E501": 1,
+      "I001": 1
+    },
+    "experiments/lab/exp10b_adapter_alignment.py": {
+      "E402": 2
+    },
+    "experiments/lab/exp1_intervention_surfaces.py": {
+      "B905": 1,
+      "I001": 1
+    },
+    "experiments/lab/exp2_branch_contracts.py": {
+      "E402": 3,
+      "E702": 2,
+      "F401": 1,
+      "I001": 1
+    },
+    "experiments/lab/exp3_dynamic_and_reliability.py": {
+      "B007": 1,
+      "B905": 2,
+      "E402": 1,
+      "E702": 3,
+      "E731": 2,
+      "F841": 2,
+      "I001": 1
+    },
+    "experiments/lab/exp4_qwen_reliability.py": {
+      "B905": 2,
+      "E402": 1,
+      "E741": 1
+    },
+    "experiments/lab/exp5_safe_envelope.py": {
+      "E402": 1
+    },
+    "experiments/lab/exp5b_guardrail.py": {
+      "E402": 1
+    },
+    "experiments/lab/exp5c_guardrail_thresholds.py": {
+      "SIM115": 1
+    },
+    "experiments/lab/exp6_attention_span_audit.py": {
+      "B905": 1,
+      "E402": 1
+    },
+    "experiments/lab/exp7_decoding_sensitivity.py": {
+      "B905": 2,
+      "E402": 1,
+      "I001": 1,
+      "RUF010": 1
+    },
+    "experiments/lab/exp7b_sampled_dose_response.py": {
+      "B905": 1,
+      "E402": 1,
+      "I001": 1
+    },
+    "experiments/lab/exp8_composition_and_fanout.py": {
+      "E402": 1,
+      "E731": 1
+    },
+    "experiments/lab/exp9_cross_contamination.py": {
+      "E402": 1,
+      "F541": 1
+    },
+    "experiments/lab/generation_core.py": {
+      "I001": 1
+    },
+    "experiments/lab/hooks.py": {
+      "B905": 1,
+      "RUF005": 1
+    },
+    "experiments/lab/qwen_probe.py": {
+      "I001": 1
+    },
+    "experiments/lab/smoke.py": {
+      "I001": 1
+    },
+    "experiments/laya/ablate.py": {
+      "I001": 1,
+      "UP035": 1
+    },
+    "experiments/laya/analyse.py": {
+      "B007": 1,
+      "RUF010": 1,
+      "UP035": 1
+    },
+    "experiments/laya/build_dataset_independent.py": {
+      "B007": 1,
+      "E501": 4,
+      "UP035": 1
+    },
+    "experiments/laya/compare_providers.py": {
+      "F401": 4,
+      "UP035": 1
+    },
+    "experiments/laya/derive_lexicon.py": {
+      "E501": 1,
+      "SIM905": 1,
+      "UP035": 1
+    },
+    "experiments/laya/dev_diagnostics.py": {
+      "I001": 1,
+      "RUF005": 1,
+      "UP035": 1
+    },
+    "experiments/laya/evaluation.py": {
+      "BLE001": 1,
+      "I001": 1,
+      "UP035": 1
+    },
+    "experiments/laya/hybrid.py": {
+      "BLE001": 2,
+      "RUF005": 2,
+      "SIM105": 1,
+      "UP035": 1,
+      "UP037": 1
+    },
+    "experiments/laya/manifest.py": {
+      "UP035": 1
+    },
+    "experiments/laya/measure_service.py": {
+      "BLE001": 4,
+      "F401": 1,
+      "UP035": 1
+    },
+    "experiments/laya/result_schema.py": {
+      "B007": 1,
+      "RUF021": 1,
+      "UP035": 1
+    },
+    "experiments/laya/stub_service.py": {
+      "B904": 1,
+      "BLE001": 1,
+      "I001": 1,
+      "RUF100": 1,
+      "UP035": 1
+    },
+    "experiments/laya/verify_host.py": {
+      "BLE001": 1,
+      "F401": 1,
+      "RUF005": 1,
+      "UP035": 1
+    },
+    "experiments/laya/verify_preflight.py": {
+      "BLE001": 2,
+      "F401": 3,
+      "UP035": 1
+    },
+    "experiments/phase092_stages.py": {
+      "F401": 3,
+      "F841": 1,
+      "I001": 1,
+      "RUF100": 1,
+      "SIM105": 1
+    },
+    "experiments/phase100_interventions.py": {
+      "B007": 1,
+      "B905": 2,
+      "F401": 3
+    },
+    "experiments/phase120_token_continuation.py": {
+      "B905": 3,
+      "UP017": 1
+    },
+    "experiments/real_runtime_harness.py": {
+      "F401": 2,
+      "I001": 1,
+      "UP017": 1
+    },
+    "experiments/run_phase092.py": {
+      "UP017": 1
+    },
+    "experiments/run_phase100.py": {
+      "UP017": 1
+    },
+    "experiments/stage3_frontend.py": {
+      "F401": 1,
+      "F841": 1,
+      "UP017": 1
+    }
+  }
+}

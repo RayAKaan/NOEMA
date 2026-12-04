@@ -1,0 +1,2274 @@
+/* NOEMA application stylesheet.
+ *
+ * Structure, in order: shell · rail · top bar · notices · workspace modes ·
+ * chat · composer · controls · inspector · graph canvas · explore · graph view ·
+ * compare · responsive.
+ *
+ * Two rules with teeth, inherited from the design direction:
+ *  1. Chat is calm and familiar; the graph workspace is where the interface is allowed to be
+ *     expressive. The type scale and density reflect that asymmetry on purpose.
+ *  2. Nothing decorative encodes data. If a size, warmth or position varies, it is because a
+ *     measured value varies — the classes here only present what layout.js computed.
+ */
+
+/* =========================================================== shell */
+
+.shell {
+  display: grid;
+  grid-template-columns: var(--rail-w, 72px) 6px minmax(0, 1fr);
+  height: 100vh;
+  height: 100dvh;
+  background:
+    radial-gradient(ellipse 900px 600px at 58% 8%, rgba(80, 46, 34, 0.06), transparent 70%),
+    var(--bg);
+}
+
+.shell-main {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+}
+
+.workspace {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 6px var(--dock-w, 306px);
+  gap: 0;
+  border-top: 1px solid var(--line-soft);
+}
+
+.workspace-main {
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  border-right: 1px solid var(--line-soft);
+}
+
+.workspace-main--wide { border-right: 0; }
+
+.workspace-side {
+  min-width: 0;
+  min-height: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.workspace--explore { grid-template-columns: minmax(0, 1fr); }
+.workspace--graph { grid-template-columns: minmax(0, 1fr) 6px var(--dock-w, 292px); }
+
+/* =========================================================== rail */
+
+.rail {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 18px 0 14px;
+  border-right: 1px solid var(--line-soft);
+  background: linear-gradient(180deg, rgba(20, 18, 16, 0.5), transparent 40%);
+}
+
+.rail-mark {
+  font-family: var(--serif);
+  font-size: var(--fs-title);
+  line-height: 1;
+  letter-spacing: -1.6px;
+  color: var(--text);
+  margin-bottom: 30px;
+  user-select: none;
+}
+.rail-mark span { color: var(--vermilion); }
+
+.rail-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+/* 44x52: the whole rail button clears the 44px touch minimum, and the icon + label pair still
+   fits without shrinking the label. */
+.rail-btn {
+  position: relative;
+  width: 56px;
+  min-height: 52px;
+  display: grid;
+  place-items: center;
+  align-content: center;
+  gap: 3px;
+  padding: 6px 0;
+  border-radius: 7px;
+  color: var(--text-ghost);
+  transition: color 0.16s var(--ease), background 0.16s var(--ease);
+}
+.rail-btn svg { display: block; }
+.rail-btn:hover { color: var(--text-muted); background: rgba(255, 255, 255, 0.025); }
+.rail-btn.is-active { color: var(--text); background: rgba(232, 85, 47, 0.07); }
+/* Focus must be visible on the rail: it is the only way to change mode from the keyboard
+   without leaving the current view, and the default ring was clipped by the 56px column. */
+.rail-btn:focus-visible { outline-color: var(--vermilion); outline-offset: 1px; }
+.rail-btn.is-active::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 11px;
+  bottom: 11px;
+  width: 2px;
+  border-radius: 2px;
+  background: var(--vermilion);
+}
+.rail-btn-label {
+  /* The floor of the type scale. A navigation label is not decoration: at 7.5px it was below
+     the point where "COMPARE" and "CHAT" separate in greyscale. */
+  font-size: var(--fs-micro);
+  letter-spacing: 0.05em;
+  line-height: 1;
+  opacity: 0.9;
+}
+
+.rail-foot {
+  margin-top: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.rail-new {
+  width: 32px;
+  height: 32px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  color: var(--text-muted);
+  transition: border-color 0.16s var(--ease), color 0.16s var(--ease);
+}
+.rail-new:hover { border-color: var(--copper-dim); color: var(--copper); }
+
+.rail-count {
+  font-size: var(--fs-micro);
+  color: var(--text-ghost);
+  letter-spacing: 0.1em;
+}
+
+/* =========================================================== top bar */
+
+.topbar {
+  flex-shrink: 0;
+  height: 50px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 0 20px;
+  background: rgba(11, 10, 9, 0.72);
+  backdrop-filter: blur(10px);
+  /* The bar is a single row of fixed-width chips. Without this, one chip that does not fit
+     widened the document and every other region shifted with it — measured as 425 px of
+     scrollWidth in a 390 px viewport, which also moved the bottom navigator out from under
+     the thumb. The bar clips instead; chips that do not fit are hidden by the media queries
+     below rather than being allowed to push the layout. */
+  overflow: hidden;
+}
+
+.topbar-left, .topbar-right {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-width: 0;
+}
+
+.topbar-right { justify-content: flex-end; overflow: hidden; }
+.topbar-right .chip { flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+
+.topbar-brand {
+  color: var(--text);
+  letter-spacing: 0.24em;
+  font-size: var(--fs-label);
+}
+.topbar-sep { color: var(--text-ghost); }
+.topbar-crumb {
+  color: var(--text-faint);
+  font-size: var(--fs-data);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 34vw;
+}
+
+/* =========================================================== notices */
+
+/* Notices are a single-line strip between the top bar and the workspace.
+   
+   Three iterations are visible in this file's history, and the reason for the last one
+   matters:
+     1. stacked full-detail cards, absolutely positioned -> covered the conversation;
+     2. one line, still absolutely positioned -> covered the first Reality card and the
+        Explore column headings, even though it was click-through;
+     3. this: in flow, so it *pushes* the workspace down instead of sitting on top of it.
+   A notice that overlays the thing it is describing is worse than a notice that takes 32px
+   of height. */
+.notice-stack {
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 6px 20px 0;
+  z-index: 4;
+}
+.notice-stack:empty { display: none; }
+
+.notice {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.notice .notice-head { margin-bottom: 0; }
+.notice .notice-msg, .notice .notice-sub { margin: 0; }
+.notice .notice-msg { flex: 1 1 auto; min-width: 0; }
+
+.notice {
+  border: 1px solid var(--line-strong);
+  border-left-width: 2px;
+  background: rgba(14, 12, 11, 0.97);
+  padding: 7px 11px;
+  border-radius: var(--radius);
+}
+.notice--refusal { border-color: var(--refused); }
+.notice--error { border-color: var(--refused); }
+.notice--plan { border-color: var(--copper-dim); }
+
+.notice-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  color: var(--text);
+  margin-bottom: 5px;
+}
+.notice-x {
+  color: var(--text-faint);
+  font-size: var(--fs-lead);
+  line-height: 1;
+  padding: 0 3px;
+}
+.notice-x:hover { color: var(--text); }
+.notice-msg { color: var(--text-muted); margin: 0 0 3px; }
+.notice-sub { color: var(--text-ghost); margin: 0; font-size: var(--fs-label); }
+
+/* =========================================================== chat */
+
+.chat {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  flex: 1;
+}
+
+.chat-thread {
+  flex: 1;
+  min-height: 0;
+  padding: 30px 34px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.chat-empty {
+  margin: auto;
+  max-width: 480px;
+  text-align: left;
+}
+.chat-empty-title {
+  font-family: var(--serif);
+  font-size: clamp(30px, 3.4vw, 44px);
+  font-weight: 400;
+  letter-spacing: -1.1px;
+  line-height: 1.06;
+  margin: 12px 0 14px;
+  color: var(--text);
+}
+.chat-empty-body {
+  color: var(--text-muted);
+  font-size: var(--fs-data-lg);
+  line-height: 1.75;
+  margin: 0;
+  max-width: 44ch;
+}
+
+/* --- one Reality --- */
+
+.reality {
+  border: 1px solid var(--line-soft);
+  border-left: 2px solid transparent;
+  background: linear-gradient(180deg, rgba(18, 16, 14, 0.6), rgba(12, 11, 10, 0.4));
+  padding: 13px 16px 11px;
+  border-radius: var(--radius);
+  transition: border-color 0.16s var(--ease), background 0.16s var(--ease);
+  cursor: pointer;
+}
+.reality:hover { border-color: var(--line); }
+.reality.is-selected {
+  border-color: var(--line-strong);
+  border-left-color: var(--vermilion);
+  background: linear-gradient(180deg, rgba(28, 22, 19, 0.72), rgba(14, 12, 11, 0.5));
+}
+.reality.is-simulated.is-selected { border-left-color: var(--vermilion); }
+
+.reality-head {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex-wrap: wrap;
+  margin-bottom: 9px;
+}
+.reality-id {
+  color: var(--text-faint);
+  font-size: var(--fs-micro);
+  letter-spacing: 0.05em;
+  text-transform: none;
+}
+.reality-rel { color: var(--copper); font-size: var(--fs-micro); }
+.reality-turn { color: var(--text-ghost); font-size: var(--fs-micro); margin-left: auto; }
+
+.reality-steer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 9px;
+}
+.steer-tag {
+  font-size: var(--fs-label);
+  letter-spacing: 0.04em;
+  color: var(--copper);
+  border: 1px solid var(--copper-dim);
+  padding: 2px 6px;
+  border-radius: 2px;
+  text-transform: none;
+}
+.steer-tag.is-baseline {
+  color: var(--text-ghost);
+  border-color: var(--line);
+}
+
+.reality-body {
+  color: var(--text);
+  font-size: var(--fs-lead);
+  line-height: 1.66;
+  margin-bottom: 11px;
+}
+
+.reality-foot { border-top: 1px solid var(--line-soft); padding-top: 9px; }
+
+.meta-row {
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+  align-items: baseline;
+}
+.meta-pair { display: inline-flex; gap: 5px; align-items: baseline; }
+.meta-pair b {
+  color: var(--text-ghost);
+  font-size: var(--fs-micro);
+  letter-spacing: 0.1em;
+  font-weight: 400;
+}
+.meta-pair span { color: var(--text-muted); font-size: var(--fs-label); }
+
+.reality-actions {
+  display: flex;
+  gap: 6px;
+  margin-top: 9px;
+  opacity: 0;
+  transition: opacity 0.16s var(--ease);
+}
+.reality:hover .reality-actions,
+.reality.is-selected .reality-actions,
+.reality:focus-within .reality-actions { opacity: 1; }
+
+.reality-fault {
+  margin-top: 8px;
+  padding: 6px 8px;
+  border: 1px solid var(--refused-line);
+  color: var(--refused);
+  font-size: var(--fs-label);
+}
+
+/* =========================================================== composer */
+
+.composer-wrap {
+  flex-shrink: 0;
+  padding: 0 34px 16px;
+  border-top: 1px solid var(--line-soft);
+  padding-top: 12px;
+  background: linear-gradient(180deg, transparent, rgba(8, 7, 7, 0.85) 40%);
+}
+
+.composer-context {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  color: var(--copper);
+  font-size: var(--fs-label);
+  margin-bottom: 7px;
+}
+.composer-context b { color: var(--ember); font-weight: 400; }
+
+.composer {
+  border: 1px solid var(--line-strong);
+  background: var(--surface);
+  border-radius: var(--radius);
+  padding: 10px 12px 8px;
+  transition: border-color 0.16s var(--ease);
+}
+.composer:focus-within { border-color: var(--copper-dim); }
+
+.composer textarea {
+  display: block;
+  width: 100%;
+  min-height: 26px;
+  max-height: 200px;
+  resize: none;
+  border: 0;
+  outline: none;
+  background: transparent;
+  color: var(--text);
+  font-family: var(--serif);
+  font-size: var(--fs-lead);
+  line-height: 1.5;
+}
+.composer textarea::placeholder { color: var(--text-ghost); }
+
+.composer-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  border-top: 1px solid var(--line-soft);
+  padding-top: 8px;
+  margin-top: 6px;
+}
+
+.composer-opts {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  min-width: 0;
+}
+
+.toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  /* The label is the activation target for the checkbox inside it, so it carries the minimum
+     height; see the target-size block at the end of this file. */
+  min-height: 24px;
+  color: var(--text-faint);
+  font-size: var(--fs-micro);
+  letter-spacing: 0.05em;
+  cursor: pointer;
+  text-transform: none;
+}
+.toggle input { accent-color: var(--vermilion); width: 16px; height: 16px; }
+
+.primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  background: var(--vermilion);
+  /* The button is filled with vermilion, so its label contrast is measured against that fill,
+     not against the page. White on #e8552f is 3.64:1 — it failed AA. The near-black ground is
+     5.44:1 on the same fill, and it is also the more coherent choice for this palette: a filled
+     accent button with dark type reads as heat, a white-on-orange button reads as a generic
+     call-to-action. */
+  color: var(--bg);
+  border-radius: var(--radius);
+  padding: 8px 14px;
+  font-family: var(--mono);
+  font-size: var(--fs-label);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  transition: background 0.16s var(--ease), opacity 0.16s var(--ease);
+}
+.primary:hover:not(:disabled) { background: #f0623c; }
+/* Hover lightens the fill, which *reduces* the ratio; the label is re-checked there. */
+.primary:hover:not(:disabled) { color: #0b0a09; }
+.primary:disabled { opacity: 0.42; }
+
+.composer-note {
+  color: var(--text-ghost);
+  font-size: var(--fs-micro);
+  margin: 7px 2px 0;
+}
+
+.ghost {
+  border: 1px solid var(--line);
+  color: var(--text-muted);
+  border-radius: 2px;
+  padding: 4px 9px;
+  font-family: var(--mono);
+  font-size: var(--fs-micro);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  transition: border-color 0.16s var(--ease), color 0.16s var(--ease);
+}
+.ghost:hover:not(:disabled) { border-color: var(--copper-dim); color: var(--copper); }
+.ghost:disabled { opacity: 0.4; }
+
+.link {
+  color: var(--copper);
+  font-family: var(--mono);
+  font-size: var(--fs-micro);
+  letter-spacing: 0.06em;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+/* =========================================================== panels / controls */
+
+.panel {
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--line-soft);
+}
+.panel-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 12px;
+  color: var(--text-muted);
+}
+.panel-note {
+  color: var(--text-faint);
+  font-size: var(--fs-label);
+  line-height: 1.6;
+  margin: 0 0 12px;
+}
+.panel-details { border-top: 1px solid var(--line-soft); padding-top: 10px; }
+.panel-details summary {
+  color: var(--text-ghost);
+  font-size: var(--fs-micro);
+  cursor: pointer;
+  list-style: none;
+}
+.panel-details summary::-webkit-details-marker { display: none; }
+.panel-details summary::before { content: "▸ "; }
+.panel-details[open] summary::before { content: "▾ "; }
+.config-pre {
+  margin: 8px 0 0;
+  padding: 8px;
+  background: var(--bg-inset);
+  border: 1px solid var(--line-soft);
+  color: var(--text-muted);
+  font-size: var(--fs-label);
+  line-height: 1.55;
+  max-height: 220px;
+  overflow: auto;
+  white-space: pre-wrap;
+}
+
+.control { margin-bottom: 16px; }
+.control:last-of-type { margin-bottom: 8px; }
+.control-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 7px;
+}
+/* The "arbitrary direction" chip shares this row with the label and the value; without this it
+   squeezed the label to two lines at 1440px. */
+.control-row .chip { margin-left: auto; }
+.control-name { color: var(--text-muted); font-size: var(--fs-micro); }
+.control-val { color: var(--vermilion); font-size: var(--fs-label); }
+.control-hint {
+  color: var(--text-ghost);
+  font-size: var(--fs-micro);
+  line-height: 1.55;
+  margin: 6px 0 0;
+}
+
+.alpha-dial {
+  width: 100%;
+  max-width: 176px;
+  margin: 0 auto 4px;
+  display: block;
+}
+/* The dial is an operable slider (Phase 1.6.1), so it must show keyboard focus like one. The
+   ring is drawn on the SVG itself rather than on a wrapper so it follows the arc's own box. */
+.alpha-dial svg[role="slider"] { border-radius: 50%; outline: none; }
+.alpha-dial svg[role="slider"]:focus-visible {
+  outline: 1px solid var(--vermilion);
+  outline-offset: 2px;
+}
+
+.range {
+  width: 100%;
+  height: 18px;
+  appearance: none;
+  background: transparent;
+  cursor: pointer;
+}
+.range::-webkit-slider-runnable-track {
+  height: 2px;
+  background: var(--line-strong);
+}
+.range::-webkit-slider-thumb {
+  appearance: none;
+  width: 11px;
+  height: 11px;
+  margin-top: -4.5px;
+  border-radius: 50%;
+  background: var(--ember);
+  border: 1px solid #2a1c14;
+}
+.range::-moz-range-track { height: 2px; background: var(--line-strong); }
+.range::-moz-range-thumb {
+  width: 11px; height: 11px; border-radius: 50%;
+  background: var(--ember); border: 1px solid #2a1c14;
+}
+.range:disabled { opacity: 0.4; cursor: default; }
+
+.seg-row { display: flex; flex-wrap: wrap; gap: 4px; }
+.seg {
+  border: 1px solid var(--line);
+  color: var(--text-faint);
+  /* 24px minimum in both axes: WCAG 2.2 SC 2.5.8 sets 24x24 CSS px for pointer targets, and
+     at 28x20 these failed it. The glyph size is unchanged; the padding pays for the height. */
+  min-height: 24px;
+  min-width: 24px;
+  padding: 4px 7px;
+  font-family: var(--mono);
+  font-size: var(--fs-micro);
+  letter-spacing: 0.05em;
+  border-radius: 2px;
+  transition: border-color 0.14s var(--ease), color 0.14s var(--ease);
+}
+.seg:hover:not(:disabled) { color: var(--text-muted); }
+.seg.is-on { border-color: var(--copper-dim); color: var(--copper); background: rgba(201, 139, 94, 0.08); }
+.seg:disabled { opacity: 0.4; }
+
+/* =========================================================== inspector */
+
+.inspector {
+  border-top: 1px solid var(--line);
+  min-height: 0;
+}
+.inspector.is-compact {
+  border-top: 0;
+  border-left: 1px solid var(--line-soft);
+  background: rgba(10, 9, 9, 0.5);
+}
+.inspector-note {
+  color: var(--text-faint);
+  font-size: var(--fs-label);
+  line-height: 1.65;
+  padding: 0 16px 14px;
+  margin: 0;
+}
+
+.insp-section {
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--line-soft);
+}
+.insp-title {
+  color: var(--text-ghost);
+  font-size: var(--fs-micro);
+  margin: 0 0 9px;
+  letter-spacing: 0.11em;
+}
+
+.fields {
+  margin: 0;
+  display: grid;
+  gap: 6px;
+}
+.field {
+  display: grid;
+  grid-template-columns: 78px minmax(0, 1fr);
+  gap: 8px;
+  align-items: baseline;
+}
+.field dt {
+  color: var(--text-ghost);
+  font-size: var(--fs-micro);
+  letter-spacing: 0.06em;
+  text-transform: none;
+}
+.field dd {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: var(--fs-label);
+  overflow-wrap: anywhere;
+}
+.field dd.field-none {
+  /* "not provided" is a distinct state from an empty value, so it is styled distinctly: italic
+     and one step dimmer, never the same weight as a real reading. The dimness used to be a
+     literal #5f544c, which measured 2.69:1 — a state that matters was the least legible text in
+     the panel. Italic plus --text-faint carries the distinction at 5.48:1. */
+  color: var(--text-faint);
+  font-style: italic;
+  font-size: var(--fs-mono);
+}
+.field dd.field-text { font-family: var(--serif); font-size: var(--fs-ui); color: var(--text-muted); }
+.field-hint {
+  grid-column: 2;
+  color: var(--text-ghost);
+  font-size: var(--fs-micro);
+  margin: 1px 0 0;
+  line-height: 1.5;
+}
+
+.mask-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.mask {
+  border: 1px solid var(--line);
+  border-left: 2px solid var(--copper-dim);
+  padding: 6px 8px;
+  border-radius: 2px;
+}
+.mask-head {
+  display: flex;
+  gap: 8px;
+  color: var(--copper);
+  font-size: var(--fs-label);
+  text-transform: none;
+}
+.mask-sub { color: var(--text-faint); font-size: var(--fs-micro); margin-top: 3px; }
+/* A masked digest: a measured id, so it keeps the data face and the tertiary text step. */
+.mask-id { color: var(--text-faint); font-size: var(--fs-data); margin-top: 2px; }
+
+.nav-list { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 2px; }
+.nav-item {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  width: 100%;
+  text-align: left;
+  padding: 5px 6px;
+  border-radius: 2px;
+  color: var(--text-muted);
+  font-size: var(--fs-data);
+  transition: background 0.14s var(--ease), color 0.14s var(--ease);
+}
+.nav-item:hover { background: rgba(255, 255, 255, 0.03); color: var(--text); }
+.nav-id { margin-left: auto; color: var(--text-ghost); font-size: var(--fs-micro); }
+
+.insp-actions { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 11px; }
+
+/* =========================================================== graph canvas */
+
+.graph-canvas {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  min-height: 240px;
+  overflow: hidden;
+  background: var(--bg-inset);
+}
+.graph-canvas svg {
+  position: relative;
+  display: block;
+  width: 100%;
+  /* The SVG takes the space the bar leaves, so the measured height passed to the layout is
+     the height the drawing actually gets. */
+  flex: 1;
+  min-height: 0;
+}
+
+/* Focus states for the graph markers. The markers are SVG `<g role="button" tabindex=0>` so the
+   keyboard can reach them, but they had no visible focus at all: the browser's default outline
+   is not drawn on an SVG group, so tabbing through the graph was invisible. Measured defect
+   found in `21-inspector.png`: pressing a marker left a stray white rectangle around it — that
+   was Chromium's *interaction* ring, the only focus affordance that existed. An explicit ring
+   on the marker's own geometry replaces it, and the same ring on `:focus-visible` covers the
+   keyboard path. */
+.graph-node:focus { outline: none; }
+.graph-node:focus-visible .node-body,
+.graph-node:focus .node-body { stroke: #ffffff; stroke-width: 1.6; }
+.graph-node:focus-visible .node-halo,
+.graph-node:focus .node-halo { stroke-dasharray: 3 3; }
+
+.graph-empty {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  gap: 6px;
+  text-align: center;
+  padding: 24px;
+  pointer-events: none;
+}
+.graph-empty p { margin: 0; }
+.graph-empty p:first-child { color: var(--text-muted); }
+.graph-empty p:last-child { max-width: 40ch; font-size: var(--fs-label); line-height: 1.7; }
+
+/* The bar sits under the drawing. See GraphCanvas for why the controls are not floated over
+   the plot area. */
+.graph-bar {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 4px 12px 6px;
+  border-top: 1px solid var(--line-soft);
+}
+.graph-controls {
+  display: flex;
+  gap: 3px;
+}
+.graph-controls button {
+  width: 26px;
+  height: 26px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--line);
+  background: rgba(12, 11, 10, 0.86);
+  color: var(--text-muted);
+  font-size: var(--fs-data-lg);
+  border-radius: 2px;
+  transition: border-color 0.14s var(--ease), color 0.14s var(--ease);
+}
+.graph-controls button:hover:not(:disabled) { border-color: var(--copper-dim); color: var(--copper); }
+.graph-controls button:disabled { opacity: 0.35; }
+
+.graph-readout {
+  display: flex;
+  gap: 12px;
+  color: var(--text-muted);
+  font-size: var(--fs-micro);
+  pointer-events: none;
+}
+
+.graph-caption {
+  color: var(--text-ghost);
+  font-size: var(--fs-label);
+  line-height: 1.6;
+  margin: 0;
+  padding: 8px 12px;
+  border-top: 1px solid var(--line-soft);
+  background: rgba(9, 8, 8, 0.6);
+}
+
+/* =========================================================== style picker */
+
+.style-picker {
+  display: flex;
+  gap: 3px;
+  flex-wrap: wrap;
+}
+.style-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border: 1px solid transparent;
+  color: var(--text-faint);
+  padding: 6px 9px;
+  border-radius: 2px;
+  transition: color 0.14s var(--ease), border-color 0.14s var(--ease), background 0.14s var(--ease);
+}
+.style-btn:hover { color: var(--text-muted); border-color: var(--line); }
+.style-btn.is-on {
+  color: var(--text);
+  border-color: var(--copper-dim);
+  background: rgba(201, 139, 94, 0.08);
+}
+.style-sym { color: var(--vermilion); font-size: var(--fs-data-lg); line-height: 1; }
+.style-name { font-size: var(--fs-micro); letter-spacing: 0.07em; }
+.style-key { color: var(--text-ghost); font-size: var(--fs-micro); }
+
+.style-picker--inline { gap: 2px; }
+.style-dot {
+  /* 24px: the compact style picker in Explore's column head. It was 22px, which is under the
+     SC 2.5.8 minimum in both axes, and these are six of the densest targets in the product. */
+  width: 24px;
+  height: 24px;
+  display: grid;
+  place-items: center;
+  border: 1px solid transparent;
+  color: var(--text-ghost);
+  border-radius: 2px;
+  font-size: var(--fs-mono);
+  line-height: 1;
+}
+.style-dot:hover { color: var(--text-muted); border-color: var(--line); }
+.style-dot.is-on { color: var(--vermilion); border-color: var(--copper-dim); background: rgba(232, 85, 47, 0.08); }
+
+.sr-only {
+  position: absolute;
+  width: 1px; height: 1px;
+  padding: 0; margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* =========================================================== explore */
+
+/* Segmented control for the three panes, rendered only where the panes are exclusive. */
+.pane-switch { display: none; }
+
+.explore {
+  display: grid;
+  /* The trajectory pane gets the largest share of the row. Measured at 1440x900 the previous
+     weights gave it 391x700: a shallow drawing box for a graph that grows downward, while two
+     text columns it competes with are narrower than a single line of their own metadata. */
+  grid-template-columns: minmax(240px, 0.85fr) minmax(250px, 0.9fr) minmax(320px, 1.25fr) 268px;
+  min-height: 0;
+  flex: 1;
+}
+
+.explore-col {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  min-width: 0;
+  border-right: 1px solid var(--line-soft);
+}
+.explore-col--graph { border-right: 1px solid var(--line-soft); }
+
+.col-head {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 11px 14px;
+  border-bottom: 1px solid var(--line-soft);
+  color: var(--text-muted);
+}
+.col-count { color: var(--text-ghost); font-size: var(--fs-micro); }
+
+.col-body {
+  flex: 1;
+  min-height: 0;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.col-body--graph { padding: 0; gap: 0; }
+
+.col-body .reality { padding: 10px 12px; }
+.col-body .reality-body { font-size: var(--fs-read); }
+
+.sibling-empty {
+  padding: 14px;
+  border: 1px dashed var(--line);
+  border-radius: var(--radius);
+}
+.sibling-empty p { margin: 0 0 8px; }
+.sibling-empty p:first-child { color: var(--text-muted); }
+.sibling-empty p:last-of-type { color: var(--text-faint); font-size: var(--fs-label); line-height: 1.7; }
+.sibling-empty .ghost { margin-top: 4px; }
+
+/* =========================================================== graph view */
+
+.graphview {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  flex: 1;
+}
+
+.graphview-bar {
+  flex-shrink: 0;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 14px 18px;
+  border-bottom: 1px solid var(--line-soft);
+  flex-wrap: wrap;
+}
+.graphview-intro { min-width: 0; }
+.graphview-intro .mono { color: var(--text-muted); }
+.graphview-sub {
+  color: var(--text-ghost);
+  font-size: var(--fs-label);
+  margin: 5px 0 0;
+}
+
+.graphview-body {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 292px;
+}
+
+.graphview-stage {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  min-width: 0;
+  border-right: 1px solid var(--line-soft);
+}
+.graphview-stage .graph-canvas { flex: 1; }
+
+.graphview-foot {
+  flex-shrink: 0;
+  display: grid;
+  grid-template-columns: minmax(0, auto) minmax(0, 1fr) auto;
+  gap: 18px;
+  align-items: center;
+  padding: 10px 16px;
+  border-top: 1px solid var(--line-soft);
+}
+.graphview-style-name {
+  display: block;
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: var(--fs-lead);
+  color: var(--text);
+}
+.graphview-style-encodes { color: var(--text-ghost); font-size: var(--fs-micro); }
+.graphview-style-desc {
+  color: var(--text-faint);
+  font-size: var(--fs-label);
+  line-height: 1.6;
+  margin: 0;
+  max-width: 62ch;
+}
+.graphview-keys {
+  display: flex;
+  gap: 9px;
+  color: var(--text-ghost);
+  font-size: var(--fs-micro);
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+.graphview-side {
+  min-height: 0;
+  overflow-y: auto;
+  border-right: 0;
+}
+.graphview-sel-id {
+  color: var(--text-faint);
+  font-size: var(--fs-micro);
+  margin: 0 0 3px;
+  overflow-wrap: anywhere;
+}
+.graphview-sel-label {
+  font-family: var(--serif);
+  font-size: var(--fs-lead);
+  margin: 0 0 10px;
+  color: var(--text);
+}
+
+/* =========================================================== compare */
+
+.compare {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  flex: 1;
+}
+
+.compare-head {
+  flex-shrink: 0;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 14px 20px;
+  border-bottom: 1px solid var(--line-soft);
+}
+.compare-head .mono { color: var(--text-muted); }
+.compare-sub {
+  color: var(--text-ghost);
+  font-size: var(--fs-label);
+  line-height: 1.6;
+  margin: 5px 0 0;
+  max-width: 62ch;
+}
+.compare-controls { display: flex; gap: 6px; }
+
+.compare-pickers {
+  flex-shrink: 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  padding: 12px 20px;
+  border-bottom: 1px solid var(--line-soft);
+}
+.compare-picker { display: grid; gap: 5px; }
+.compare-picker .mono { color: var(--text-ghost); font-size: var(--fs-micro); }
+.compare-picker select {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  color: var(--text-muted);
+  padding: 7px 8px;
+  border-radius: 2px;
+  font-family: var(--mono);
+  font-size: var(--fs-label);
+  width: 100%;
+}
+.compare-picker select:focus { border-color: var(--copper-dim); outline: none; }
+
+.compare-suggest {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 20px;
+  border-bottom: 1px solid var(--line-soft);
+  flex-wrap: wrap;
+}
+.compare-suggest .mono { color: var(--text-ghost); font-size: var(--fs-micro); }
+.compare-suggest-row { display: flex; gap: 5px; flex-wrap: wrap; }
+.compare-suggest-row .chip:hover { border-color: var(--copper-dim); color: var(--copper); }
+
+.compare-body { flex: 1; min-height: 0; padding: 16px 20px 24px; }
+
+.compare-empty { max-width: 46ch; }
+.compare-empty p { margin: 0 0 8px; }
+.compare-empty p:first-child { color: var(--text-muted); }
+.compare-empty p:last-child { color: var(--text-faint); font-size: var(--fs-data); line-height: 1.7; }
+
+.compare-verdict { margin-bottom: 16px; }
+.compare-pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  margin-bottom: 12px;
+}
+.compare-pair .mono { color: var(--text-ghost); font-size: var(--fs-micro); }
+.compare-pair p { margin: 3px 0 0; color: var(--text-muted); font-size: var(--fs-mono); }
+.compare-id { color: var(--text-ghost) !important; font-size: var(--fs-micro) !important; overflow-wrap: anywhere; }
+
+.compare-flags { display: flex; gap: 6px; flex-wrap: wrap; }
+
+/* The two recorded outputs, side by side.
+ *
+ * Each column is independently scrollable and independently failing: one side's document can
+ * be missing without blanking the other. `pre-wrap` keeps the engine's own whitespace (the
+ * product's whole claim is that text is shown as recorded), and the max height keeps a long
+ * generation from pushing the structural diff below the fold. Below 900px the columns stack,
+ * because two 40%-wide prose columns are unreadable on a phone.
+ */
+.compare-outputs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-bottom: 18px;
+  align-items: start;
+}
+.compare-output {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  border: 1px solid var(--line-soft);
+  border-radius: var(--radius);
+  background: var(--bg-inset);
+}
+.compare-output-head {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  flex-wrap: wrap;
+  padding: 8px 10px 6px;
+  border-bottom: 1px solid var(--line-soft);
+}
+.compare-output-head .mono { color: var(--text-ghost); font-size: var(--fs-micro); }
+.compare-output-label { color: var(--text-muted); font-size: var(--fs-mono); }
+.compare-output-meta {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding: 5px 10px;
+  color: var(--text-faint);
+  font-size: var(--fs-micro);
+  border-bottom: 1px solid var(--line-soft);
+}
+.compare-output-text {
+  padding: 10px;
+  max-height: 40vh;
+  overflow: auto;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  tab-size: 2;
+}
+.compare-output-note {
+  margin: 0;
+  padding: 10px;
+  color: var(--text-faint);
+  font-size: var(--fs-label);
+  line-height: 1.6;
+}
+.compare-output-note.is-error { color: var(--refused); }
+
+@media (max-width: 900px) {
+  .compare-outputs { grid-template-columns: minmax(0, 1fr); }
+  .compare-output-text { max-height: none; }
+}
+
+/* Card body states. `loading`, `error` and "the run produced no text" are three different
+   facts; the card used to print one placeholder for all three. */
+.reality-body-note { color: var(--text-faint); font-size: var(--fs-label); }
+.reality-body-note.is-error { color: var(--refused); }
+.reality-body-note.is-loading { color: var(--text-ghost); }
+
+.diff-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--fs-label);
+  /* `fixed` so the three columns are apportioned rather than sized by their longest cell: with
+     `auto` layout one wrapped digest pushed the field-name column to 15 characters wide and
+     "config.resolved.fingerprint" printed as "config.resolved.finger / print". */
+  table-layout: fixed;
+}
+.diff-table th:first-child,
+.diff-table td:first-child { width: 24%; }
+.diff-table th:nth-child(2),
+.diff-table td:nth-child(2),
+.diff-table th:nth-child(3),
+.diff-table td:nth-child(3) { width: 38%; }
+.diff-table th {
+  text-align: left;
+  color: var(--text-ghost);
+  font-size: var(--fs-micro);
+  font-weight: 400;
+  letter-spacing: 0.08em;
+  border-bottom: 1px solid var(--line);
+  padding: 6px 8px;
+}
+.diff-table td {
+  border-bottom: 1px solid var(--line-soft);
+  padding: 6px 8px;
+  color: var(--text-muted);
+  vertical-align: top;
+  overflow-wrap: anywhere;
+}
+.diff-key { color: var(--copper) !important; }
+
+/* =========================================================== responsive */
+
+@media (max-width: 1320px) {
+  .workspace { grid-template-columns: minmax(0, 1fr) 6px var(--dock-w, 276px); }
+  /* Below 1320px the compact inspector is dropped (the selected Reality is still inspectable
+     in Graph), so its 268px column goes to the trajectory graph: the pane the extra width
+     actually helps. Measured before: the graph held a 391x762 column and the layout still
+     reserved a quarter of the row for a hidden panel. */
+  .explore { grid-template-columns: minmax(230px, 0.9fr) minmax(240px, 1fr) minmax(320px, 1.3fr); }
+  .explore .inspector.is-compact {
+    display: none; /* the selected Reality is still inspectable in the Graph mode */
+  }
+}
+
+@media (max-width: 1080px) {
+  .workspace--graph { grid-template-columns: minmax(0, 1fr) 6px var(--dock-w, 248px); }
+  .graphview-body { grid-template-columns: minmax(0, 1fr); }
+  .graphview-side {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    border-top: 1px solid var(--line-soft);
+    max-height: 220px;
+  }
+  .graphview-foot { grid-template-columns: 1fr auto; }
+  .graphview-style-desc { display: none; }
+}
+
+@media (max-width: 900px) {
+  /* Single column with the navigator at the bottom. `minmax(0, 1fr)` on the content row is
+     load-bearing: without the explicit 0 minimum, a child whose intrinsic height exceeded the
+     viewport stretched the row, the content slid down underneath the fixed navigator, and taps
+     on the rail landed on the graph canvas instead. Measured: the canvas overlay the bottom
+     58 px and three of the four rail buttons were unclickable on a 390x844 viewport.
+     `overflow: hidden` on the row's owner then guarantees nothing can leak past it. */
+  .shell {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr) 58px;
+    overflow: hidden;
+  }
+  .shell-main { overflow: hidden; }
+  .rail {
+    order: 2;
+    flex-direction: row;
+    justify-content: space-around;
+    align-items: center;
+    border-right: 0;
+    border-top: 1px solid var(--line);
+    padding: 0 8px;
+    background: rgba(11, 10, 9, 0.96);
+    backdrop-filter: blur(14px);
+  }
+  .rail-mark { display: none; }
+  .rail-stack { flex-direction: row; gap: 4px; }
+  .rail-btn { width: 60px; height: 46px; }
+  .rail-btn.is-active::before { left: 12px; right: 12px; top: auto; bottom: 0; width: auto; height: 2px; }
+  .rail-foot { margin-top: 0; flex-direction: row; align-items: center; gap: 8px; }
+
+  .shell-main { order: 1; min-height: 0; }
+
+  .workspace, .workspace--graph { grid-template-columns: minmax(0, 1fr); }
+  /* One column: the divider would become a six-pixel row, so the dock handle goes away. The
+     dock itself keeps its keyboard-reachable reset through the arrangement control. */
+  .resize-handle { display: none; }
+  .workspace-side {
+    display: none; /* Inspect lives in the Graph/Explore modes on small screens */
+  }
+  .workspace--chat .workspace-side,
+  .workspace--compare .workspace-side { display: none; }
+
+  .notice-stack { padding: 6px 12px 0; }
+
+  .chat-thread { padding: 18px 16px 8px; }
+  .composer-wrap { padding: 10px 16px 12px; }
+
+  /* One pane, the selected one, filling the viewport.
+     Measured defects, in order, that this replaces: (a) `minmax(0,1fr)` grid rows *squeezed*
+     the panes inside a fixed-height workspace, clipping a Reality card to a 40px sliver;
+     (b) a scrolling stack with auto rows gave every pane its height but pushed the trajectory
+     graph below two card lists.
+     Measured history: `minmax(0,1fr)` rows squeezed every pane (a Reality card clipped to a 40px
+     sliver); a scrolling stack gave every pane its height but pushed the trajectory graph below
+     two card lists, so the pane that is the point of Explore was the hardest thing to reach. The
+     segmented control above the stack fixes the second problem without reintroducing the first:
+     only the selected panel is displayed, and it owns the remaining height. */
+  .explore {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+  .explore > .explore-col { flex: 1 1 auto; min-height: 0; }
+  .explore > .explore-col:not(.is-current) { display: none; }
+  .explore[data-pane="conversation"] > .explore-col--conversation,
+  .explore[data-pane="siblings"] > .explore-col--siblings,
+  .explore[data-pane="trajectories"] > .explore-col--graph { display: flex; }
+  .explore-col { border-right: 0; border-bottom: 0; }
+  .explore-col .col-body { overflow-y: auto; max-height: none; }
+  .explore-col--graph { min-height: 0; }
+
+  /* Segmented control. Three equal targets, 44px tall so they clear the 44x44 touch minimum
+     without shrinking the label to fit; the count is a secondary, dimmer detail. */
+  .pane-switch {
+    display: flex;
+    flex: 0 0 auto;
+    gap: 2px;
+    padding: 6px 12px;
+    border-bottom: 1px solid var(--line-soft);
+    background: var(--bg-raised);
+  }
+  .pane-tab {
+    flex: 1 1 0;
+    min-width: 0;
+    display: flex;
+    /* Centred, not baseline-aligned: with one line of text in a 44px box, `baseline` pinned the
+       label to the top edge and left 20px of empty target below it. */
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    min-height: 44px;
+    padding: 6px 8px;
+    border: 1px solid transparent;
+    border-radius: 2px;
+    color: var(--text-faint);
+    transition: color 0.14s var(--ease), border-color 0.14s var(--ease),
+      background 0.14s var(--ease);
+  }
+  .pane-tab-label {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .pane-tab-count { color: var(--text-ghost); font-size: var(--fs-micro); align-self: center; }
+  .pane-tab:hover { color: var(--text-muted); background: rgba(255, 255, 255, 0.03); }
+  .pane-tab.is-on {
+    color: var(--copper);
+    border-color: var(--copper-dim);
+    background: rgba(201, 139, 94, 0.07);
+  }
+  .pane-tab.is-on .pane-tab-count { color: var(--copper-dim); }
+  .pane-tab:focus-visible { outline: 1px solid var(--vermilion); outline-offset: 1px; }
+
+  /* The graph pane has to keep a drawing box even on a short phone viewport: the caption and
+     the graph bar alone need ~60px, and the canvas needs room for a label row under the nodes. */
+  .explore[data-pane="trajectories"] .explore-col--graph .col-body { min-height: 46vh; }
+
+  /* Touch targets.
+     Measured before this block: the graph viewport buttons were 26x26, the layer/stream
+     segments 22x17, the style dots 24x24 and the notice's dismiss button 14x14 — every one of
+     them under the 24x24 (WCAG 2.2 SC 2.5.8) and 44x44 (platform guidance) minimums, on the
+     only kind of device where they are touched. They are enlarged *here* rather than globally
+     because at pointer widths the compact sizes are a deliberate density choice and the finger
+     is not the input. */
+  .graph-controls button { width: 44px; height: 44px; font-size: var(--fs-lead); }
+  .seg { min-height: 44px; min-width: 44px; padding: 0 10px; font-size: var(--fs-mono); }
+  .style-dot { width: 44px; height: 44px; font-size: var(--fs-data-lg); }
+  /* Six style buttons plus a symbol-only label: under the 44px touch floor at this width, so each
+     gets a 44x44 minimum. That only applies to the labelled picker in Graph; the compact
+     symbol-only picker in Explore's column head keeps 36px, which still clears the 24px pointer
+     minimum and fits beside the heading without wrapping through it. */
+  .style-btn { min-height: 44px; min-width: 44px; justify-content: center; padding: 6px 0; }
+  .style-dot { width: 36px; height: 36px; font-size: var(--fs-lead); }
+  .explore-col--graph .col-head { padding: 8px 12px; }
+  .notice-x { width: 44px; height: 44px; }
+  .rail-new { width: 44px; height: 44px; }
+  .reality-actions .ghost,
+  .insp-actions button,
+  .primary,
+  .ghost { min-height: 44px; }
+  .compare-picker select { min-height: 44px; }
+
+  .compare-pickers { grid-template-columns: 1fr; }
+  .compare-pair { grid-template-columns: 1fr; }
+  /* The connection chip repeats what the rail already shows and is the widest item in the
+     bar; drop it before anything else so the brand and the simulated badge always fit. */
+  .topbar-crumb { max-width: 30vw; }
+  .topbar-right .chip.ok { display: none; }
+}
+
+@media (max-width: 620px) {
+  .topbar { height: 46px; padding: 0 12px; gap: 8px; }
+  .topbar-sep { display: none; }
+  .topbar-crumb { max-width: 34vw; font-size: var(--fs-label); }
+  .topbar-right { gap: 6px; }
+  .topbar-right .chip { font-size: var(--fs-micro); padding: 2px 4px; letter-spacing: 0.05em; }
+  .topbar-right .chip:not(.sim):not(.ok):not(.refused) { display: none; }
+  .chat-empty-title { font-size: var(--fs-display); }
+  .reality-body { font-size: var(--fs-read); }
+  .graphview-bar { padding: 10px 12px; }
+  .style-btn { padding: 5px 6px; }
+  .style-name { display: none; } /* symbols only; the label is in the footer + title */
+  /* No physical keyboard on a phone, so a legend of five key chords is noise that still has to
+     fit — it was clipped mid-line at 390px. The style name and what the style encodes stay. */
+  .graphview-keys { display: none; }
+  .graphview-foot { grid-template-columns: 1fr; gap: 6px; padding: 8px 12px; }
+  .graphview-keys { justify-content: flex-start; }
+  .compare-controls { flex-direction: column; }
+}
+
+/* --------------------------------------------------------------- target sizes
+ *
+ * Measured failures against WCAG 2.2 SC 2.5.8 (24x24 CSS px minimum for pointer targets):
+ * the ghost action buttons were 106x20, every layer/stream segment 28x20, the three range
+ * sliders 274x18, and the composer's checkbox 11x11. The *reason* a target is small is usually
+ * that its label is short, so the fix is padding, not size: the type scale is unchanged and the
+ * row heights grow by 4-6px.
+ *
+ * At 900px and below the same controls go to 44px (see the stacked breakpoint), because a
+ * finger needs the larger figure and a pointer does not.
+ */
+
+.ghost,
+.primary { min-height: 26px; }
+
+input[type="range"] {
+  /* The thumb is 14px; the element was 18px tall, so a press near the track edge missed. */
+  min-height: 24px;
+  cursor: pointer;
+}
+input[type="range"]:disabled { cursor: default; }
+
+.toggle input[type="checkbox"] {
+  width: 16px;
+  height: 16px;
+  accent-color: var(--vermilion);
+  cursor: pointer;
+}
+
+/* --------------------------------------------------------------------------
+ * Runtime transparency (Phase 1.1)
+ *
+ * Everything here is built from existing tokens: the palette, the mono/serif split and the
+ * spacing rhythm are unchanged. The only new rule with a point of view is `.notice--observed`,
+ * which is deliberately a *different* border tone from `.notice--plan` — the two strips sit
+ * next to each other and must not be mistaken for one another at a glance, since one is what
+ * the compiler proposed and the other is what the runtime did.
+ * -------------------------------------------------------------------------- */
+
+.rt-panel { display: grid; gap: 8px; }
+
+.rt-summary {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin: 0;
+  color: var(--text-muted);
+  font-size: var(--fs-label);
+  line-height: 1.5;
+  /* Long ids and long relation names must not push the inspector column wider than its
+     allotted track; they wrap instead. */
+  overflow-wrap: anywhere;
+}
+/* `--line-strong` is a border token: at 1.67:1 it is far below AA as text, and the browser
+   contrast test rightly flagged it. A separator is still text a reader looks at. */
+.rt-sep { color: var(--text-ghost); }
+.rt-quiet { color: var(--text-ghost); }
+.rt-warn { color: var(--warn); }
+.rt-bad { color: var(--refused); }
+
+.rt-details { border-top: 1px solid var(--line-soft); padding-top: 8px; }
+.rt-details summary {
+  color: var(--text-ghost);
+  font-size: var(--fs-micro);
+  cursor: pointer;
+  list-style: none;
+}
+.rt-details summary::-webkit-details-marker { display: none; }
+.rt-details summary::before { content: "▸ "; }
+.rt-details[open] summary::before { content: "▾ "; }
+/* Keyboard users get the same affordance as mouse users. */
+.rt-details summary:focus-visible,
+.panel-details summary:focus-visible {
+  outline: 1px solid var(--copper);
+  outline-offset: 2px;
+}
+
+.rt-details h4.insp-title { margin-top: 14px; }
+
+/* `.fields` is a single column of `.field` blocks, and it is `.field` that owns the
+   label/value split. Setting a grid on the `dl` itself put each field block into a ~80px
+   cell and wrapped every label to one character per line (measured in the first screenshot
+   of this panel). So the columns are adjusted on the field, not on the list. */
+.rt-grid .field { grid-template-columns: 96px minmax(0, 1fr); }
+@media (max-width: 520px) {
+  .rt-grid .field { grid-template-columns: 84px minmax(0, 1fr); }
+}
+
+.rt-ckpt, .rt-verify { display: grid; gap: 6px; }
+.rt-ckpt-head { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.rt-ckpt-note { margin: 0; color: var(--text-muted); font-size: var(--fs-micro); line-height: 1.55; }
+
+.rt-list { list-style: none; margin: 6px 0 0; padding: 0; display: grid; gap: 3px; }
+.rt-list li { color: var(--text-muted); font-size: var(--fs-micro); line-height: 1.55; overflow-wrap: anywhere; }
+
+.rt-verify .ghost { justify-self: start; }
+
+/* Observed vs planned: adjacent strips, different tones, both labelled in their own text. */
+.notice--observed { border-color: var(--line-strong); }
+.notice .notice-src {
+  color: var(--text-ghost);
+  font-size: var(--fs-micro);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rt-details summary::before { content: "· "; }
+  .rt-details[open] summary::before { content: "· "; }
+}
+
+/* ------------------------------------------------------------------------- *
+ * Phase 1.12 — conversations panel and deep-link notices.
+ *
+ * Same near-black/copper system as the rest of the shell: the panel is a surface, not a second
+ * application, and it inherits the rail's spacing scale so the two read as one object.
+ * ------------------------------------------------------------------------- */
+.conv-panel {
+  position: fixed;
+  left: 64px;
+  top: 0;
+  bottom: 0;
+  width: 320px;
+  z-index: 40;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 14px 12px;
+  background: var(--surface-1, #0d0c0b);
+  border-right: 1px solid var(--border-subtle, #241f1b);
+  overflow-y: auto;
+}
+
+.conv-head { display: flex; align-items: center; gap: 8px; }
+.conv-title { font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; margin: 0; flex: 1; }
+.conv-new, .conv-close {
+  background: transparent; border: 1px solid var(--border-subtle, #241f1b);
+  color: inherit; border-radius: 4px; padding: 3px 8px; cursor: pointer; font: inherit;
+}
+.conv-new:hover, .conv-close:hover { border-color: var(--copper, #b87333); color: var(--copper, #b87333); }
+.conv-filter { font-size: 12px; opacity: 0.75; }
+.conv-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 4px; }
+.conv-item {
+  display: grid; grid-template-columns: 1fr auto; gap: 4px 6px;
+  padding: 8px; border: 1px solid transparent; border-radius: 6px;
+}
+.conv-item:hover { border-color: var(--border-subtle, #241f1b); }
+.conv-item.is-active { border-color: var(--copper, #b87333); }
+.conv-item.is-hidden { opacity: 0.6; }
+.conv-open {
+  grid-column: 1; text-align: left; background: none; border: 0; color: inherit;
+  cursor: pointer; font: inherit; display: flex; flex-direction: column; gap: 2px; padding: 0;
+}
+.conv-name { font-size: 13px; line-height: 1.25; }
+.conv-meta { font-size: 11px; opacity: 0.6; }
+.conv-actions { display: flex; gap: 2px; align-items: start; }
+.conv-actions button {
+  background: none; border: 0; color: inherit; opacity: 0.55; cursor: pointer;
+  font-size: 13px; padding: 2px 4px; border-radius: 3px;
+}
+.conv-actions button:hover { opacity: 1; color: var(--copper, #b87333); }
+.conv-actions button[disabled] { opacity: 0.25; cursor: progress; }
+.conv-rename input {
+  width: 100%; background: var(--surface-2, #14110f); color: inherit;
+  border: 1px solid var(--copper, #b87333); border-radius: 4px; padding: 4px 6px; font: inherit;
+}
+.conv-empty, .conv-loading { font-size: 12px; opacity: 0.7; margin: 4px 0; }
+.conv-error, .conv-warning {
+  grid-column: 1 / -1; font-size: 11px; color: var(--danger, #d2694a); margin: 0;
+}
+
+.link-notice {
+  display: flex; align-items: center; gap: 10px;
+  padding: 6px 12px; font-size: 12px;
+  border-bottom: 1px solid var(--border-subtle, #241f1b);
+  background: var(--surface-2, #14110f);
+}
+.link-notice--unresolved, .link-notice--offline { color: var(--danger, #d2694a); }
+.link-notice--hidden { color: var(--copper, #b87333); }
+.link-notice button {
+  background: none; border: 1px solid currentColor; color: inherit;
+  border-radius: 4px; padding: 2px 8px; cursor: pointer; font: inherit;
+}
+
+@media (max-width: 720px) {
+  .conv-panel { left: 0; width: min(100%, 340px); }
+}
+
+/* ==========================================================================
+ * Phase 1.8–1.14 panels: steering provenance, shadow decisions, generation
+ * progress, fan-out, graph filters, comparison.
+ *
+ * One system, as elsewhere: surfaces are near-black, the only accent is copper, and the
+ * mono face carries every number. Nothing here introduces a second visual language for a
+ * second feature.
+ * ======================================================================== */
+.steer-panel, .shadow-panel, .fanout, .genbar, .cmp {
+  border-top: 1px solid var(--border-subtle, #241f1b);
+  padding: 12px 14px;
+}
+
+.steer-panel-head, .shadow-head, .genbar-main, .cmp-verdict {
+  display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap;
+}
+
+.steer-panel h2, .shadow-panel h2 {
+  margin: 0; font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase;
+  font-weight: 500; flex: 1;
+}
+
+.steer-card {
+  margin-top: 10px; border: 1px solid var(--border-subtle, #241f1b);
+  border-radius: 6px; padding: 10px;
+}
+.steer-card.is-exploratory { border-style: dashed; }
+.steer-card.is-measured { border-color: var(--copper, #b87333); }
+
+.steer-head { display: flex; align-items: center; gap: 8px; }
+.steer-name { font-size: 12px; margin: 0; flex: 1; }
+.steer-badge {
+  font-size: 10px; text-transform: uppercase; letter-spacing: 0.08em;
+  border: 1px solid currentColor; border-radius: 999px; padding: 1px 7px;
+  color: var(--copper, #b87333);
+}
+.steer-badge[data-source="measured_artefact"] { color: #7fb069; }
+.steer-disclosure { font-size: 12px; line-height: 1.5; opacity: 0.85; margin: 8px 0; }
+.steer-facts, .steer-measurement, .shadow-facts, .fanout-plan, .cmp-facts {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 6px 12px;
+  margin: 8px 0;
+}
+.steer-facts dt, .steer-measurement dt, .shadow-facts dt, .fanout-plan dt, .cmp-facts dt {
+  font-size: 10px; text-transform: uppercase; letter-spacing: 0.06em; opacity: 0.55;
+}
+.steer-facts dd, .steer-measurement dd, .shadow-facts dd, .fanout-plan dd, .cmp-facts dd {
+  margin: 0; font-size: 12px;
+}
+.steer-claim { font-size: 12px; margin: 6px 0 0; }
+.steer-unmeasured, .steer-footnote, .fanout-note, .shadow-off, .shadow-empty,
+.cmp-nodeltas, .genbar-tokens {
+  font-size: 11.5px; line-height: 1.5; opacity: 0.72; margin: 8px 0 0;
+}
+.steer-error, .shadow-error, .fanout-error, .genbar-error, .compare-error {
+  color: var(--danger, #d2694a); font-size: 12px; margin: 6px 0;
+}
+
+.shadow-mode { font-size: 11px; opacity: 0.7; }
+.shadow-mode[data-enabled="true"] { color: var(--copper, #b87333); opacity: 1; }
+.shadow-list { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 8px; }
+.shadow-row { border-left: 2px solid var(--border-subtle, #241f1b); padding-left: 10px; }
+.shadow-row-head { display: flex; justify-content: space-between; }
+.shadow-intent { font-size: 12px; }
+.shadow-confidence { font-size: 12px; opacity: 0.7; }
+.shadow-label { font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em;
+  color: var(--copper, #b87333); margin: 2px 0 4px; }
+.shadow-alts { list-style: none; display: flex; gap: 10px; padding: 0; margin: 4px 0 0;
+  font-size: 11px; opacity: 0.7; }
+.shadow-fallback { font-size: 11px; color: var(--danger, #d2694a); margin: 4px 0 0; }
+
+.genbar { display: grid; gap: 6px; }
+.genbar-start, .genbar-stop { font-size: 12px; }
+.genbar-state { font-size: 11px; opacity: 0.8; }
+.genbar-state[data-status="cancelling"] { color: var(--copper, #b87333); }
+.genbar-state[data-status="failed"] { color: var(--danger, #d2694a); }
+.genbar-elapsed { font-size: 11px; opacity: 0.5; margin-left: auto; }
+.genbar-events { list-style: none; margin: 4px 0 0; padding: 0; display: flex; gap: 8px;
+  font-size: 10.5px; opacity: 0.6; flex-wrap: wrap; }
+.genbar-seq { opacity: 0.5; margin-right: 3px; }
+.genbar-note { font-size: 11.5px; margin: 4px 0 0; opacity: 0.8; }
+.composer-streambar { display: grid; gap: 6px; margin-bottom: 8px; }
+.composer-streamstate { display: flex; gap: 10px; font-size: 11px; opacity: 0.8; }
+
+.fanout-body { display: grid; gap: 8px; margin-top: 8px; }
+.fanout-axes { display: flex; gap: 6px; }
+.fanout-values { display: flex; flex-wrap: wrap; gap: 8px 12px; }
+.fanout-value { display: flex; align-items: center; gap: 5px; font-size: 11.5px; }
+.fanout-budget { display: flex; align-items: center; gap: 8px; font-size: 11.5px; }
+.fanout-budget input { width: 88px; background: var(--surface-2, #14110f); color: inherit;
+  border: 1px solid var(--border-subtle, #241f1b); border-radius: 4px; padding: 3px 6px; }
+.fanout-actions { display: flex; gap: 6px; }
+.fanout-siblings { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 6px; }
+.fanout-sibling { display: flex; align-items: baseline; gap: 8px; font-size: 11.5px; }
+.fanout-sibling-meta { opacity: 0.6; flex: 1; }
+.fanout-sibling-actions { display: flex; gap: 8px; }
+.fanout-failures { list-style: none; padding: 0; margin: 4px 0; font-size: 11px;
+  color: var(--danger, #d2694a); }
+
+.graphfilters { display: grid; gap: 6px; padding: 8px 12px;
+  border-bottom: 1px solid var(--border-subtle, #241f1b); }
+.graphfilters-q { background: var(--surface-2, #14110f); color: inherit; font: inherit;
+  border: 1px solid var(--border-subtle, #241f1b); border-radius: 4px; padding: 5px 8px;
+  font-size: 12px; }
+.graphfilters-chips { display: flex; flex-wrap: wrap; gap: 5px; }
+.graphfilters-chips .chip { font-size: 10.5px; padding: 2px 8px; }
+.chip--muted { opacity: 0.65; }
+.chip.is-on { border-color: var(--copper, #b87333); color: var(--copper, #b87333); opacity: 1; }
+.graphfilters-status { display: flex; gap: 10px; font-size: 11px; opacity: 0.7; }
+.graphfilters-error { color: var(--danger, #d2694a); }
+.graphfilters-matches { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap;
+  gap: 10px; font-size: 11px; }
+.graphfilters-meta { opacity: 0.55; margin-left: 4px; }
+.graphfilters-hidden { color: var(--copper, #b87333); margin-left: 4px; }
+
+.cmp { display: grid; gap: 10px; }
+.cmp-explanation { font-size: 13px; line-height: 1.5; margin: 0; }
+.cmp-incomparable { font-size: 12px; line-height: 1.5; color: var(--danger, #d2694a);
+  border-left: 2px solid currentColor; padding-left: 8px; margin: 6px 0 0; }
+.cmp-text { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 8px; }
+.cmp-side { border: 1px solid var(--border-subtle, #241f1b); border-radius: 5px; padding: 6px 8px; }
+.cmp-side header { font-size: 10px; text-transform: uppercase; letter-spacing: 0.06em;
+  opacity: 0.55; margin-bottom: 4px; }
+.cmp-side--a { border-color: rgba(184, 115, 51, 0.5); }
+.cmp-side--b { border-color: rgba(127, 176, 105, 0.5); }
+.cmp-pre { margin: 0; font-family: var(--mono, monospace); font-size: 11.5px;
+  white-space: pre-wrap; word-break: break-word; max-height: 180px; overflow: auto; }
+.cmp-delta-group { margin-top: 8px; }
+.cmp-delta-group h3 { font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.08em;
+  margin: 0; color: var(--copper, #b87333); }
+.cmp-delta-note { margin: 2px 0 4px; }
+.cmp-table { width: 100%; border-collapse: collapse; font-size: 11.5px; }
+.cmp-table th, .cmp-table td { text-align: left; padding: 3px 6px;
+  border-bottom: 1px solid var(--border-subtle, #241f1b); vertical-align: top; }
+.cmp-table th { font-weight: 400; opacity: 0.7; }
+.cmp-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+
+.link-notice { /* deep-link notices from Phase 1.12 */ }
+
+/* ---------------------------------------------------------------- selection bar
+   Fixed above the highlight, and deliberately small: it must not move the text the user is
+   deciding about. One accent, a one-pixel border, no floating-card shadow. */
+.selection-bar {
+  position: fixed;
+  z-index: 40;
+  width: 372px;
+  padding: var(--s2) var(--s3) var(--s3);
+  background: var(--bg-raised);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+}
+.selection-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s2);
+}
+.selection-state {
+  font-family: var(--mono);
+  font-size: var(--fs-label);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+.selection-state.is-verified_span { color: var(--ok); }
+.selection-state.is-unaligned,
+.selection-state.is-text_mismatch,
+.selection-state.is-out_of_range,
+.selection-state.is-unverifiable { color: var(--warn); }
+.selection-close {
+  background: none;
+  border: 0;
+  color: var(--text-faint);
+  font-size: var(--fs-ui);
+  line-height: 1;
+  cursor: pointer;
+  padding: 0 2px;
+}
+.selection-close:hover { color: var(--text); }
+.selection-note {
+  margin: var(--s1) 0 var(--s2);
+  font-family: var(--sans);
+  font-size: var(--fs-ui);
+  line-height: 1.45;
+  color: var(--text-muted);
+}
+.selection-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.selection-act {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--s2);
+  width: 100%;
+  padding: 5px 8px;
+  background: none;
+  border: 1px solid transparent;
+  border-radius: var(--radius);
+  color: var(--text);
+  font-family: var(--sans);
+  font-size: var(--fs-ui);
+  text-align: left;
+  cursor: pointer;
+}
+.selection-act:hover { background: var(--bg-inset); border-color: var(--line); }
+.selection-act.is-primary { border-color: var(--vermilion-dim); }
+.selection-act.is-primary:hover { border-color: var(--vermilion); }
+.selection-act.is-quiet {
+  color: var(--text-faint);
+  cursor: default;
+  justify-content: flex-start;
+  gap: var(--s2);
+}
+.selection-act-note {
+  font-family: var(--mono);
+  font-size: var(--fs-label);
+  color: var(--text-faint);
+  white-space: nowrap;
+}
+
+/* =========================================================== resizable regions */
+
+/* The handle column is 6px of grid, so it is always exactly where the divider is drawn: no
+   absolute positioning, no measuring, and nothing to get out of sync when a pane changes size. */
+.resize-handle {
+  position: relative;
+  cursor: col-resize;
+  background: transparent;
+  border-left: 1px solid var(--line-soft);
+  touch-action: none;
+}
+.resize-handle::after {
+  content: "";
+  position: absolute;
+  inset: 0 -3px;
+}
+.resize-handle:hover,
+.resize-handle:focus-visible { background: var(--bg-raised); border-left-color: var(--line-strong); }
+.resize-handle:focus-visible { outline: 1px solid var(--copper); outline-offset: -1px; }
+
+/* =========================================================== arrangements */
+
+.arrangement { display: flex; align-items: center; gap: 2px; }
+.arrangement-btn {
+  padding: 3px 8px;
+  background: none;
+  border: 1px solid transparent;
+  border-radius: var(--radius);
+  color: var(--text-muted);
+  font-family: var(--mono);
+  font-size: var(--fs-label);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+.arrangement-btn:hover { color: var(--text); border-color: var(--line); }
+.arrangement-btn.is-on { color: var(--text); border-color: var(--vermilion-dim); }
+.arrangement-btn.is-reset { color: var(--text-faint); text-transform: none; }
+
+/* =========================================================== timeline
+   One strip, no animation, no timestamps it does not have. It is a navigation control first:
+   every step is a button, focusable, and the current step is marked by aria-current as well as
+   by the accent. */
+.timeline {
+  display: flex;
+  align-items: center;
+  gap: var(--s3);
+  min-height: 38px;
+  padding: var(--s1) var(--s4);
+  border-top: 1px solid var(--line-soft);
+  background: var(--bg);
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+.timeline-label {
+  flex: none;
+  font-size: var(--fs-label);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-ghost);
+}
+.timeline-empty { font-size: var(--fs-ui); color: var(--text-faint); }
+.timeline-steps {
+  display: flex;
+  align-items: center;
+  gap: var(--s1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.timeline-step { display: flex; align-items: center; gap: var(--s1); }
+.timeline-node {
+  display: flex;
+  align-items: baseline;
+  gap: var(--s2);
+  padding: 3px 7px;
+  background: none;
+  border: 1px solid var(--line-soft);
+  border-radius: var(--radius);
+  color: var(--text-muted);
+  cursor: pointer;
+  white-space: nowrap;
+}
+.timeline-node:hover { border-color: var(--line-strong); color: var(--text); }
+.timeline-node.is-current { border-color: var(--vermilion-dim); color: var(--text); }
+.timeline-index { font-size: var(--fs-micro); color: var(--text-ghost); }
+.timeline-id { font-size: var(--fs-data); }
+.timeline-rel { font-size: var(--fs-micro); color: var(--text-faint); text-transform: uppercase; }
+.timeline-fork { font-size: var(--fs-data); color: var(--copper); }
+.timeline-state { font-size: var(--fs-micro); color: var(--warn); text-transform: uppercase; }
+.timeline-link {
+  display: block;
+  width: 10px;
+  height: 1px;
+  background: var(--line);
+}
+.timeline-warn { font-size: var(--fs-label); color: var(--warn); }
+
+/* =========================================================== inspector tabs
+   Seven sections, one visible at a time. The tab strip is a single row that scrolls rather than
+   wraps: a wrapped strip changes the height of the panel when you switch tabs, which makes the
+   content jump under the pointer. */
+.insp-tabs {
+  display: flex;
+  gap: 1px;
+  padding: 0 var(--s3);
+  border-bottom: 1px solid var(--line-soft);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.insp-tabs::-webkit-scrollbar { display: none; }
+.insp-tab {
+  flex: none;
+  padding: var(--s2) var(--s2) 6px;
+  background: none;
+  border: 0;
+  border-bottom: 1px solid transparent;
+  color: var(--text-faint);
+  font-family: var(--mono);
+  font-size: var(--fs-label);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+.insp-tab:hover { color: var(--text-muted); }
+.insp-tab.is-on {
+  color: var(--text);
+  border-bottom-color: var(--vermilion);
+}
+.insp-tab:focus-visible { outline: 1px solid var(--copper); outline-offset: -2px; }
+.insp-body { display: flex; flex-direction: column; }
+.insp-section[hidden] { display: none; }
+
+/* =========================================================== comparison panes
+   Each output scrolls on its own; the sync toggle keeps them at the same fraction. A fixed max
+   height rather than a percentage, so the panes do not resize when the diff table below them
+   changes length. */
+.compare-sync {
+  grid-column: 1 / -1;
+  display: flex;
+  justify-content: flex-end;
+}
+.compare-sync .chip { cursor: pointer; }
+.compare-output-text {
+  max-height: 42vh;
+  overflow-y: auto;
+  overflow-wrap: anywhere;
+}
+
+/* =========================================================== keyboard reference */
+.help-scrim {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(6, 5, 4, 0.72);
+}
+.help-panel {
+  width: min(560px, calc(100vw - 32px));
+  max-height: 80vh;
+  overflow-y: auto;
+  padding: var(--s4);
+  background: var(--bg-raised);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+}
+.help-head { display: flex; align-items: baseline; justify-content: space-between; }
+.help-head h2 { margin: 0; font-size: var(--fs-lead); letter-spacing: 0.08em; text-transform: uppercase; }
+.help-list { margin: var(--s3) 0 0; }
+.help-row {
+  display: grid;
+  grid-template-columns: minmax(120px, auto) minmax(0, 1fr);
+  gap: var(--s3);
+  padding: var(--s1) 0;
+  border-bottom: 1px solid var(--line-soft);
+}
+.help-row dt { font-size: var(--fs-data); color: var(--copper); }
+.help-row dd { margin: 0; font-size: var(--fs-ui); color: var(--text-muted); }
+.help-note { margin: var(--s3) 0 0; font-size: var(--fs-ui); color: var(--text-faint); }
+
+.dock-toggle { display: none; }
+
+/* =========================================================== compact arrangement (<= 760px)
+   Not a shrunken desktop: the rail becomes a horizontal strip, the dock becomes a sheet that is
+   either up or down, and the writing canvas keeps the whole width. The desktop layout above
+   this breakpoint is untouched — every rule here is inside the media query. */
+@media (max-width: 760px) {
+  .shell {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto minmax(0, 1fr);
+  }
+  .rail {
+    flex-direction: row;
+    align-items: center;
+    gap: var(--s2);
+    height: 46px;
+    padding: 0 var(--s3);
+    border-right: 0;
+    border-bottom: 1px solid var(--line-soft);
+    background: none;
+    overflow-x: auto;
+    overflow-y: hidden;
+  }
+  .rail-mark { margin: 0 var(--s2) 0 0; font-size: 18px; }
+  .rail-stack, .rail-foot { flex-direction: row; gap: 4px; }
+  .rail-foot { margin-left: auto; }
+  .rail-btn-label { display: none; }
+  .resize-handle { display: none; }
+  .workspace, .workspace--graph { grid-template-columns: minmax(0, 1fr); }
+  .workspace-side {
+    position: fixed;
+    inset: 46px 0 0;
+    z-index: 30;
+    background: var(--bg);
+    border-left: 0;
+  }
+  .shell[data-dock="closed"] .workspace-side { display: none; }
+  .dock-toggle { display: inline-flex; }
+  .topbar { flex-wrap: wrap; row-gap: 4px; }
+  .selection-bar { left: 12px !important; width: calc(100vw - 24px); }
+}
+
+/* =========================================================== manuscript
+   The document is the surface in COMPOSE: serif prose at a readable measure, one continuous
+   flow, and a thin authorship rule per segment rather than a card around each one. */
+.compose {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  min-width: 0;
+  min-height: 0;
+  width: 100%;
+}
+.manuscript {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  min-width: 0;
+}
+.ms-head {
+  display: flex;
+  align-items: center;
+  gap: var(--s3);
+  padding: var(--s3) var(--s5) var(--s2);
+  border-bottom: 1px solid var(--line-soft);
+}
+.ms-title {
+  flex: 1;
+  min-width: 0;
+  background: none;
+  border: 0;
+  color: var(--text);
+  font-family: var(--serif);
+  font-size: var(--fs-lead);
+  padding: 2px 0;
+}
+.ms-title:focus-visible { outline: 1px solid var(--copper); outline-offset: 3px; }
+.ms-meta { font-size: var(--fs-label); color: var(--text-faint); }
+.ms-export { font-size: var(--fs-label); color: var(--copper); text-decoration: none; }
+.ms-export:hover { text-decoration: underline; }
+
+.ms-body {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: var(--s5) var(--s5) var(--s7);
+}
+.ms-seg {
+  max-width: 68ch;
+  margin: 0 auto var(--s5);
+  padding-left: var(--s3);
+  border-left: 1px solid transparent;
+}
+.ms-seg--generated { border-left-color: var(--vermilion-dim); }
+.ms-seg--edited { border-left-color: var(--copper-dim); }
+.ms-seg--user { border-left-color: var(--line); }
+.ms-text {
+  outline: none;
+  color: var(--text);
+  line-height: var(--lh-body);
+}
+.ms-text:focus-visible { outline: 1px solid var(--line-strong); outline-offset: 6px; }
+.ms-text:empty::before { content: "…"; color: var(--text-ghost); }
+.ms-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--s2);
+  margin-top: 6px;
+}
+.ms-marker {
+  display: inline-flex;
+  gap: var(--s2);
+  font-size: var(--fs-label);
+  letter-spacing: 0.04em;
+  color: var(--text-faint);
+}
+.ms-kind { text-transform: uppercase; color: var(--text-muted); }
+.ms-marker.is-edited .ms-kind { color: var(--copper); }
+.ms-span { color: var(--text-ghost); }
+.ms-limit {
+  font-size: var(--fs-label);
+  color: var(--text-ghost);
+  flex: 1 1 240px;
+}
+.ms-remove {
+  background: none;
+  border: 0;
+  padding: 0;
+  font-size: var(--fs-label);
+  color: var(--text-ghost);
+  cursor: pointer;
+  opacity: 0;
+}
+.ms-seg:hover .ms-remove,
+.ms-seg:focus-within .ms-remove { opacity: 1; }
+.ms-remove:hover { color: var(--refused); }
+.ms-remove:focus-visible { opacity: 1; outline: 1px solid var(--copper); }
+.ms-note { padding: var(--s4) var(--s5); font-size: var(--fs-ui); color: var(--text-muted); }
+.ms-note.is-error { color: var(--refused); }
+.ms-empty {
+  max-width: 62ch;
+  margin: var(--s7) auto;
+  text-align: left;
+}
+.ms-empty p:first-child {
+  font-size: var(--fs-label);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--text-ghost);
+  margin-bottom: var(--s2);
+}
+.ms-empty p:last-child { font-size: var(--fs-ui); line-height: 1.6; color: var(--text-muted); }
+
+.compose-prompt {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s2);
+  padding: var(--s3) var(--s5) var(--s4);
+  border-top: 1px solid var(--line-soft);
+  background: var(--bg);
+}
+.compose-label {
+  font-size: var(--fs-label);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-ghost);
+}
+.compose-input {
+  width: 100%;
+  resize: vertical;
+  min-height: 52px;
+  padding: var(--s2) var(--s3);
+  background: var(--bg-inset);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  color: var(--text);
+  font-family: var(--sans);
+  font-size: var(--fs-ui);
+  line-height: 1.5;
+}
+.compose-input:focus-visible { outline: 1px solid var(--copper); }
+.compose-actions { display: flex; flex-wrap: wrap; gap: var(--s2); }
+.compose-actions .is-on { border-color: var(--vermilion-dim); color: var(--text); }
+
+/* =========================================================== decision gate
+   A preview surface. It sits inside the shadow panel because it is the same subsystem, but it
+   is visually a step apart: the log records, this asks. */
+.gate {
+  margin: var(--s3) 0;
+  padding: var(--s3);
+  border: 1px solid var(--line-soft);
+  border-radius: var(--radius);
+  background: var(--bg-inset);
+}
+.gate-head { display: flex; align-items: baseline; justify-content: space-between; gap: var(--s2); }
+.gate-head h3 { margin: 0; font-size: var(--fs-label); letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-muted); }
+.gate-facts {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 2px var(--s3);
+  margin: var(--s2) 0;
+  font-size: var(--fs-data);
+}
+.gate-facts dt { color: var(--text-ghost); }
+.gate-facts dd { margin: 0; color: var(--text-muted); overflow-wrap: anywhere; }
+.gate-label { display: block; margin-top: var(--s2); font-size: var(--fs-label); color: var(--text-ghost); text-transform: uppercase; letter-spacing: 0.06em; }
+.gate-input {
+  width: 100%;
+  margin-top: 2px;
+  padding: 4px 6px;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  color: var(--text);
+  font-family: var(--sans);
+  font-size: var(--fs-ui);
+}
+.gate-input:focus-visible { outline: 1px solid var(--copper); }
+.gate-actions { display: flex; align-items: baseline; gap: var(--s2); flex-wrap: wrap; margin-top: var(--s2); }
+.gate-note { font-size: var(--fs-label); color: var(--text-ghost); margin: 2px 0; }
+.gate-note.is-error { color: var(--refused); }
+.gate-outcome {
+  margin-top: var(--s2);
+  padding-top: var(--s2);
+  border-top: 1px solid var(--line-soft);
+}
+.gate-line { display: flex; flex-wrap: wrap; gap: var(--s2); font-size: var(--fs-data); color: var(--text-muted); }
+.gate-key { color: var(--text-ghost); }
+.gate-verdict { color: var(--copper); text-transform: uppercase; }
+.gate-outcome[data-actionable="true"] .gate-verdict { color: var(--ok); }
+.gate-label-line { font-size: var(--fs-ui); margin: var(--s1) 0; color: var(--text-muted); }
+.gate-reasons { margin: var(--s1) 0; padding-left: var(--s4); font-size: var(--fs-label); color: var(--text-faint); }

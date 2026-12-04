@@ -1,0 +1,357 @@
+{
+  "gpt2::float32": {
+    "model_id": "gpt2",
+    "dtype": "float32",
+    "loaded": true,
+    "capabilities": {
+      "family": "gpt2",
+      "layer_count": 12,
+      "hidden_size": 768,
+      "heads": 12,
+      "vocab_size": 50257,
+      "supported_streams": [
+        "attn_out",
+        "logits",
+        "mlp_out",
+        "resid_post",
+        "resid_pre"
+      ],
+      "attn_stream_semantics": "unavailable"
+    },
+    "logit_scale": 129.86834716796875,
+    "direction_scale": 129.86834716796875,
+    "cache_vs_recompute": {
+      "max_logit_delta": 6.103515625e-05,
+      "per_step_delta": [
+        0.0,
+        4.57763671875e-05,
+        3.0517578125e-05,
+        4.57763671875e-05,
+        6.103515625e-05,
+        4.57763671875e-05
+      ],
+      "tokens_identical": true,
+      "tokens_cached": [
+        262,
+        3139,
+        286,
+        262,
+        4141,
+        2066
+      ],
+      "tokens_recomputed": [
+        262,
+        3139,
+        286,
+        262,
+        4141,
+        2066
+      ],
+      "cache_length": 5,
+      "cache_length_expected": 5
+    },
+    "intervention": {
+      "layer": 6,
+      "alpha": 4.0,
+      "max_abs_error": 4.0699727833271027e-05,
+      "delta_norm_min": 3.999999523162842,
+      "delta_norm_max": 4.000000476837158,
+      "positions": 5
+    },
+    "cross_dtype": {
+      "from_precision": "float32",
+      "to_precision": "bfloat16",
+      "refused": true,
+      "detail": "CacheInvalidated: refusing to restore a checkpoint across precisions"
+    },
+    "flip_rate": {
+      "flips": 0,
+      "steps": 30,
+      "flip_rate": 0.0,
+      "independent_divergences": 0,
+      "independent_divergence_rate": 0.0,
+      "per_prompt": {
+        "The capital of France is": {
+          "flips": 0,
+          "steps": 6,
+          "independent_divergences": 0,
+          "cascading_differences": 0,
+          "first_divergence_step": null,
+          "margin_at_first_divergence": null,
+          "margins_recomputed": [
+            0.5678,
+            1.6215,
+            3.8709,
+            0.3325,
+            0.963,
+            1.3152
+          ]
+        },
+        "In 1969, the first humans wa": {
+          "flips": 0,
+          "steps": 6,
+          "independent_divergences": 0,
+          "cascading_differences": 0,
+          "first_divergence_step": null,
+          "margin_at_first_divergence": null,
+          "margins_recomputed": [
+            0.8399,
+            0.4506,
+            0.5071,
+            8.0498,
+            0.0729,
+            1.1789
+          ]
+        },
+        "def fibonacci(n):\n    if n <": {
+          "flips": 0,
+          "steps": 6,
+          "independent_divergences": 0,
+          "cascading_differences": 0,
+          "first_divergence_step": null,
+          "margin_at_first_divergence": null,
+          "margins_recomputed": [
+            0.1502,
+            0.3587,
+            2.9592,
+            0.4875,
+            0.0035,
+            2.1686
+          ]
+        },
+        "The three largest cities in ": {
+          "flips": 0,
+          "steps": 6,
+          "independent_divergences": 0,
+          "cascading_differences": 0,
+          "first_divergence_step": null,
+          "margin_at_first_divergence": null,
+          "margins_recomputed": [
+            0.4181,
+            0.7844,
+            0.5439,
+            0.7287,
+            2.8814,
+            1.7954
+          ]
+        },
+        "Once upon a time there was a": {
+          "flips": 0,
+          "steps": 6,
+          "independent_divergences": 0,
+          "cascading_differences": 0,
+          "first_divergence_step": null,
+          "margin_at_first_divergence": null,
+          "margins_recomputed": [
+            0.1325,
+            0.6314,
+            0.6564,
+            1.0114,
+            0.0108,
+            0.9617
+          ]
+        }
+      },
+      "resolution": 4.798030204256065e-07,
+      "small_margin_steps": 0,
+      "small_margin_flips": 0,
+      "small_margin_flip_rate": null,
+      "large_margin_steps": 30,
+      "large_margin_flips": 0,
+      "large_margin_flip_rate": 0.0,
+      "flips_confined_to_unresolvable_margins": true
+    },
+    "verdict": {
+      "dtype_eps": 5.960464477539063e-08,
+      "cache_bound": 2.6814767788638543e-05,
+      "cache_within_bound": true,
+      "cache_tokens_identical": true,
+      "cache_length_correct": true,
+      "intervention_within_bound": true,
+      "cross_dtype_refused": true,
+      "argmax_flip_rate": 0.0,
+      "all": true
+    }
+  },
+  "Qwen/Qwen2.5-0.5B-Instruct::bfloat16": {
+    "model_id": "Qwen/Qwen2.5-0.5B-Instruct",
+    "dtype": "bfloat16",
+    "loaded": true,
+    "capabilities": {
+      "family": "qwen2",
+      "layer_count": 24,
+      "hidden_size": 896,
+      "heads": 14,
+      "vocab_size": 151936,
+      "supported_streams": [
+        "logits",
+        "mlp_out",
+        "resid_post",
+        "resid_pre"
+      ],
+      "attn_stream_semantics": "unavailable"
+    },
+    "logit_scale": 17.125,
+    "direction_scale": 17.125,
+    "cache_vs_recompute": {
+      "max_logit_delta": 0.3125,
+      "per_step_delta": [
+        0.0,
+        0.21875,
+        0.3125,
+        0.1796875,
+        0.1875,
+        0.1875
+      ],
+      "tokens_identical": true,
+      "tokens_cached": [
+        12095,
+        13,
+        1084,
+        374,
+        279,
+        7772
+      ],
+      "tokens_recomputed": [
+        12095,
+        13,
+        1084,
+        374,
+        279,
+        7772
+      ],
+      "cache_length": 5,
+      "cache_length_expected": 5
+    },
+    "intervention": {
+      "layer": 6,
+      "alpha": 4.0,
+      "max_abs_error": 0.17578125,
+      "delta_norm_min": 3.9924800395965576,
+      "delta_norm_max": 4.002028465270996,
+      "positions": 5
+    },
+    "cross_dtype": {
+      "from_precision": "bfloat16",
+      "to_precision": "float32",
+      "refused": true,
+      "detail": "CacheInvalidated: refusing to restore a checkpoint across precisions"
+    },
+    "flip_rate": {
+      "flips": 2,
+      "steps": 30,
+      "flip_rate": 0.06666666666666667,
+      "independent_divergences": 1,
+      "independent_divergence_rate": 0.2,
+      "per_prompt": {
+        "The capital of France is": {
+          "flips": 0,
+          "steps": 6,
+          "independent_divergences": 0,
+          "cascading_differences": 0,
+          "first_divergence_step": null,
+          "margin_at_first_divergence": null,
+          "margins_recomputed": [
+            0.875,
+            0.75,
+            0.25,
+            1.625,
+            0.625,
+            0.5
+          ]
+        },
+        "In 1969, the first humans wa": {
+          "flips": 2,
+          "steps": 6,
+          "independent_divergences": 1,
+          "cascading_differences": 1,
+          "first_divergence_step": 4,
+          "margin_at_first_divergence": 0.0,
+          "margins_recomputed": [
+            0.625,
+            0.5,
+            0.0625,
+            1.75,
+            0.0,
+            3.75
+          ]
+        },
+        "def fibonacci(n):\n    if n <": {
+          "flips": 0,
+          "steps": 6,
+          "independent_divergences": 0,
+          "cascading_differences": 0,
+          "first_divergence_step": null,
+          "margin_at_first_divergence": null,
+          "margins_recomputed": [
+            4.625,
+            7.25,
+            0.625,
+            4.0,
+            4.0,
+            8.375
+          ]
+        },
+        "The three largest cities in ": {
+          "flips": 0,
+          "steps": 6,
+          "independent_divergences": 0,
+          "cascading_differences": 0,
+          "first_divergence_step": null,
+          "margin_at_first_divergence": null,
+          "margins_recomputed": [
+            1.125,
+            5.375,
+            4.25,
+            3.875,
+            5.625,
+            7.5625
+          ]
+        },
+        "Once upon a time there was a": {
+          "flips": 0,
+          "steps": 6,
+          "independent_divergences": 0,
+          "cascading_differences": 0,
+          "first_divergence_step": null,
+          "margin_at_first_divergence": null,
+          "margins_recomputed": [
+            0.375,
+            1.25,
+            1.4375,
+            1.125,
+            7.25,
+            1.375
+          ]
+        }
+      },
+      "resolution": 0.03271484375,
+      "small_margin_steps": 1,
+      "small_margin_flips": 1,
+      "small_margin_flip_rate": 1.0,
+      "large_margin_steps": 28,
+      "large_margin_flips": 0,
+      "large_margin_flip_rate": 0.0,
+      "flips_confined_to_unresolvable_margins": true
+    },
+    "verdict": {
+      "dtype_eps": 0.00390625,
+      "cache_bound": 0.3277149362903275,
+      "cache_within_bound": true,
+      "cache_tokens_identical": true,
+      "cache_length_correct": true,
+      "intervention_within_bound": true,
+      "cross_dtype_refused": true,
+      "argmax_flip_rate": 0.06666666666666667,
+      "all": true
+    }
+  },
+  "summary": {
+    "seconds": 57.58,
+    "models_measured": [
+      "gpt2::float32",
+      "Qwen/Qwen2.5-0.5B-Instruct::bfloat16"
+    ],
+    "all_passed": true
+  }
+}

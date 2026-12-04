@@ -1,0 +1,162 @@
+{
+  "checks": [
+    {
+      "name": "server reports the hf adapter",
+      "ok": true,
+      "status": "ok",
+      "simulated": false,
+      "adapter": "hf_hooks",
+      "model": "gpt2",
+      "model_revision": "main",
+      "precision": "float32",
+      "engine": "cpu"
+    },
+    {
+      "name": "server reports simulated = false",
+      "ok": true
+    },
+    {
+      "name": "UI shows a 'real' badge",
+      "ok": true
+    },
+    {
+      "name": "UI does not claim 'simulated'",
+      "ok": true
+    },
+    {
+      "name": "layer buttons match supported_layers",
+      "ok": true,
+      "buttons": 12,
+      "supported": 12
+    },
+    {
+      "name": "a reality card rendered",
+      "ok": true,
+      "cards": 1
+    },
+    {
+      "name": "the graph the server returns matches the card the UI drew",
+      "ok": true,
+      "nodes": 1,
+      "cards": 1,
+      "conv": "conv-ekxifjfk"
+    },
+    {
+      "name": "card token count equals the server's gen_tokens",
+      "ok": true,
+      "node_tokens": 12
+    },
+    {
+      "name": "card cache mode equals the server's cache_mode",
+      "ok": true,
+      "node_cache": "none"
+    },
+    {
+      "name": "inspector labels the run as real",
+      "ok": true
+    },
+    {
+      "name": "no fabricated GPU time on a CPU run",
+      "ok": true
+    },
+    {
+      "name": "a branch produced a second card",
+      "ok": true,
+      "cards": 2
+    },
+    {
+      "name": "the branch is recorded server-side with a parent",
+      "ok": true,
+      "nodes": 2
+    }
+  ],
+  "page_errors": [],
+  "console_errors": [],
+  "health": {
+    "status": "ok",
+    "simulated": false,
+    "adapter": "hf_hooks",
+    "model": "gpt2",
+    "model_revision": "main",
+    "precision": "float32",
+    "engine": "cpu"
+  },
+  "badge": {
+    "shows_real": true,
+    "shows_simulated": false
+  },
+  "capabilities": {
+    "model_id": "gpt2",
+    "family": "gpt2",
+    "simulated": false,
+    "alpha_envelope": [
+      -64,
+      64
+    ],
+    "supported_layers": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "checkpoint_kinds": [
+      "hidden",
+      "metadata_only"
+    ]
+  },
+  "first_card": "r_17951106416402fde3da85c\nROOT\nPAUSED\nGUARDRAIL\nTURN 0\n\u03b1 0.60 \u00b7 L1 \u00b7 resid_pre \u00b7 tok 5\u201317\n the capital of the French Republic, and the capital of the\nCACHE\nnone\nTOKENS\n12\nCONFIG\n2171c988\nFINGERPRINT\nf6c0ffa1\nREPLAY\nunavailable\nFORK FROM HERE\nINSPECT",
+  "conversation_id": "conv-ekxifjfk",
+  "graph_nodes": 1,
+  "inspector_excerpt": "no\nCHAT\nEXPLORE\nGRAPH\nCOMPARE\n1\nNOEMA\n/\nconv-ekxifjfk\n\u00b7\ngpt2 continuation\nGPT2 \u00b7 FLOAT32 \u00b7 GREEDY\nREAL MODEL\nHF_HOOKS\nRECOMPUTE FROM 0 \u00b7 64 TOK\nDIGEST 4322FE3B\n\nRebuilt from the start: this change affects text you already had, so the earlier output is regenerated rather than reused.\n\nfresh_root \u00b7 64 tokens to rebuild\n\nr_17951106416402fde3da85c\nROOT\nPAUSED\nGUARDRAIL\nTURN 0\n\u03b1 0.60 \u00b7 L1 \u00b7 resid_pre \u00b7 tok 5\u201317\n the capital of the French Republic, and the capital of the\nCACHE\nnone\nTOKENS\n12\nCONFIG\n2171c988\nFINGERPRINT\nf6c0ffa1\nREPLAY\nunavailable\nFORK FROM HERE\nINSPECT\ncontinue conversation\n\u0391 0.60 \u00b7 L1\nGENERATE\n\nPriced before it runs: the compiler's decision appears above the thread, and a refusal is shown instead of an output.\n\nCONTROL SURFACE\nSTRENGTH \u0391\n0.60\n0.60\nALPHA\n\nmeasured envelope -64 \u2026 64. At \u03b1 0 the request is a plain baseline.\n\nLAYER\nL0\nL1\nL2\nL3\nL4\nL5\nL6\nL7\nL8\nL9\nL10\nL11\nSTREAM\nMANDATORY\nattn_out\nlogits\nmlp_out\nresid_post\nresid_pre\nREPETITION GUARD\n0.40\n\ntoken-id repetition only. Not a quality check and not evidence a control worked.\n\nMAX NEW TOKENS\n24\nWHAT WILL BE SENT\nINSPECTOR\nREAL\nIDENTITY\nreality\nr_17951106416402fde3da85c\nparent\nnot provided\n\nroot Reality: no parent\n\nrelation\nroot\nstate\npaused\nstop reason\nguardrail\nMODEL\nid\ngpt2\nfamily\ngpt2\nrevision\nmain\nprecision\nfloat32\nweights\nsha256:15fa26d95e37156c12da0e9920d3fd11\ntokenizer\nsha256:5e4da8ba30f9c37729f48968ba183638\ntok revision\nmain\nCONFIGURATION\nconfig hash\nsha256:2171c988f9bdff633bb3cd2182fef876244f76d71799c76",
+  "branch": {
+    "cards_after": 2,
+    "branched": true
+  },
+  "graph_after": {
+    "conversation_id": "conv-ekxifjfk",
+    "nodes": [
+      {
+        "id": "r_17951106416402fde3da85c",
+        "label": "gpt2 continuation",
+        "state": "paused",
+        "turn_index": 0,
+        "relation": "root",
+        "config_hash": "sha256:2171c988f9bdff633bb3cd2182fef876244f76d71799c7688583f77b73eee4f2",
+        "cache_mode": "none",
+        "gen_tokens": 12,
+        "parent_ids": [],
+        "simulated": false
+      },
+      {
+        "id": "r_17951106493890a65bf9c22",
+        "label": "gpt2 continuation",
+        "state": "paused",
+        "turn_index": 1,
+        "relation": "fork",
+        "config_hash": "sha256:2171c988f9bdff633bb3cd2182fef876244f76d71799c7688583f77b73eee4f2",
+        "cache_mode": "recomputed",
+        "gen_tokens": 15,
+        "parent_ids": [
+          "r_17951106416402fde3da85c"
+        ],
+        "simulated": false
+      }
+    ],
+    "edges": [
+      {
+        "from": "r_17951106416402fde3da85c",
+        "to": "r_17951106493890a65bf9c22",
+        "kind": "fork"
+      }
+    ]
+  },
+  "ok": true
+}

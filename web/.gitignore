@@ -1,0 +1,7 @@
+# Frontend build output is generated, not committed.
+#
+# Patterns here are relative to this directory (`web/`), so they read `dist/`, not `web/dist/`.
+# `web/index.html` will not render without `dist/`, and that is deliberate: `static_server.py`
+# answers 503 with the build command instead of serving a blank page, and the browser suite
+# asserts that. Run `npm --prefix web ci && npm --prefix web run build:single` first.
+dist/

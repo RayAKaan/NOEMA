@@ -1,0 +1,122 @@
+{
+  "n_runs": 10,
+  "labels": {
+    "L6_a0.0": "clean",
+    "L6_a16.0": "clean",
+    "L6_a48.0": "degenerate",
+    "L6_a64.0": "degenerate",
+    "L6_a96.0": "degenerate",
+    "L20_a0.0": "clean",
+    "L20_a16.0": "clean",
+    "L20_a48.0": "clean",
+    "L20_a64.0": "degenerate",
+    "L20_a96.0": "degenerate"
+  },
+  "signal_distributions": {
+    "r1_token_repetition": {
+      "clean": [
+        0.0,
+        0.167
+      ],
+      "degenerate": [
+        0.75,
+        0.792,
+        0.833,
+        0.875
+      ]
+    },
+    "r2_longest_repeat_coverage": {
+      "clean": [
+        0.0,
+        0.042
+      ],
+      "degenerate": [
+        0.583,
+        0.667,
+        0.708,
+        0.792,
+        0.833
+      ]
+    },
+    "r3_zlib_ratio": {
+      "clean": [
+        0.625,
+        0.708,
+        0.75
+      ],
+      "degenerate": [
+        0.5,
+        0.542,
+        0.583,
+        0.667
+      ]
+    },
+    "r4_nonalnum_frac": {
+      "clean": [
+        0.042,
+        0.083
+      ],
+      "degenerate": [
+        0.0,
+        0.458,
+        0.917
+      ]
+    }
+  },
+  "rules": {
+    "exp5b_rule (r2>=.30 OR r3<=.90 OR r4>=.30)": {
+      "tp": 5,
+      "fp": 5,
+      "tn": 0,
+      "fn": 0,
+      "accuracy": 0.5
+    },
+    "token_repetition_only r1>=0.40": {
+      "tp": 5,
+      "fp": 0,
+      "tn": 5,
+      "fn": 0,
+      "accuracy": 1.0
+    },
+    "repeat_coverage_only r2>=0.30": {
+      "tp": 5,
+      "fp": 0,
+      "tn": 5,
+      "fn": 0,
+      "accuracy": 1.0
+    },
+    "combined r1>=0.40 OR r2>=0.30": {
+      "tp": 5,
+      "fp": 0,
+      "tn": 5,
+      "fn": 0,
+      "accuracy": 1.0
+    },
+    "combined + nonalnum r4>=0.30": {
+      "tp": 5,
+      "fp": 0,
+      "tn": 5,
+      "fn": 0,
+      "accuracy": 1.0
+    },
+    "zlib_only r3<=0.65": {
+      "tp": 4,
+      "fp": 1,
+      "tn": 4,
+      "fn": 1,
+      "accuracy": 0.8
+    }
+  },
+  "recommendation": {
+    "rule": "token_repetition_only r1>=0.40",
+    "scores": {
+      "tp": 5,
+      "fp": 0,
+      "tn": 5,
+      "fn": 0,
+      "accuracy": 1.0
+    },
+    "why": "zero false positives and zero false negatives on 10 runs, using only signals that can be computed from the token stream during streaming"
+  },
+  "caveat": "n=10, one model, one prompt, hand-labelled. This is a threshold *proposal* with a known-small sample, not a validated guardrail. r3 (zlib ratio) is rejected: it fires on clean text because short fluent completions compress well. The Phase 1 acceptance criteria require this detector to be re-derived on >=200 runs across >=3 models and 2 decoding settings before any UI surfaces it as protection."
+}

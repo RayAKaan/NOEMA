@@ -1,0 +1,351 @@
+{
+  "a": {
+    "cache": {
+      "checkpoint_id": null,
+      "from_token": null,
+      "mode": "none"
+    },
+    "config_hash": "sha256:6d1a291395634e18f5665466ffe3f9982d9384620045ab239441f54de531c1e6",
+    "content": {
+      "attention_mask_digest": "sha256:d17f25ecfbcc7857f7bebea469308be0",
+      "position_ids_digest": "sha256:6484c68c0c85987f9beb3db42175c469",
+      "prompt_ids_digest": "sha256:dd4fa294e2cf3c6645d04ae50e9ed387",
+      "prompt_token_ids": [
+        464,
+        3139,
+        286,
+        4881,
+        318
+      ],
+      "text": " the capital of the French Republic, and the capital",
+      "token_ids": [
+        262,
+        3139,
+        286,
+        262,
+        4141,
+        2066,
+        11,
+        290,
+        262,
+        3139
+      ]
+    },
+    "conversation_id": "phase092f",
+    "cost": {
+      "decode_ms_per_token": 65.2785,
+      "gen_tokens": 10,
+      "gpu_ms": null,
+      "prefill_ms": 217.9758,
+      "prompt_tokens": 5,
+      "ttft_ms": null,
+      "usd": null
+    },
+    "fault": null,
+    "fork_at_token": null,
+    "gen_tokens": 10,
+    "label": "gpt2 continuation",
+    "model": {
+      "family": "gpt2",
+      "id": "gpt2",
+      "precision": "float32",
+      "revision": "main",
+      "simulated": false,
+      "tokenizer_hash": "sha256:5e4da8ba30f9c37729f48968ba183638",
+      "weight_hash": "sha256:15fa26d95e37156c12da0e9920d3fd11"
+    },
+    "parent_ids": [],
+    "prompt_len": 5,
+    "reality_id": "r_1795260704644c2a7f83285",
+    "relation_type": "root",
+    "resolved_fingerprint": "sha256:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "resolved_masks": [],
+    "runtime": {
+      "adapter": "hf_hooks",
+      "engine": "cpu",
+      "version": "float32"
+    },
+    "state": "completed",
+    "steps": [
+      {
+        "alpha": null,
+        "guardrail": null,
+        "margin": 0.567772,
+        "step": 0,
+        "top1": 262
+      },
+      {
+        "alpha": null,
+        "guardrail": null,
+        "margin": 1.621521,
+        "step": 1,
+        "top1": 3139
+      },
+      {
+        "alpha": null,
+        "guardrail": null,
+        "margin": 3.870914,
+        "step": 2,
+        "top1": 286
+      },
+      {
+        "alpha": null,
+        "guardrail": null,
+        "margin": 0.332466,
+        "step": 3,
+        "top1": 262
+      },
+      {
+        "alpha": null,
+        "guardrail": null,
+        "margin": 0.963028,
+        "step": 4,
+        "top1": 4141
+      },
+      {
+        "alpha": null,
+        "guardrail": null,
+        "margin": 1.315208,
+        "step": 5,
+        "top1": 2066
+      },
+      {
+        "alpha": null,
+        "guardrail": null,
+        "margin": 0.007141,
+        "step": 6,
+        "top1": 11
+      },
+      {
+        "alpha": null,
+        "guardrail": null,
+        "margin": 1.045151,
+        "step": 7,
+        "top1": 290
+      },
+      {
+        "alpha": null,
+        "guardrail": null,
+        "margin": 0.719276,
+        "step": 8,
+        "top1": 262
+      },
+      {
+        "alpha": null,
+        "guardrail": null,
+        "margin": 0.571899,
+        "step": 9,
+        "top1": 3139
+      }
+    ],
+    "stop_reason": "length",
+    "turn_index": 0
+  },
+  "b": {
+    "cache": {
+      "checkpoint_id": null,
+      "from_token": null,
+      "mode": "none"
+    },
+    "config_hash": "sha256:58eb70f98c03bc98cc841e58677205841716cf9fa5325fccdb73220c39cdf6dd",
+    "content": {
+      "attention_mask_digest": "sha256:d17f25ecfbcc7857f7bebea469308be0",
+      "position_ids_digest": "sha256:6484c68c0c85987f9beb3db42175c469",
+      "prompt_ids_digest": "sha256:dd4fa294e2cf3c6645d04ae50e9ed387",
+      "prompt_token_ids": [
+        464,
+        3139,
+        286,
+        4881,
+        318
+      ],
+      "text": " the capital of the French Republic. The French Republic",
+      "token_ids": [
+        262,
+        3139,
+        286,
+        262,
+        4141,
+        2066,
+        13,
+        383,
+        4141,
+        2066
+      ]
+    },
+    "conversation_id": "phase092f",
+    "cost": {
+      "decode_ms_per_token": 56.9947,
+      "gen_tokens": 10,
+      "gpu_ms": null,
+      "prefill_ms": 166.0625,
+      "prompt_tokens": 5,
+      "ttft_ms": null,
+      "usd": null
+    },
+    "fault": null,
+    "fork_at_token": null,
+    "gen_tokens": 10,
+    "label": "gpt2 continuation",
+    "model": {
+      "family": "gpt2",
+      "id": "gpt2",
+      "precision": "float32",
+      "revision": "main",
+      "simulated": false,
+      "tokenizer_hash": "sha256:5e4da8ba30f9c37729f48968ba183638",
+      "weight_hash": "sha256:15fa26d95e37156c12da0e9920d3fd11"
+    },
+    "parent_ids": [],
+    "prompt_len": 5,
+    "reality_id": "r_1795260705298e5e39ac107",
+    "relation_type": "root",
+    "resolved_fingerprint": "sha256:c4b2f0176670b4fa9f60f8e0ac9ebab0d7b2055020a20ccd8cb9bae64fa81b25",
+    "resolved_masks": [
+      {
+        "alpha_raw": 6.0,
+        "applies_at": "every_step",
+        "intervention_id": "sha256:a0e3b7fb8f2afc3fa88bc6842e4e1a14dcd558ead67071b456103136c3d8ced8",
+        "layer": 6,
+        "stream": "resid_pre",
+        "token_range": [
+          5,
+          15
+        ]
+      }
+    ],
+    "runtime": {
+      "adapter": "hf_hooks",
+      "engine": "cpu",
+      "version": "float32"
+    },
+    "state": "completed",
+    "steps": [
+      {
+        "alpha": 6.0,
+        "guardrail": null,
+        "margin": 0.567772,
+        "step": 0,
+        "top1": 262
+      },
+      {
+        "alpha": 6.0,
+        "guardrail": null,
+        "margin": 1.673149,
+        "step": 1,
+        "top1": 3139
+      },
+      {
+        "alpha": 6.0,
+        "guardrail": null,
+        "margin": 4.020206,
+        "step": 2,
+        "top1": 286
+      },
+      {
+        "alpha": 6.0,
+        "guardrail": null,
+        "margin": 0.420746,
+        "step": 3,
+        "top1": 262
+      },
+      {
+        "alpha": 6.0,
+        "guardrail": null,
+        "margin": 1.165421,
+        "step": 4,
+        "top1": 4141
+      },
+      {
+        "alpha": 6.0,
+        "guardrail": null,
+        "margin": 1.087662,
+        "step": 5,
+        "top1": 2066
+      },
+      {
+        "alpha": 6.0,
+        "guardrail": null,
+        "margin": 0.070492,
+        "step": 6,
+        "top1": 13
+      },
+      {
+        "alpha": 6.0,
+        "guardrail": null,
+        "margin": 0.276451,
+        "step": 7,
+        "top1": 383
+      },
+      {
+        "alpha": 6.0,
+        "guardrail": null,
+        "margin": 0.019814,
+        "step": 8,
+        "top1": 4141
+      },
+      {
+        "alpha": 6.0,
+        "guardrail": null,
+        "margin": 2.515228,
+        "step": 9,
+        "top1": 2066
+      }
+    ],
+    "stop_reason": "length",
+    "turn_index": 0
+  },
+  "differing_fields_reported_by_server": [
+    "config.config_hash",
+    "config.resolved.fingerprint",
+    "config.resolved.position_masks"
+  ],
+  "first_divergence": {
+    "a": 11,
+    "b": 13,
+    "index": 6
+  },
+  "latency": {
+    "a_ms": 654.01,
+    "b_ms": 570.87
+  },
+  "mechanical": {
+    "divergence_reported_where_tokens_differ": true,
+    "ui_values_are_server_values": "every field above is read from a Reality the engine wrote; the frontend renders /api/compare verbatim"
+  },
+  "ok": true,
+  "provenance_diff": {
+    "config_hash_differs": true,
+    "masks_a": [],
+    "masks_b": [
+      {
+        "alpha_raw": 6.0,
+        "applies_at": "every_step",
+        "intervention_id": "sha256:a0e3b7fb8f2afc3fa88bc6842e4e1a14dcd558ead67071b456103136c3d8ced8",
+        "layer": 6,
+        "stream": "resid_pre",
+        "token_range": [
+          5,
+          15
+        ]
+      }
+    ],
+    "resolved_fingerprint_differs": true
+  },
+  "server_compare_payload": {
+    "a": "r_1795260704644c2a7f83285",
+    "a_replayable": "exact",
+    "b": "r_1795260705298e5e39ac107",
+    "b_replayable": "exact",
+    "differing_fields": [
+      "config.config_hash",
+      "config.resolved.fingerprint",
+      "config.resolved.position_masks"
+    ],
+    "divergence_token": 11,
+    "same_config": false,
+    "same_model": true,
+    "shared_generated_tokens": 6
+  },
+  "tokens_equal": false
+}

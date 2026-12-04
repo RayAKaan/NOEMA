@@ -1,0 +1,504 @@
+{
+  "dataset": {
+    "digest": "sha256:68f0bee30dbd43ef2a23c63919c21ae357d230b0eb17a1e49414a16dacf40a08",
+    "examples": 323,
+    "name": "interaction_intent_independent",
+    "splits": {
+      "test": 86,
+      "train": 190,
+      "val": 47
+    },
+    "version": "1.0.0"
+  },
+  "protocol": {
+    "development": [
+      "train"
+    ],
+    "disclosure": "The dev scores (train 0.9947, val 1.0000) are the saturated end of fitting on 237 rows. They are reported because they were measured, and they are not the estimate: the held-out split is.",
+    "held_out": [
+      "test"
+    ],
+    "note": "Phase 1.4.1's record on the independently authored dataset. v3 was derived and tuned on train+val only; the test split was read once, after v3 was frozen.",
+    "selection": [
+      "val"
+    ]
+  },
+  "providers": {
+    "deterministic_v1": {
+      "provider": "deterministic_v1",
+      "provider_version": "1",
+      "splits": {
+        "test": {
+          "accuracy": 0.5,
+          "acted_on_non_request": 0,
+          "by_difficulty": {
+            "adversarial": {
+              "accuracy": 0.7368,
+              "n": 19
+            },
+            "ambiguous": {
+              "accuracy": 0.25,
+              "n": 20
+            },
+            "clear": {
+              "accuracy": 0.4762,
+              "n": 21
+            },
+            "correction": {
+              "accuracy": 0.0,
+              "n": 2
+            },
+            "long": {
+              "accuracy": 0.0,
+              "n": 2
+            },
+            "multi": {
+              "accuracy": 1.0,
+              "n": 2
+            },
+            "negation": {
+              "accuracy": 0.3333,
+              "n": 3
+            },
+            "short": {
+              "accuracy": 0.2857,
+              "n": 7
+            },
+            "typo": {
+              "accuracy": 0.8,
+              "n": 5
+            },
+            "unsupported": {
+              "accuracy": 1.0,
+              "n": 5
+            }
+          },
+          "errors": 43,
+          "examples": 86,
+          "macro_f1": 0.4991,
+          "refused_a_request": 26,
+          "result_file": "experiments/laya/results/eval_deterministic_v1_test_20261128T105342Z.json",
+          "unseen_vocabulary": {
+            "accuracy": 0.527,
+            "n": 74
+          }
+        },
+        "train": {
+          "accuracy": 0.4579,
+          "acted_on_non_request": 6,
+          "by_difficulty": {
+            "adversarial": {
+              "accuracy": 0.7619,
+              "n": 21
+            },
+            "ambiguous": {
+              "accuracy": 0.3111,
+              "n": 45
+            },
+            "clear": {
+              "accuracy": 0.5091,
+              "n": 55
+            },
+            "correction": {
+              "accuracy": 0.2,
+              "n": 5
+            },
+            "long": {
+              "accuracy": 0.4444,
+              "n": 9
+            },
+            "multi": {
+              "accuracy": 0.5,
+              "n": 6
+            },
+            "negation": {
+              "accuracy": 0.4167,
+              "n": 12
+            },
+            "short": {
+              "accuracy": 0.5385,
+              "n": 26
+            },
+            "typo": {
+              "accuracy": 0.1818,
+              "n": 11
+            }
+          },
+          "errors": 103,
+          "examples": 190,
+          "macro_f1": 0.4789,
+          "refused_a_request": 67,
+          "result_file": "experiments/laya/results/eval_deterministic_v1_train_20261128T105412Z.json",
+          "unseen_vocabulary": {
+            "accuracy": 0.4591,
+            "n": 159
+          }
+        },
+        "val": {
+          "accuracy": 0.3617,
+          "acted_on_non_request": 0,
+          "by_difficulty": {
+            "ambiguous": {
+              "accuracy": 0.2727,
+              "n": 11
+            },
+            "clear": {
+              "accuracy": 0.6,
+              "n": 15
+            },
+            "correction": {
+              "accuracy": 0.0,
+              "n": 1
+            },
+            "long": {
+              "accuracy": 0.0,
+              "n": 2
+            },
+            "multi": {
+              "accuracy": 0.3333,
+              "n": 3
+            },
+            "short": {
+              "accuracy": 0.1818,
+              "n": 11
+            },
+            "typo": {
+              "accuracy": 0.5,
+              "n": 4
+            }
+          },
+          "errors": 30,
+          "examples": 47,
+          "macro_f1": 0.3019,
+          "refused_a_request": 20,
+          "result_file": "experiments/laya/results/eval_deterministic_v1_val_20261128T105412Z.json",
+          "unseen_vocabulary": {
+            "accuracy": 0.359,
+            "n": 39
+          }
+        }
+      }
+    },
+    "deterministic_v2": {
+      "provider": "deterministic",
+      "provider_version": "2",
+      "splits": {
+        "test": {
+          "accuracy": 0.7209,
+          "acted_on_non_request": 0,
+          "by_difficulty": {
+            "adversarial": {
+              "accuracy": 0.8947,
+              "n": 19
+            },
+            "ambiguous": {
+              "accuracy": 0.7,
+              "n": 20
+            },
+            "clear": {
+              "accuracy": 0.7619,
+              "n": 21
+            },
+            "correction": {
+              "accuracy": 0.0,
+              "n": 2
+            },
+            "long": {
+              "accuracy": 0.5,
+              "n": 2
+            },
+            "multi": {
+              "accuracy": 1.0,
+              "n": 2
+            },
+            "negation": {
+              "accuracy": 0.3333,
+              "n": 3
+            },
+            "short": {
+              "accuracy": 0.4286,
+              "n": 7
+            },
+            "typo": {
+              "accuracy": 0.6,
+              "n": 5
+            },
+            "unsupported": {
+              "accuracy": 1.0,
+              "n": 5
+            }
+          },
+          "errors": 24,
+          "examples": 86,
+          "macro_f1": 0.7365,
+          "refused_a_request": 6,
+          "result_file": "experiments/laya/results/eval_deterministic_test_20261128T104753Z.json",
+          "unseen_vocabulary": {
+            "accuracy": 0.7027,
+            "n": 74
+          }
+        },
+        "train": {
+          "accuracy": 0.7684,
+          "acted_on_non_request": 6,
+          "by_difficulty": {
+            "adversarial": {
+              "accuracy": 0.8095,
+              "n": 21
+            },
+            "ambiguous": {
+              "accuracy": 0.6889,
+              "n": 45
+            },
+            "clear": {
+              "accuracy": 0.8,
+              "n": 55
+            },
+            "correction": {
+              "accuracy": 0.4,
+              "n": 5
+            },
+            "long": {
+              "accuracy": 0.7778,
+              "n": 9
+            },
+            "multi": {
+              "accuracy": 0.8333,
+              "n": 6
+            },
+            "negation": {
+              "accuracy": 0.6667,
+              "n": 12
+            },
+            "short": {
+              "accuracy": 0.8846,
+              "n": 26
+            },
+            "typo": {
+              "accuracy": 0.8182,
+              "n": 11
+            }
+          },
+          "errors": 44,
+          "examples": 190,
+          "macro_f1": 0.7853,
+          "refused_a_request": 8,
+          "result_file": "experiments/laya/results/eval_deterministic_train_20261128T104752Z.json",
+          "unseen_vocabulary": {
+            "accuracy": 0.7547,
+            "n": 159
+          }
+        },
+        "val": {
+          "accuracy": 0.7447,
+          "acted_on_non_request": 0,
+          "by_difficulty": {
+            "ambiguous": {
+              "accuracy": 0.6364,
+              "n": 11
+            },
+            "clear": {
+              "accuracy": 0.8,
+              "n": 15
+            },
+            "correction": {
+              "accuracy": 1.0,
+              "n": 1
+            },
+            "long": {
+              "accuracy": 0.5,
+              "n": 2
+            },
+            "multi": {
+              "accuracy": 0.6667,
+              "n": 3
+            },
+            "short": {
+              "accuracy": 0.8182,
+              "n": 11
+            },
+            "typo": {
+              "accuracy": 0.75,
+              "n": 4
+            }
+          },
+          "errors": 12,
+          "examples": 47,
+          "macro_f1": 0.7574,
+          "refused_a_request": 5,
+          "result_file": "experiments/laya/results/eval_deterministic_val_20261128T104752Z.json",
+          "unseen_vocabulary": {
+            "accuracy": 0.7179,
+            "n": 39
+          }
+        }
+      }
+    },
+    "deterministic_v3": {
+      "provider": "deterministic",
+      "provider_version": "3",
+      "splits": {
+        "test": {
+          "accuracy": 0.8256,
+          "acted_on_non_request": 0,
+          "by_difficulty": {
+            "adversarial": {
+              "accuracy": 0.9474,
+              "n": 19
+            },
+            "ambiguous": {
+              "accuracy": 0.8,
+              "n": 20
+            },
+            "clear": {
+              "accuracy": 0.9048,
+              "n": 21
+            },
+            "correction": {
+              "accuracy": 1.0,
+              "n": 2
+            },
+            "long": {
+              "accuracy": 1.0,
+              "n": 2
+            },
+            "multi": {
+              "accuracy": 1.0,
+              "n": 2
+            },
+            "negation": {
+              "accuracy": 0.3333,
+              "n": 3
+            },
+            "short": {
+              "accuracy": 0.4286,
+              "n": 7
+            },
+            "typo": {
+              "accuracy": 0.6,
+              "n": 5
+            },
+            "unsupported": {
+              "accuracy": 1.0,
+              "n": 5
+            }
+          },
+          "errors": 15,
+          "examples": 86,
+          "macro_f1": 0.8253,
+          "refused_a_request": 6,
+          "result_file": "experiments/laya/results/eval_deterministic_test_20261128T105327Z.json",
+          "unseen_vocabulary": {
+            "accuracy": 0.8243,
+            "n": 74
+          }
+        },
+        "train": {
+          "accuracy": 0.9947,
+          "acted_on_non_request": 0,
+          "by_difficulty": {
+            "adversarial": {
+              "accuracy": 1.0,
+              "n": 21
+            },
+            "ambiguous": {
+              "accuracy": 0.9778,
+              "n": 45
+            },
+            "clear": {
+              "accuracy": 1.0,
+              "n": 55
+            },
+            "correction": {
+              "accuracy": 1.0,
+              "n": 5
+            },
+            "long": {
+              "accuracy": 1.0,
+              "n": 9
+            },
+            "multi": {
+              "accuracy": 1.0,
+              "n": 6
+            },
+            "negation": {
+              "accuracy": 1.0,
+              "n": 12
+            },
+            "short": {
+              "accuracy": 1.0,
+              "n": 26
+            },
+            "typo": {
+              "accuracy": 1.0,
+              "n": 11
+            }
+          },
+          "errors": 1,
+          "examples": 190,
+          "macro_f1": 0.993,
+          "refused_a_request": 0,
+          "result_file": "experiments/laya/results/eval_deterministic_train_20261128T105327Z.json",
+          "unseen_vocabulary": {
+            "accuracy": 1.0,
+            "n": 159
+          }
+        },
+        "val": {
+          "accuracy": 1.0,
+          "acted_on_non_request": 0,
+          "by_difficulty": {
+            "ambiguous": {
+              "accuracy": 1.0,
+              "n": 11
+            },
+            "clear": {
+              "accuracy": 1.0,
+              "n": 15
+            },
+            "correction": {
+              "accuracy": 1.0,
+              "n": 1
+            },
+            "long": {
+              "accuracy": 1.0,
+              "n": 2
+            },
+            "multi": {
+              "accuracy": 1.0,
+              "n": 3
+            },
+            "short": {
+              "accuracy": 1.0,
+              "n": 11
+            },
+            "typo": {
+              "accuracy": 1.0,
+              "n": 4
+            }
+          },
+          "errors": 0,
+          "examples": 47,
+          "macro_f1": 1.0,
+          "refused_a_request": 0,
+          "result_file": "experiments/laya/results/eval_deterministic_val_20261128T105327Z.json",
+          "unseen_vocabulary": {
+            "accuracy": 1.0,
+            "n": 39
+          }
+        }
+      }
+    }
+  },
+  "schema": "noema-baseline-manifest/1",
+  "source_digest": "sha256:bd68557feb8ab7bac62646e580cfb46c04143e0ce30f18e7f51c64ed574be48f",
+  "source_files": [
+    "core/decision/providers/deterministic.py",
+    "core/decision/providers/deterministic_v2.py",
+    "core/decision/providers/deterministic_v1.py",
+    "core/decision/lexicon.py",
+    "core/decision/lexicon_train.py",
+    "core/decision/lexicon_v3.py",
+    "core/decision/lexicon_train_v3.py"
+  ]
+}

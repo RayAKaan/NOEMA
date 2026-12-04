@@ -1,0 +1,160 @@
+{
+  "adapter": {
+    "cache_truth": {
+      "accepts_prefix_on_config_change": false,
+      "durable": false,
+      "supports_crop": true,
+      "supports_prefix_restart": true
+    },
+    "capabilities": {
+      "alpha_envelope": [
+        -64.0,
+        64.0
+      ],
+      "architecture_verified": false,
+      "attn_stream_semantics": "unavailable",
+      "batch_isolated": true,
+      "checkpoint_kinds": [
+        "hidden",
+        "metadata_only"
+      ],
+      "family": "gpt2",
+      "heads": 12,
+      "hidden_size": 768,
+      "kv_reuse_after_edit": [
+        "future_only"
+      ],
+      "layer_count": 12,
+      "model_id": "gpt2",
+      "per_sequence_interventions": true,
+      "precision": "float32",
+      "revision": "main",
+      "simulated": false,
+      "supported_kinds": [
+        "activation_steer",
+        "activation_ablate",
+        "logit_bias",
+        "sampling"
+      ],
+      "supported_layers": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "supported_streams": [
+        "attn_out",
+        "logits",
+        "mlp_out",
+        "resid_post",
+        "resid_pre"
+      ],
+      "tokenizer_revision": "main",
+      "vocab_size": 50257
+    },
+    "class": "HFHooksAdapter",
+    "is_simulated": false,
+    "model_config": {
+      "architecture_verified": false,
+      "heads": 12,
+      "hidden": 768,
+      "layers": 12,
+      "vocab": 50257
+    },
+    "tokenizer_hash": "sha256:5e4da8ba30f9c37729f48968ba183638",
+    "weight_hash": "sha256:15fa26d95e37156c12da0e9920d3fd11"
+  },
+  "elapsed_seconds": 11.46,
+  "environment": {
+    "captured_at": "2026-11-19T17:55:14.492155+00:00",
+    "cpu_count": 2,
+    "cpu_model": "Intel(R) Xeon(R) Processor @ 2.60GHz",
+    "git": {
+      "branch": "phase-0.85-real-model",
+      "dirty": true,
+      "head": "e16deb393a690bc14db7047880f0744fd098600d"
+    },
+    "gpu": {
+      "available": false,
+      "count": 0,
+      "names": []
+    },
+    "machine": "x86_64",
+    "numpy": "2.3.5",
+    "platform": "Linux-6.1.189+-x86_64-with-glibc2.41",
+    "psutil": "7.2.2",
+    "python": "3.13.18",
+    "ram_total_mb": 1982,
+    "torch": "2.15.0+cpu",
+    "torch_num_threads": 1,
+    "transformers": "5.23.0"
+  },
+  "failures": [],
+  "ok": true,
+  "params": {
+    "decoding": "greedy",
+    "device": "cpu",
+    "dtype": "float32",
+    "max_new_tokens": 10,
+    "model_id": "gpt2",
+    "prompt": "The capital of France is",
+    "revision": "main",
+    "stages": "ABCDEF"
+  },
+  "peak_rss_mb": 1044.21,
+  "phase": "0.9.2",
+  "purpose": "establish whether the NOEMA runtime and frontend are correct against actual model execution",
+  "stages": {
+    "A": {
+      "ok": true,
+      "seconds": 0.7
+    },
+    "B": {
+      "ok": true,
+      "seconds": 0.0
+    },
+    "C": {
+      "ok": true,
+      "seconds": 1.48
+    },
+    "D": {
+      "ok": true,
+      "seconds": 3.59
+    },
+    "E": {
+      "ok": true,
+      "seconds": 0.39
+    },
+    "F": {
+      "ok": true,
+      "seconds": 1.15
+    }
+  },
+  "status": "complete",
+  "weights": {
+    "files": {
+      "model.safetensors": {
+        "bytes": 548105171,
+        "sha256": "sha256:248dfc3911869ec493c76e65bf2fcf7f615828b0254c12b473182f0f81d3a707"
+      },
+      "tokenizer.json": {
+        "bytes": 1355256,
+        "sha256": "sha256:8414cab924d8b9b33013f0d221c5862f365ee9be39c5c2bfae8a5a9e970478a6"
+      },
+      "vocab.json": {
+        "bytes": 1042301,
+        "sha256": "sha256:196139668be63f3b5d6574427317ae82f612a97c5d1cdaf36ed2256dbf636783"
+      }
+    },
+    "resolved_snapshot": "607a30d783dfa663caf39e06633721c8d4cfcd7e",
+    "snapshot_dir": "/home/user/.cache/huggingface/hub/models--gpt2/snapshots/607a30d783dfa663caf39e06633721c8d4cfcd7e"
+  }
+}

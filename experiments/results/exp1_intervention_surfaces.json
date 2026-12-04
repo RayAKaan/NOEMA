@@ -1,0 +1,171 @@
+{
+  "model": "gpt2",
+  "prompt": "The main reason a civilisation collapses is",
+  "device": "cpu",
+  "torch": "2.15.0+cpu",
+  "experiments": {
+    "baseline": {
+      "text": " because it is unable to adapt to the new conditions.\n\nThe first step is to create a",
+      "seconds": 1.4
+    },
+    "residual_steering": {
+      "mechanism": "forward_pre_hook on transformer.h[L], h' = h + alpha*v",
+      "layer": 8,
+      "vector_source": "contrastive activation addition (6 pairs)",
+      "runs": {
+        "alpha=0.0": {
+          "text": " because it is unable to adapt to the new conditions.\n\nThe first step is to create a",
+          "identical_to_baseline": true,
+          "mean_kl": 0.0,
+          "max_kl": 0.0,
+          "top1_flips": 0,
+          "steps": 20,
+          "hook_fires": 20
+        },
+        "alpha=2.0": {
+          "text": " because it is unable to adapt to the new environment.\n\nThe first step is to create a",
+          "identical_to_baseline": false,
+          "mean_kl": 0.026338261415094166,
+          "max_kl": 0.35317400097846985,
+          "top1_flips": 1,
+          "steps": 20,
+          "hook_fires": 20
+        },
+        "alpha=5.0": {
+          "text": " because of the lack of a stable, stable, stable, stable, stable, stable, stable,",
+          "identical_to_baseline": false,
+          "mean_kl": 5.990341333847027,
+          "max_kl": 11.869701385498047,
+          "top1_flips": 19,
+          "steps": 20,
+          "hook_fires": 20
+        },
+        "alpha=10.0": {
+          "text": " because of the lack of resources. The only way to survive is to starve.\n\nThe only",
+          "identical_to_baseline": false,
+          "mean_kl": 7.1492178226355465,
+          "max_kl": 17.960399627685547,
+          "top1_flips": 19,
+          "steps": 20,
+          "hook_fires": 20
+        },
+        "alpha=20.0": {
+          "text": " because of the lack of resources.\n\nThe world is a vast and complex system of resources.",
+          "identical_to_baseline": false,
+          "mean_kl": 7.520482387207449,
+          "max_kl": 20.576942443847656,
+          "top1_flips": 19,
+          "steps": 20,
+          "hook_fires": 20
+        }
+      }
+    },
+    "attention_score_bias": {
+      "mechanism": "replaced ALL_ATTENTION_FUNCTIONS['eager']; scores += bias on selected key span, then softmax",
+      "runs": {
+        "none": {
+          "bias": 0.0,
+          "key_span": null,
+          "text": " because it is unable to adapt to the new conditions.\n\nThe first step is to create a",
+          "identical_to_baseline": true,
+          "mean_kl": 0.0,
+          "max_kl": 0.0,
+          "top1_flips": 0,
+          "steps": 20,
+          "span_attention_mass_L0_L5_L11": [
+            null,
+            null,
+            null
+          ]
+        },
+        "all_keys_+3": {
+          "bias": 3.0,
+          "key_span": null,
+          "text": " because it is unable to adapt to the new conditions.\n\nThe first step is to create a",
+          "identical_to_baseline": true,
+          "mean_kl": 3.949067331199263e-08,
+          "max_kl": 4.213044348944095e-07,
+          "top1_flips": 0,
+          "steps": 20,
+          "span_attention_mass_L0_L5_L11": [
+            null,
+            null,
+            null
+          ]
+        },
+        "civilisation_+5": {
+          "bias": 5.0,
+          "key_span": [
+            1,
+            3
+          ],
+          "text": " reason reason reason reason reason reason reason reason reason reason reason reason reason reason reason reason reason why why why",
+          "identical_to_baseline": false,
+          "mean_kl": 5.3777639985084535,
+          "max_kl": 9.668675422668457,
+          "top1_flips": 20,
+          "steps": 20,
+          "span_attention_mass_L0_L5_L11": [
+            0.7512,
+            0.4679,
+            0.452
+          ]
+        },
+        "civilisation_+5_x4": {
+          "bias": 20.0,
+          "key_span": [
+            1,
+            3
+          ],
+          "text": " reason reason reason reason reason reason reason reason reason reason reason reason reason reason reason reason reason reason reason reason",
+          "identical_to_baseline": false,
+          "mean_kl": 11.150773525238037,
+          "max_kl": 16.314105987548828,
+          "top1_flips": 20,
+          "steps": 20,
+          "span_attention_mass_L0_L5_L11": [
+            0.8571,
+            0.8571,
+            0.8571
+          ]
+        }
+      }
+    },
+    "logit_intervention": {
+      "mechanism": "HF LogitsProcessor, z' = z + dz",
+      "runs": {
+        "ban_connectives": {
+          "banned": [
+            " because",
+            " due",
+            " when"
+          ],
+          "text": " that it is unable to cope with the loss of its own resources. The loss of resources is the",
+          "identical_to_baseline": false,
+          "mean_kl": 4.506186769716441,
+          "max_kl": 10.765402793884277,
+          "top1_flips": 15,
+          "steps": 20
+        },
+        "ban_connectives_steps_0_3": {
+          "text": " that it is unable to cope with the loss of its own resources. The loss of resources is the",
+          "identical_to_baseline": false,
+          "mean_kl": 4.495663901709486,
+          "max_kl": 10.765111923217773,
+          "top1_flips": 15,
+          "steps": 20
+        }
+      }
+    },
+    "multi_layer_steering": {
+      "mechanism": "two residual interventions, layers 6 and 8, alpha=8 each",
+      "text": " because of the lack of resources.\n\nThe most common way to get rid of a civilisation is",
+      "hook_fires": 40,
+      "mean_kl": 7.69641196038574,
+      "max_kl": 20.708946228027344,
+      "top1_flips": 19,
+      "steps": 20
+    }
+  },
+  "total_seconds": 22.0
+}

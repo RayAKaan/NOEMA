@@ -1,0 +1,20 @@
+# LAYA decision service — exact pins for the evaluation environment.
+#
+# These are the versions actually installed and measured in Phase 1.3 on this machine
+# (Python 3.13.18, CPU only). The venv is created with --system-site-packages so the already
+# installed CPU torch is reused instead of downloading a second copy; that is why torch and
+# transformers appear here as constraints rather than as fresh installs.
+laya==0.5.6
+vegaml==0.20.1
+cryptography==50.0.2
+# [serve] extras of the pinned release. Upstream publishes ranges (fastapi>=0.110.0,
+# uvicorn>=0.27.0); these are pinned to the versions Phase 1.5 prepared and verified against, so the
+# lock is a lock. python-multipart is in the extra and is not needed: no route here takes a form.
+fastapi==0.165.0
+uvicorn==0.54.0
+# shared, not downloaded again (present in the system interpreter):
+#   torch==2.15.0+cpu
+#   transformers==5.24.1
+#   safetensors==0.8.0
+#   numpy==2.3.5
+#   huggingface_hub==2.5.0

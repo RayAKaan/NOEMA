@@ -1,0 +1,59 @@
+{
+  "_comment": [
+    "Phase 1.5 evaluation configuration: ruleset v3 first, LAYA English when v3 says `other`.",
+    "Evaluation-only. `hybrid` is not a product provider name and cannot be selected by an",
+    "environment variable (see experiments/laya/hybrid.py for why it lives here).",
+    "Usable: python3 experiments/laya/evaluation.py --provider hybrid --config experiments/laya/configs/hybrid_english.json --split test"
+  ],
+  "provider": "hybrid",
+  "description": "v3 first; LAYA english when v3 answers `other` (its largest error destination)",
+  "primary": {
+    "provider": "deterministic"
+  },
+  "secondary": {
+    "provider": "laya",
+    "base_url": "http://127.0.0.1:8731",
+    "model": "english",
+    "expected_checkpoint": "convaiinnovations/laya",
+    "expected_revision": "55cf4c4ebb4ebe31b2550e8bdf3bd21b99753851",
+    "api_key": null,
+    "timeout_s": 5.0,
+    "connect_timeout_s": 1.0,
+    "health_cache_s": 30.0
+  },
+  "defer_on": [
+    "other"
+  ],
+  "evaluation": {
+    "dataset": "interaction_intent_independent",
+    "dataset_version": "1.0.0",
+    "dataset_path": "experiments/laya/datasets/interaction_intent_independent.jsonl",
+    "manifest": "experiments/laya/manifests/baseline_independent.json",
+    "splits": {
+      "development": "val",
+      "held_out": "test",
+      "rule": "the held-out split is read once, by a run that writes a result file; development work uses val only"
+    },
+    "gate_mode": "suggest",
+    "policy": {
+      "require_route_auto": true,
+      "min_confidence": null,
+      "calibrated": false,
+      "why": "classic checkpoints report no route, so require_route_auto is inert for them; min_confidence stays null because uncalibrated probabilities cannot justify a threshold (PolicyConfig refuses one unless calibrated=True)"
+    },
+    "compare_against": [
+      "deterministic",
+      "deterministic_v2",
+      "laya"
+    ],
+    "record": [
+      "provider_version",
+      "checkpoint_revision",
+      "dataset.digest",
+      "taxonomy_digest",
+      "latency_ms",
+      "truncated",
+      "warnings"
+    ]
+  }
+}

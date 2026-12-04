@@ -1,0 +1,145 @@
+{
+  "model": "gpt2",
+  "prompt": "The main reason a civilisation collapses is",
+  "layer": 8,
+  "steps": 6,
+  "scoring": "raw logits from a manual decode loop (NOT generate()['scores'])",
+  "alphas": [
+    0.0,
+    1.0,
+    2.0,
+    4.0,
+    8.0
+  ],
+  "runs": {
+    "0.0": {
+      "greedy_mean_score": -0.7602,
+      "sampled_mean": 1.6176,
+      "sampled_sd": 0.8971,
+      "sampled_values": [
+        2.3996,
+        1.6537,
+        1.3838,
+        2.6427,
+        2.382,
+        1.0585,
+        -0.1177,
+        1.5382
+      ],
+      "greedy_first_scores": [
+        2.989,
+        1.497,
+        -1.147,
+        0.549,
+        -3.56,
+        -4.889
+      ]
+    },
+    "1.0": {
+      "greedy_mean_score": -0.7548,
+      "sampled_mean": 1.7482,
+      "sampled_sd": 0.9251,
+      "sampled_values": [
+        2.3995,
+        1.67,
+        2.3774,
+        2.6556,
+        2.374,
+        1.0719,
+        -0.1098,
+        1.5472
+      ],
+      "greedy_first_scores": [
+        2.989,
+        1.489,
+        -1.129,
+        0.574,
+        -3.555,
+        -4.897
+      ]
+    },
+    "2.0": {
+      "greedy_mean_score": -0.7493,
+      "sampled_mean": 1.7546,
+      "sampled_sd": 0.9226,
+      "sampled_values": [
+        2.3989,
+        1.6857,
+        2.3836,
+        2.667,
+        2.365,
+        1.0836,
+        -0.1023,
+        1.5553
+      ],
+      "greedy_first_scores": [
+        2.989,
+        1.48,
+        -1.111,
+        0.599,
+        -3.549,
+        -4.903
+      ]
+    },
+    "4.0": {
+      "greedy_mean_score": 0.8577,
+      "sampled_mean": 1.7647,
+      "sampled_sd": 0.9174,
+      "sampled_values": [
+        2.3963,
+        1.715,
+        2.3936,
+        2.6852,
+        2.3445,
+        1.1025,
+        -0.0884,
+        1.5686
+      ],
+      "greedy_first_scores": [
+        2.989,
+        1.462,
+        3.309,
+        3.504,
+        -1.442,
+        -4.676
+      ]
+    },
+    "8.0": {
+      "greedy_mean_score": 0.8417,
+      "sampled_mean": 1.9029,
+      "sampled_sd": 0.8763,
+      "sampled_values": [
+        2.3859,
+        1.7672,
+        2.4048,
+        2.7049,
+        2.2944,
+        1.5456,
+        -0.0638,
+        2.1843
+      ],
+      "greedy_first_scores": [
+        2.989,
+        1.423,
+        3.249,
+        3.391,
+        -1.304,
+        -4.698
+      ]
+    }
+  },
+  "slopes": {
+    "greedy": 0.24014,
+    "sampled_mean": 0.02939
+  },
+  "verdict": {
+    "greedy_slope": 0.24014,
+    "sampled_slope": 0.02939,
+    "signs_agree": true,
+    "effect_size_nats_at_max_alpha": {
+      "greedy": 1.602,
+      "sampled": 0.285
+    },
+    "interpretation": "The sampled arm is the valid effect estimator: it averages over trajectories instead of reading one. Greedy is retained only as a cheap screen. Both are reported in the validation protocol, and a control is promoted only on the sampled statistic with >=8 seeds per alpha and >=20 prompts."
+  }
+}

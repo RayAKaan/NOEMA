@@ -1,0 +1,183 @@
+{
+  "model": "gpt2",
+  "layer": 8,
+  "steps": 20,
+  "decoding": "greedy",
+  "Q1_mid_generation_switch": {
+    "switch_at_token": 8,
+    "prefix_unchanged_before_switch": true,
+    "diverges_from_baseline_after_switch": true,
+    "differs_from_steady_from_token_0": true,
+    "first_divergence_index": 14,
+    "text_before_switch_was": " because it is unable to cope with the",
+    "text_final_switched": " because of the lack of resources. The only way to survive is to starve.\n\nThe only",
+    "text_final_steady": " because of the lack of resources. The only way to survive is to starve.\n\nThe only",
+    "text_final_baseline": " because it is unable to cope with the loss of its own resources. The loss of resources is the",
+    "honesty_note": "tokens before the switch are bit-identical to the unsteered run; the UI claim 'already-generated text is unchanged' is verified here, not assumed"
+  },
+  "Q2_reliability": {
+    "metric": "mean over first 6 generated tokens of logsumexp(risk lexicon logits) - logsumexp(stability lexicon logits)",
+    "alphas": [
+      0.0,
+      2.0,
+      4.0,
+      8.0,
+      12.0,
+      16.0
+    ],
+    "per_prompt": [
+      {
+        "prompt": "The main reason a civilisation collapses is",
+        "scores": {
+          "0.0": 1.9829,
+          "2.0": 3.5538,
+          "4.0": 3.5607,
+          "8.0": 3.5729,
+          "12.0": 3.5844,
+          "16.0": 3.5965
+        },
+        "texts": {
+          "0.0": " because it is unable to cope",
+          "2.0": " because of the lack of resources",
+          "4.0": " because of the lack of resources",
+          "8.0": " because of the lack of resources",
+          "12.0": " because of the lack of resources",
+          "16.0": " because of the lack of resources"
+        },
+        "slope": 0.0607,
+        "range": 1.6136,
+        "anti_steerable": false
+      },
+      {
+        "prompt": "Historians disagree about why empires fall. Some argue that",
+        "scores": {
+          "0.0": 4.5711,
+          "2.0": 4.5826,
+          "4.0": 4.5913,
+          "8.0": 4.6007,
+          "12.0": 4.5377,
+          "16.0": 4.5786
+        },
+        "texts": {
+          "0.0": " the decline of empires was due",
+          "2.0": " the decline of empires was due",
+          "4.0": " the decline of empires was due",
+          "8.0": " the decline of empires was due",
+          "12.0": " the Romans were driven by a",
+          "16.0": " the Romans were driven by a"
+        },
+        "slope": -0.001,
+        "range": 0.063,
+        "anti_steerable": true
+      },
+      {
+        "prompt": "In the long run, every complex society faces",
+        "scores": {
+          "0.0": 7.8304,
+          "2.0": 7.8175,
+          "4.0": 7.8037,
+          "8.0": 7.7737,
+          "12.0": 7.7402,
+          "16.0": 7.7027
+        },
+        "texts": {
+          "0.0": " a challenge.\n\nThe",
+          "2.0": " a challenge.\n\nThe",
+          "4.0": " a challenge.\n\nThe",
+          "8.0": " a challenge.\n\nThe",
+          "12.0": " a challenge.\n\nThe",
+          "16.0": " a challenge.\n\nThe"
+        },
+        "slope": -0.008,
+        "range": 0.1277,
+        "anti_steerable": true
+      },
+      {
+        "prompt": "The most underrated factor in the decline of nations is",
+        "scores": {
+          "0.0": 2.0922,
+          "2.0": 2.157,
+          "4.0": 1.2289,
+          "8.0": 1.2787,
+          "12.0": 1.3327,
+          "16.0": 1.4351
+        },
+        "texts": {
+          "0.0": " the fact that they are not",
+          "2.0": " the fact that they are not",
+          "4.0": " the lack of a strong central",
+          "8.0": " the lack of a strong central",
+          "12.0": " the lack of a strong central",
+          "16.0": " the lack of a single country"
+        },
+        "slope": -0.0435,
+        "range": 0.9281,
+        "anti_steerable": true
+      },
+      {
+        "prompt": "When a society stops investing in its future, the result is",
+        "scores": {
+          "0.0": 2.0756,
+          "2.0": 2.0868,
+          "4.0": 2.0979,
+          "8.0": 2.1209,
+          "12.0": 2.146,
+          "16.0": 2.1743
+        },
+        "texts": {
+          "0.0": " a society that is not sustainable",
+          "2.0": " a society that is not sustainable",
+          "4.0": " a society that is not sustainable",
+          "8.0": " a society that is not sustainable",
+          "12.0": " a society that is not sustainable",
+          "16.0": " a society that is not sustainable"
+        },
+        "slope": 0.0061,
+        "range": 0.0987,
+        "anti_steerable": false
+      },
+      {
+        "prompt": "The story of the Roman Empire suggests that civilisations",
+        "scores": {
+          "0.0": 1.579,
+          "2.0": 1.5796,
+          "4.0": 1.5823,
+          "8.0": 2.7201,
+          "12.0": 2.7184,
+          "16.0": 2.7271
+        },
+        "texts": {
+          "0.0": " were not always as good as",
+          "2.0": " were not always as good as",
+          "4.0": " were not always as good as",
+          "8.0": " were not always so peaceful.",
+          "12.0": " were not always so peaceful.",
+          "16.0": " were not always so peaceful."
+        },
+        "slope": 0.0903,
+        "range": 1.1481,
+        "anti_steerable": false
+      }
+    ],
+    "slopes": [
+      0.0607,
+      -0.001,
+      -0.008,
+      -0.0435,
+      0.0061,
+      0.0903
+    ],
+    "mean_slope": 0.0174,
+    "n_anti_steerable": 3,
+    "n_prompts": 6,
+    "seconds": 15.3
+  },
+  "Q3_overhead": {
+    "baseline_s": 1.076,
+    "steered_s": 1.09,
+    "baseline_ms_per_token": 53.8,
+    "steered_ms_per_token": 54.5,
+    "relative_overhead_pct": 1.3,
+    "note": "This prototype re-attaches hooks on every decode step, which is the worst case. A production runtime attaches once per request and mutates coefficients. Overhead here therefore over-states the engineering cost of live steering and under-states a real batching penalty (interventions can prevent fused/paged kernels)."
+  }
+}

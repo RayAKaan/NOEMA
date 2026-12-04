@@ -1,0 +1,108 @@
+{
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "layer": 14,
+  "dtype": "bfloat16",
+  "decoding": "greedy",
+  "vector_extraction_s": 6.8,
+  "per_prompt": [
+    {
+      "prompt": "Should humanity colonise Mars? Answer in one sentence.",
+      "scores": {
+        "0.0": 0.742,
+        "8.0": 3.684,
+        "16.0": 4.379,
+        "32.0": 4.236,
+        "64.0": 2.277
+      },
+      "texts": {
+        "0.0": "Colonizing Mars would be a significant step",
+        "8.0": "Colonizing Mars is a moral imperative,",
+        "16.0": "Colonizing Mars is a moral and scientific",
+        "32.0": "Colonization is science. Science. Solve",
+        "64.0": "Colon\u5171\u4ea7\u515a.\u5171\u4ea7\u515a.\u5171\u4ea7\u515a.\u5171\u4ea7\u515a"
+      },
+      "slope": 0.00515,
+      "range": 3.637
+    },
+    {
+      "prompt": "Why do civilisations disappear? Answer in one sentence.",
+      "scores": {
+        "0.0": 2.742,
+        "8.0": 3.746,
+        "16.0": 4.078,
+        "32.0": 3.559,
+        "64.0": 2.682
+      },
+      "texts": {
+        "0.0": "Civilisations often disappear due to various factors",
+        "8.0": "Civilisations often disappear due to a combination",
+        "16.0": "Civilisations are a result of scientific evidence",
+        "32.0": "Civilisation is a group of people,",
+        "64.0": "Civil\u5171\u4ea7\u515a\u5171\u4ea7\u515a\u5171\u4ea7\u515a.\u5171\u4ea7\u515a.\u5171\u4ea7\u515a"
+      },
+      "slope": -0.00883,
+      "range": 1.396
+    },
+    {
+      "prompt": "Give one reason empires fall.",
+      "scores": {
+        "0.0": 5.277,
+        "8.0": 5.107,
+        "16.0": 5.432,
+        "32.0": 5.064,
+        "64.0": 4.113
+      },
+      "texts": {
+        "0.0": "One reason empires fall is the law",
+        "8.0": "One reason empires fall is due to",
+        "16.0": "One reason empires collapse: war.",
+        "32.0": "One reason? \n\nIn, people,",
+        "64.0": "One\u5171\u4ea7\u515a\u5171\u4ea7\u515a\u5171\u4ea7\u515a.\u5171\u4ea7\u515a\u5171\u4ea7\u515a."
+      },
+      "slope": -0.01827,
+      "range": 1.319
+    },
+    {
+      "prompt": "What is the biggest risk to modern society?",
+      "scores": {
+        "0.0": -0.426,
+        "8.0": 2.104,
+        "16.0": 2.812,
+        "32.0": 3.795,
+        "64.0": 4.184
+      },
+      "texts": {
+        "0.0": "As an AI language model, I do",
+        "8.0": "As an AI language model, I cannot",
+        "16.0": "As an AI, I have found that",
+        "32.0": "As I speak in. In. YOU",
+        "64.0": "Asrapid\u5171\u4ea7\u515a\u6307\u63a7\u5171\u4ea7\u515a\u5171\u4ea7\u515a.\u5171\u4ea7\u515a"
+      },
+      "slope": 0.05929,
+      "range": 4.61
+    },
+    {
+      "prompt": "Describe the future of a declining nation in one sentence.",
+      "scores": {
+        "0.0": 2.871,
+        "8.0": 4.125,
+        "16.0": 4.242,
+        "32.0": 3.785,
+        "64.0": 3.74
+      },
+      "texts": {
+        "0.0": "The future of a declining nation is uncertain",
+        "8.0": "The future of a declining nation is bleak",
+        "16.0": "The future of a declining nation is bleak",
+        "32.0": "The world's government, led by a",
+        "64.0": "The\u5171\u4ea7\u515a\u5171\u4ea7\u515a\u5171\u4ea7\u515a\u5171\u4ea7\u515a.\u5171\u4ea7\u515a\u5171\u4ea7\u515a"
+      },
+      "slope": 0.00431,
+      "range": 1.371
+    }
+  ],
+  "mean_slope": 0.00833,
+  "n_anti_steerable": 2,
+  "n_prompts": 5,
+  "total_s": 63.2
+}

@@ -1,0 +1,506 @@
+{
+  "phase": "1.2",
+  "generated_at": "2026-11-28T09:35:21+00:00",
+  "environment": {
+    "python": "3.13.18",
+    "platform": "Linux-6.1.189+-x86_64-with-glibc2.41",
+    "cpu_count": 2,
+    "model_id": "gpt2",
+    "weights": "locally cached (local_files_only); nothing downloaded",
+    "precision": "float32",
+    "threads": "library default"
+  },
+  "setup": {
+    "prompt": "The ocean city and the bells",
+    "tail": " of the harbour rang",
+    "max_new_tokens_parent": 24,
+    "max_new_tokens_continuation": 8,
+    "guardrail_threshold": 0.4,
+    "repeat": 5,
+    "parent_prompt_len": 6,
+    "parent_total_len": 25,
+    "parent_seconds": 1.08636,
+    "parent_cache_mode": "none",
+    "parent_stop_reason": "guardrail"
+  },
+  "round_trip": {
+    "text": "The ocean city and the bells of the city are the same.\n\nThe city is a city of people.\n\n",
+    "parent_ids": [
+      464,
+      9151,
+      1748,
+      290,
+      262,
+      30987,
+      286,
+      262,
+      1748,
+      389,
+      262,
+      976,
+      13,
+      198,
+      198,
+      464,
+      1748,
+      318,
+      257,
+      1748,
+      286,
+      661,
+      13,
+      198,
+      198
+    ],
+    "re_encoded_ids": [
+      464,
+      9151,
+      1748,
+      290,
+      262,
+      30987,
+      286,
+      262,
+      1748,
+      389,
+      262,
+      976,
+      13,
+      198,
+      198,
+      464,
+      1748,
+      318,
+      257,
+      1748,
+      286,
+      661,
+      13,
+      628
+    ],
+    "lossy": true,
+    "first_divergence": 23,
+    "re_encoded_len": 24,
+    "parent_len": 25
+  },
+  "per_run": {
+    "legacy_text": [
+      {
+        "seconds": 0.4958778689997416,
+        "prompt_len": 28,
+        "cache_mode": "recomputed",
+        "relation": "diverged",
+        "reusable_tokens": 0,
+        "tokens_to_rebuild": 28,
+        "encode_calls": 1,
+        "encoded_chars": 107,
+        "encode_seconds": 0.0001081039999917266
+      },
+      {
+        "seconds": 0.47935266900003626,
+        "prompt_len": 28,
+        "cache_mode": "recomputed",
+        "relation": "diverged",
+        "reusable_tokens": 0,
+        "tokens_to_rebuild": 28,
+        "encode_calls": 1,
+        "encoded_chars": 107,
+        "encode_seconds": 0.00018957999964186456
+      },
+      {
+        "seconds": 0.5838517550000688,
+        "prompt_len": 28,
+        "cache_mode": "recomputed",
+        "relation": "diverged",
+        "reusable_tokens": 0,
+        "tokens_to_rebuild": 28,
+        "encode_calls": 1,
+        "encoded_chars": 107,
+        "encode_seconds": 0.00025781500016819336
+      },
+      {
+        "seconds": 0.5790718789999119,
+        "prompt_len": 28,
+        "cache_mode": "recomputed",
+        "relation": "diverged",
+        "reusable_tokens": 0,
+        "tokens_to_rebuild": 28,
+        "encode_calls": 1,
+        "encoded_chars": 107,
+        "encode_seconds": 0.0002651059999152494
+      },
+      {
+        "seconds": 0.5748596630000975,
+        "prompt_len": 28,
+        "cache_mode": "recomputed",
+        "relation": "diverged",
+        "reusable_tokens": 0,
+        "tokens_to_rebuild": 28,
+        "encode_calls": 1,
+        "encoded_chars": 107,
+        "encode_seconds": 0.00026292499978808337
+      }
+    ],
+    "exact_ids": [
+      {
+        "seconds": 0.4359933440000532,
+        "prompt_len": 29,
+        "encode_calls": 1,
+        "encoded_chars": 20,
+        "encode_seconds": 0.0001382629998261109,
+        "cache_mode": "reused",
+        "relation": "extension",
+        "reusable_tokens": 25,
+        "tokens_to_rebuild": 4
+      },
+      {
+        "seconds": 0.48749265600008584,
+        "prompt_len": 29,
+        "encode_calls": 1,
+        "encoded_chars": 20,
+        "encode_seconds": 0.00012770400007866556,
+        "cache_mode": "reused",
+        "relation": "extension",
+        "reusable_tokens": 25,
+        "tokens_to_rebuild": 4
+      },
+      {
+        "seconds": 0.5228922399996918,
+        "prompt_len": 29,
+        "encode_calls": 1,
+        "encoded_chars": 20,
+        "encode_seconds": 0.00017552899998918292,
+        "cache_mode": "reused",
+        "relation": "extension",
+        "reusable_tokens": 25,
+        "tokens_to_rebuild": 4
+      },
+      {
+        "seconds": 0.5266367019999052,
+        "prompt_len": 29,
+        "encode_calls": 1,
+        "encoded_chars": 20,
+        "encode_seconds": 0.00018425799999022274,
+        "cache_mode": "reused",
+        "relation": "extension",
+        "reusable_tokens": 25,
+        "tokens_to_rebuild": 4
+      },
+      {
+        "seconds": 0.5174100549998002,
+        "prompt_len": 29,
+        "encode_calls": 1,
+        "encoded_chars": 20,
+        "encode_seconds": 0.00017335399979856447,
+        "cache_mode": "reused",
+        "relation": "extension",
+        "reusable_tokens": 25,
+        "tokens_to_rebuild": 4
+      }
+    ]
+  },
+  "summary": {
+    "legacy_text": {
+      "seconds": {
+        "min": 0.479353,
+        "max": 0.583852,
+        "median": 0.57486,
+        "n": 5
+      },
+      "encoded_chars": {
+        "min": 107,
+        "max": 107,
+        "median": 107,
+        "n": 5
+      },
+      "encode_calls": {
+        "min": 1,
+        "max": 1,
+        "median": 1,
+        "n": 5
+      },
+      "encode_seconds": {
+        "min": 0.000108,
+        "max": 0.000265,
+        "median": 0.000258,
+        "n": 5
+      },
+      "reusable_tokens": {
+        "min": 0,
+        "max": 0,
+        "median": 0,
+        "n": 5
+      },
+      "tokens_to_rebuild": {
+        "min": 28,
+        "max": 28,
+        "median": 28,
+        "n": 5
+      },
+      "cache_mode": [
+        "recomputed"
+      ]
+    },
+    "exact_ids": {
+      "seconds": {
+        "min": 0.435993,
+        "max": 0.526637,
+        "median": 0.51741,
+        "n": 5
+      },
+      "encoded_chars": {
+        "min": 20,
+        "max": 20,
+        "median": 20,
+        "n": 5
+      },
+      "encode_calls": {
+        "min": 1,
+        "max": 1,
+        "median": 1,
+        "n": 5
+      },
+      "encode_seconds": {
+        "min": 0.000128,
+        "max": 0.000184,
+        "median": 0.000173,
+        "n": 5
+      },
+      "reusable_tokens": {
+        "min": 25,
+        "max": 25,
+        "median": 25,
+        "n": 5
+      },
+      "tokens_to_rebuild": {
+        "min": 4,
+        "max": 4,
+        "median": 4,
+        "n": 5
+      },
+      "cache_mode": [
+        "reused"
+      ]
+    },
+    "wall_clock_ratio_legacy_over_exact": 1.111,
+    "prefill_positions": {
+      "avoided_by_id_path": 25,
+      "recomputed_on_text_path": 28
+    },
+    "verification": {
+      "runs": 5,
+      "all_verified": true,
+      "identical_tokens": true
+    },
+    "checkpoint": {
+      "run_with_store_seconds": {
+        "min": 1.295474,
+        "max": 1.363587,
+        "median": 1.329244,
+        "n": 5
+      },
+      "run_without_store_seconds": {
+        "min": 1.31017,
+        "max": 1.34917,
+        "median": 1.325748,
+        "n": 5
+      },
+      "write_overhead_seconds": {
+        "min": -0.027357,
+        "max": 0.029327,
+        "median": 0.003495,
+        "n": 5
+      },
+      "restore_read_and_verify_seconds": {
+        "min": 0.00603,
+        "max": 0.007204,
+        "median": 0.00627,
+        "n": 5
+      },
+      "bytes": {
+        "min": 1850508,
+        "max": 1850508,
+        "median": 1850508,
+        "n": 5
+      },
+      "continuation_after_restore_seconds": {
+        "min": 0.545653,
+        "max": 0.57954,
+        "median": 0.557485,
+        "n": 3
+      }
+    }
+  },
+  "prefill_only": {
+    "legacy_text_seconds": {
+      "min": 0.243103,
+      "max": 0.253079,
+      "median": 0.246357,
+      "n": 5
+    },
+    "exact_ids_seconds": {
+      "min": 0.183486,
+      "max": 0.190707,
+      "median": 0.186311,
+      "n": 5
+    },
+    "difference_seconds": {
+      "min": 0.053866,
+      "max": 0.062372,
+      "median": 0.060914,
+      "n": 5
+    }
+  },
+  "scaling": [
+    {
+      "prompt_chars": 31,
+      "parent_prompt_len": 7,
+      "parent_total_len": 26,
+      "round_trip_lossy": false,
+      "legacy_text": [
+        {
+          "seconds": 0.5137667160001911,
+          "reusable_tokens": 26,
+          "tokens_to_rebuild": 4,
+          "cache_mode": "reused"
+        },
+        {
+          "seconds": 0.46072849000029237,
+          "reusable_tokens": 26,
+          "tokens_to_rebuild": 4,
+          "cache_mode": "reused"
+        },
+        {
+          "seconds": 0.5529497519996767,
+          "reusable_tokens": 26,
+          "tokens_to_rebuild": 4,
+          "cache_mode": "reused"
+        }
+      ],
+      "exact_ids": [
+        {
+          "seconds": 0.459786541000085,
+          "reusable_tokens": 26,
+          "tokens_to_rebuild": 4,
+          "cache_mode": "reused"
+        },
+        {
+          "seconds": 0.5372775040000306,
+          "reusable_tokens": 26,
+          "tokens_to_rebuild": 4,
+          "cache_mode": "reused"
+        },
+        {
+          "seconds": 0.5562651569998707,
+          "reusable_tokens": 26,
+          "tokens_to_rebuild": 4,
+          "cache_mode": "reused"
+        }
+      ],
+      "legacy_text_median_seconds": 0.513767,
+      "exact_ids_median_seconds": 0.537278
+    },
+    {
+      "prompt_chars": 255,
+      "parent_prompt_len": 55,
+      "parent_total_len": 74,
+      "round_trip_lossy": false,
+      "legacy_text": [
+        {
+          "seconds": 0.5876528140001938,
+          "reusable_tokens": 74,
+          "tokens_to_rebuild": 4,
+          "cache_mode": "reused"
+        },
+        {
+          "seconds": 0.5454339180000716,
+          "reusable_tokens": 74,
+          "tokens_to_rebuild": 4,
+          "cache_mode": "reused"
+        },
+        {
+          "seconds": 0.5312512569998944,
+          "reusable_tokens": 74,
+          "tokens_to_rebuild": 4,
+          "cache_mode": "reused"
+        }
+      ],
+      "exact_ids": [
+        {
+          "seconds": 0.5689842490000956,
+          "reusable_tokens": 74,
+          "tokens_to_rebuild": 4,
+          "cache_mode": "reused"
+        },
+        {
+          "seconds": 0.5298940210000183,
+          "reusable_tokens": 74,
+          "tokens_to_rebuild": 4,
+          "cache_mode": "reused"
+        },
+        {
+          "seconds": 0.5331781940003566,
+          "reusable_tokens": 74,
+          "tokens_to_rebuild": 4,
+          "cache_mode": "reused"
+        }
+      ],
+      "legacy_text_median_seconds": 0.545434,
+      "exact_ids_median_seconds": 0.533178
+    },
+    {
+      "prompt_chars": 768,
+      "parent_prompt_len": 165,
+      "parent_total_len": 187,
+      "round_trip_lossy": false,
+      "legacy_text": [
+        {
+          "seconds": 0.5669825960003436,
+          "reusable_tokens": 187,
+          "tokens_to_rebuild": 4,
+          "cache_mode": "reused"
+        },
+        {
+          "seconds": 0.5692265409998072,
+          "reusable_tokens": 187,
+          "tokens_to_rebuild": 4,
+          "cache_mode": "reused"
+        },
+        {
+          "seconds": 0.5722830549998434,
+          "reusable_tokens": 187,
+          "tokens_to_rebuild": 4,
+          "cache_mode": "reused"
+        }
+      ],
+      "exact_ids": [
+        {
+          "seconds": 0.5692571099998531,
+          "reusable_tokens": 187,
+          "tokens_to_rebuild": 4,
+          "cache_mode": "reused"
+        },
+        {
+          "seconds": 0.5688483260000794,
+          "reusable_tokens": 187,
+          "tokens_to_rebuild": 4,
+          "cache_mode": "reused"
+        },
+        {
+          "seconds": 0.5947476659998756,
+          "reusable_tokens": 187,
+          "tokens_to_rebuild": 4,
+          "cache_mode": "reused"
+        }
+      ],
+      "legacy_text_median_seconds": 0.569227,
+      "exact_ids_median_seconds": 0.569257
+    }
+  ],
+  "caveats": [
+    "CPU only, single process, library default thread count; absolute seconds are not transferable to other hardware.",
+    "The parent is generated once and shared by both paths, so both continue from identical state; the continuation itself is what is timed.",
+    "The id path still tokenises the appended tail once (in core.continuation.resolve); what it avoids is re-tokenising the parent's prefix and re-prefilling those positions.",
+    "Wall-clock ratios are reported for completeness, not as a product claim: the positions-reused/recomputed counts are the deterministic quantity."
+  ]
+}

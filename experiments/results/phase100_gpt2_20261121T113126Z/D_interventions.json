@@ -1,0 +1,431 @@
+{
+  "alpha_envelope": [
+    -64.0,
+    64.0
+  ],
+  "baseline": {
+    "engine_run_ms": 535.38,
+    "text": " the capital of the French Republic, and the capital",
+    "token_fingerprint": "sha256:1e4a9f20ad10f7346cab6e0d5c2ded50",
+    "tokens": [
+      262,
+      3139,
+      286,
+      262,
+      4141,
+      2066,
+      11,
+      290,
+      262,
+      3139
+    ]
+  },
+  "conditions": [
+    {
+      "alpha_recorded_in_provenance": [
+        0.5
+      ],
+      "alpha_requested": 0.5,
+      "differs_from_baseline": false,
+      "echo": {
+        "positions_equal": 10,
+        "positions_equal_ratio": 1.0,
+        "shared_prefix_length": 10
+      },
+      "engine_run_ms": 543.16,
+      "fault": null,
+      "first_divergence": {
+        "index": null,
+        "note": "identical"
+      },
+      "hook_alpha_receipt": {
+        "interpretation": "the tensor changed by at least one LSB; this proves the hook ran, not that the change is meaningful",
+        "max_abs_delta": 0.060191452503204346,
+        "mean_abs_delta": 0.014513388276100159,
+        "received": true,
+        "units": "activation units, float32"
+      },
+      "plan": "recompute",
+      "reasons": [
+        "fresh_root"
+      ],
+      "resolved_masks": [
+        {
+          "alpha_raw": 0.5,
+          "applies_at": "every_step",
+          "intervention_id": "sha256:a0e3b7fb8f2afc3fa88bc6842e4e1a14dcd558ead67071b456103136c3d8ced8",
+          "layer": 6,
+          "stream": "resid_pre",
+          "token_range": [
+            5,
+            15
+          ]
+        }
+      ],
+      "stability": {
+        "degenerate": false,
+        "longest_repeat_run": 1,
+        "token_entropy_ratio": 0.7,
+        "unique_tokens": 7
+      },
+      "state": "completed",
+      "steps": [
+        {
+          "alpha": 0.5,
+          "guardrail": null,
+          "margin": 0.567772,
+          "step": 0,
+          "top1": 262
+        },
+        {
+          "alpha": 0.5,
+          "guardrail": null,
+          "margin": 1.625992,
+          "step": 1,
+          "top1": 3139
+        },
+        {
+          "alpha": 0.5,
+          "guardrail": null,
+          "margin": 3.883629,
+          "step": 2,
+          "top1": 286
+        },
+        {
+          "alpha": 0.5,
+          "guardrail": null,
+          "margin": 0.342728,
+          "step": 3,
+          "top1": 262
+        }
+      ],
+      "stop_reason": "length",
+      "text": " the capital of the French Republic, and the capital",
+      "tokens": [
+        262,
+        3139,
+        286,
+        262,
+        4141,
+        2066,
+        11,
+        290,
+        262,
+        3139
+      ]
+    },
+    {
+      "alpha_recorded_in_provenance": [
+        4.0
+      ],
+      "alpha_requested": 4.0,
+      "differs_from_baseline": true,
+      "echo": {
+        "positions_equal": 6,
+        "positions_equal_ratio": 0.6,
+        "shared_prefix_length": 10
+      },
+      "engine_run_ms": 524.54,
+      "fault": null,
+      "first_divergence": {
+        "a": 11,
+        "b": 13,
+        "index": 6
+      },
+      "hook_alpha_receipt": {
+        "interpretation": "the tensor changed by at least one LSB; this proves the hook ran, not that the change is meaningful",
+        "max_abs_delta": 0.4815317392349243,
+        "mean_abs_delta": 0.11610729247331619,
+        "received": true,
+        "units": "activation units, float32"
+      },
+      "plan": "recompute",
+      "reasons": [
+        "fresh_root"
+      ],
+      "resolved_masks": [
+        {
+          "alpha_raw": 4.0,
+          "applies_at": "every_step",
+          "intervention_id": "sha256:a0e3b7fb8f2afc3fa88bc6842e4e1a14dcd558ead67071b456103136c3d8ced8",
+          "layer": 6,
+          "stream": "resid_pre",
+          "token_range": [
+            5,
+            15
+          ]
+        }
+      ],
+      "stability": {
+        "degenerate": false,
+        "longest_repeat_run": 1,
+        "token_entropy_ratio": 0.7,
+        "unique_tokens": 7
+      },
+      "state": "completed",
+      "steps": [
+        {
+          "alpha": 4.0,
+          "guardrail": null,
+          "margin": 0.567772,
+          "step": 0,
+          "top1": 262
+        },
+        {
+          "alpha": 4.0,
+          "guardrail": null,
+          "margin": 1.656448,
+          "step": 1,
+          "top1": 3139
+        },
+        {
+          "alpha": 4.0,
+          "guardrail": null,
+          "margin": 3.971241,
+          "step": 2,
+          "top1": 286
+        },
+        {
+          "alpha": 4.0,
+          "guardrail": null,
+          "margin": 0.399918,
+          "step": 3,
+          "top1": 262
+        }
+      ],
+      "stop_reason": "length",
+      "text": " the capital of the French Republic. The French Republic",
+      "tokens": [
+        262,
+        3139,
+        286,
+        262,
+        4141,
+        2066,
+        13,
+        383,
+        4141,
+        2066
+      ]
+    },
+    {
+      "alpha_recorded_in_provenance": [
+        -64.0
+      ],
+      "alpha_requested": -64.0,
+      "differs_from_baseline": true,
+      "echo": {
+        "positions_equal": 3,
+        "positions_equal_ratio": 0.3333,
+        "shared_prefix_length": 9
+      },
+      "engine_run_ms": 537.01,
+      "fault": null,
+      "first_divergence": {
+        "a": 262,
+        "b": 4881,
+        "index": 3
+      },
+      "hook_alpha_receipt": {
+        "interpretation": "the tensor changed by at least one LSB; this proves the hook ran, not that the change is meaningful",
+        "max_abs_delta": 7.704507350921631,
+        "mean_abs_delta": 1.857716679573059,
+        "received": true,
+        "units": "activation units, float32"
+      },
+      "plan": "recompute",
+      "reasons": [
+        "fresh_root"
+      ],
+      "resolved_masks": [
+        {
+          "alpha_raw": -64.0,
+          "applies_at": "every_step",
+          "intervention_id": "sha256:a0e3b7fb8f2afc3fa88bc6842e4e1a14dcd558ead67071b456103136c3d8ced8",
+          "layer": 6,
+          "stream": "resid_pre",
+          "token_range": [
+            5,
+            14
+          ]
+        }
+      ],
+      "stability": {
+        "degenerate": false,
+        "longest_repeat_run": 1,
+        "token_entropy_ratio": 0.5556,
+        "unique_tokens": 5
+      },
+      "state": "paused",
+      "steps": [
+        {
+          "alpha": -64.0,
+          "guardrail": null,
+          "margin": 0.567772,
+          "step": 0,
+          "top1": 262
+        },
+        {
+          "alpha": -64.0,
+          "guardrail": null,
+          "margin": 1.1633,
+          "step": 1,
+          "top1": 3139
+        },
+        {
+          "alpha": -64.0,
+          "guardrail": null,
+          "margin": 3.042885,
+          "step": 2,
+          "top1": 286
+        },
+        {
+          "alpha": -64.0,
+          "guardrail": null,
+          "margin": 0.906143,
+          "step": 3,
+          "top1": 4881
+        }
+      ],
+      "stop_reason": "guardrail",
+      "text": " the capital of France, the capital of France",
+      "tokens": [
+        262,
+        3139,
+        286,
+        4881,
+        11,
+        262,
+        3139,
+        286,
+        4881
+      ]
+    },
+    {
+      "alpha_recorded_in_provenance": [
+        64.0
+      ],
+      "alpha_requested": 64.0,
+      "differs_from_baseline": true,
+      "echo": {
+        "positions_equal": 3,
+        "positions_equal_ratio": 0.3333,
+        "shared_prefix_length": 9
+      },
+      "engine_run_ms": 544.36,
+      "fault": null,
+      "first_divergence": {
+        "a": 262,
+        "b": 4881,
+        "index": 3
+      },
+      "hook_alpha_receipt": {
+        "interpretation": "the tensor changed by at least one LSB; this proves the hook ran, not that the change is meaningful",
+        "max_abs_delta": 7.704507827758789,
+        "mean_abs_delta": 1.857716679573059,
+        "received": true,
+        "units": "activation units, float32"
+      },
+      "plan": "recompute",
+      "reasons": [
+        "fresh_root"
+      ],
+      "resolved_masks": [
+        {
+          "alpha_raw": 64.0,
+          "applies_at": "every_step",
+          "intervention_id": "sha256:a0e3b7fb8f2afc3fa88bc6842e4e1a14dcd558ead67071b456103136c3d8ced8",
+          "layer": 6,
+          "stream": "resid_pre",
+          "token_range": [
+            5,
+            14
+          ]
+        }
+      ],
+      "stability": {
+        "degenerate": false,
+        "longest_repeat_run": 1,
+        "token_entropy_ratio": 0.5556,
+        "unique_tokens": 5
+      },
+      "state": "paused",
+      "steps": [
+        {
+          "alpha": 64.0,
+          "guardrail": null,
+          "margin": 0.567772,
+          "step": 0,
+          "top1": 262
+        },
+        {
+          "alpha": 64.0,
+          "guardrail": null,
+          "margin": 1.769043,
+          "step": 1,
+          "top1": 3139
+        },
+        {
+          "alpha": 64.0,
+          "guardrail": null,
+          "margin": 3.272449,
+          "step": 2,
+          "top1": 286
+        },
+        {
+          "alpha": 64.0,
+          "guardrail": null,
+          "margin": 0.089203,
+          "step": 3,
+          "top1": 4881
+        }
+      ],
+      "stop_reason": "guardrail",
+      "text": " the capital of France, the capital of France",
+      "tokens": [
+        262,
+        3139,
+        286,
+        4881,
+        11,
+        262,
+        3139,
+        286,
+        4881
+      ]
+    }
+  ],
+  "mechanical": {
+    "alpha_reaches_hook_all_conditions": true,
+    "alpha_recorded_matches_requested": true,
+    "boundary_values_recorded": true,
+    "hook_receipt_errors": [],
+    "no_run_faulted": true
+  },
+  "ok": true,
+  "sample": {
+    "conditions": 5,
+    "decoding": "greedy",
+    "note": "Mechanism only. n=1 per condition, one prompt. No claim about output quality, and a change in tokens is not an improvement.",
+    "prompts": 1
+  },
+  "site": {
+    "layer": 6,
+    "scope": "generated",
+    "stream": "resid_pre"
+  },
+  "unsupported_kind": {
+    "disclosures": [
+      "This change cannot be applied here (unsupported_layer)."
+    ],
+    "engine_run_ms": 0.57,
+    "plan": "reject",
+    "reasons": [
+      "unsupported_layer"
+    ],
+    "rejection_costs_nothing": true,
+    "requested_layer": 61,
+    "state": "rejected",
+    "tokens_generated": 0
+  }
+}

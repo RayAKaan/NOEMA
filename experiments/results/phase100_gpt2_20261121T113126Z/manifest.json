@@ -1,0 +1,201 @@
+{
+  "adapter": {
+    "cache_truth": {
+      "accepts_prefix_on_config_change": false,
+      "checkpoint_kinds": [
+        "kv_cache",
+        "hidden",
+        "metadata_only"
+      ],
+      "durable": true,
+      "durable_within_process": true,
+      "supports_crop": true,
+      "supports_prefix_restart": true
+    },
+    "capabilities": {
+      "alpha_envelope": [
+        -64.0,
+        64.0
+      ],
+      "architecture_verified": false,
+      "attn_stream_semantics": "unavailable",
+      "batch_isolated": true,
+      "checkpoint_kinds": [
+        "kv_cache",
+        "hidden",
+        "metadata_only"
+      ],
+      "family": "gpt2",
+      "heads": 12,
+      "hidden_size": 768,
+      "kv_heads": null,
+      "kv_reuse_after_edit": [
+        "future_only"
+      ],
+      "layer_count": 12,
+      "model_id": "gpt2",
+      "per_sequence_interventions": true,
+      "positional_encoding": "learned_or_none",
+      "precision": "float32",
+      "revision": "main",
+      "simulated": false,
+      "supported_kinds": [
+        "activation_steer",
+        "activation_ablate",
+        "logit_bias",
+        "sampling"
+      ],
+      "supported_layers": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "supported_streams": [
+        "attn_out",
+        "logits",
+        "mlp_out",
+        "resid_post",
+        "resid_pre"
+      ],
+      "tokenizer_revision": "main",
+      "vocab_size": 50257
+    },
+    "class": "HFHooksAdapter",
+    "is_simulated": false,
+    "model_config": {
+      "architecture_verified": false,
+      "heads": 12,
+      "hidden": 768,
+      "kv_heads": null,
+      "layers": 12,
+      "positional_encoding": "learned_or_none",
+      "vocab": 50257
+    },
+    "tokenizer_hash": "sha256:5e4da8ba30f9c37729f48968ba183638",
+    "weight_hash": "sha256:15fa26d95e37156c12da0e9920d3fd11"
+  },
+  "compute_policy": {
+    "cloud": false,
+    "gpu": false,
+    "paid": false,
+    "weights": "local cache only (local_files_only=True)"
+  },
+  "elapsed_seconds": 18.65,
+  "environment": {
+    "captured_at": "2026-11-21T11:31:28.751605+00:00",
+    "cpu_count": 2,
+    "cpu_model": "Intel(R) Xeon(R) Processor @ 2.60GHz",
+    "git": {
+      "branch": "phase-0.85-real-model",
+      "dirty": true,
+      "head": "02015ff93a2385e0f78b44894cec4b63244c9fff"
+    },
+    "gpu": {
+      "available": false,
+      "count": 0,
+      "names": []
+    },
+    "machine": "x86_64",
+    "numpy": "2.3.5",
+    "platform": "Linux-6.1.189+-x86_64-with-glibc2.41",
+    "psutil": "7.2.2",
+    "python": "3.13.18",
+    "ram_total_mb": 1982,
+    "torch": "2.15.0+cpu",
+    "torch_num_threads": 1,
+    "transformers": "5.23.0"
+  },
+  "failures": [],
+  "ok": true,
+  "params": {
+    "decoding": "greedy",
+    "device": "cpu",
+    "dtype": "float32",
+    "max_new_tokens": 12,
+    "model_id": "gpt2",
+    "prompt": "The capital of France is",
+    "revision": "main",
+    "stages": "ABCDEFGH"
+  },
+  "peak_rss_mb": 1027.72,
+  "phase": "1.0",
+  "purpose": "establish that NOEMA persists and restores what it advertises, prices cache coverage accurately, branches correctly after a restart, and reproduces on local CPU",
+  "stages": {
+    "A": {
+      "artefact": null,
+      "ok": true,
+      "purpose": "generation runs on real weights",
+      "seconds": 0.81
+    },
+    "B": {
+      "artefact": null,
+      "ok": true,
+      "purpose": "an intervention reaches the hook at the requested alpha",
+      "seconds": 0.0
+    },
+    "C": {
+      "artefact": null,
+      "ok": true,
+      "purpose": "the compiler's cache decision matches what the runtime did",
+      "seconds": 1.3
+    },
+    "D": {
+      "artefact": null,
+      "ok": true,
+      "purpose": "guards and refusals behave",
+      "seconds": 3.3
+    },
+    "E": {
+      "artefact": null,
+      "ok": true,
+      "purpose": "a checkpoint persists, survives a store round-trip, restores and continues",
+      "seconds": 1.96
+    },
+    "F": {
+      "artefact": null,
+      "ok": true,
+      "purpose": "two realities compare honestly",
+      "seconds": 1.23
+    },
+    "G": {
+      "artefact": null,
+      "ok": true,
+      "purpose": "coverage is priced accurately and reused prefixes are exact",
+      "seconds": 3.59
+    },
+    "H": {
+      "artefact": null,
+      "ok": true,
+      "purpose": "a second architecture satisfies the adapter contract (structural only)",
+      "seconds": 0.27
+    }
+  },
+  "status": "complete",
+  "weights": {
+    "files": {
+      "model.safetensors": {
+        "bytes": 548105171,
+        "sha256": "sha256:248dfc3911869ec493c76e65bf2fcf7f615828b0254c12b473182f0f81d3a707"
+      },
+      "tokenizer.json": {
+        "bytes": 1355256,
+        "sha256": "sha256:8414cab924d8b9b33013f0d221c5862f365ee9be39c5c2bfae8a5a9e970478a6"
+      },
+      "vocab.json": {
+        "bytes": 1042301,
+        "sha256": "sha256:196139668be63f3b5d6574427317ae82f612a97c5d1cdaf36ed2256dbf636783"
+      }
+    },
+    "resolved_snapshot": "607a30d783dfa663caf39e06633721c8d4cfcd7e",
+    "snapshot_dir": "/home/user/.cache/huggingface/hub/models--gpt2/snapshots/607a30d783dfa663caf39e06633721c8d4cfcd7e"
+  }
+}

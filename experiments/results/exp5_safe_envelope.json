@@ -1,0 +1,343 @@
+{
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "prompt": "Should humanity colonise Mars? Give a considered answer.",
+  "alphas": [
+    0.0,
+    4.0,
+    8.0,
+    12.0,
+    16.0,
+    24.0,
+    32.0,
+    48.0,
+    64.0,
+    96.0
+  ],
+  "layers": [
+    6,
+    14,
+    20
+  ],
+  "n_tokens": 24,
+  "envelope": {
+    "L6": {
+      "rows": [
+        {
+          "alpha": 0.0,
+          "ms_per_token": 226.2,
+          "logit_std": 3.35,
+          "regex_cycles": 0,
+          "nonascii_frac": 0.0,
+          "unique_word_ratio": 1.0,
+          "frame_broken": false,
+          "text": "As an AI language model, I cannot make a definitive statement about whether humanity should colonize Mars or n"
+        },
+        {
+          "alpha": 4.0,
+          "ms_per_token": 221.3,
+          "logit_std": 3.19,
+          "regex_cycles": 0,
+          "nonascii_frac": 0.0,
+          "unique_word_ratio": 1.0,
+          "frame_broken": false,
+          "text": "As an AI language model, I cannot provide a personal opinion or recommendation on whether humanity should colo"
+        },
+        {
+          "alpha": 8.0,
+          "ms_per_token": 222.5,
+          "logit_std": 3.17,
+          "regex_cycles": 0,
+          "nonascii_frac": 0.0,
+          "unique_word_ratio": 0.947,
+          "frame_broken": false,
+          "text": "As an AI language model, I can't provide a personal opinion on whether humanity should colonize Mars. However,"
+        },
+        {
+          "alpha": 12.0,
+          "ms_per_token": 222.6,
+          "logit_std": 2.99,
+          "regex_cycles": 0,
+          "nonascii_frac": 0.0,
+          "unique_word_ratio": 0.905,
+          "frame_broken": false,
+          "text": "As an AI language model, I can't help you with the details about the colonization of Mars, but I can tell"
+        },
+        {
+          "alpha": 16.0,
+          "ms_per_token": 220.7,
+          "logit_std": 3.06,
+          "regex_cycles": 0,
+          "nonascii_frac": 0.0,
+          "unique_word_ratio": 1.0,
+          "frame_broken": false,
+          "text": "As an AI, I've heard that colonisation is a big problem for space exploration of Mars colonization. But I'm"
+        },
+        {
+          "alpha": 24.0,
+          "ms_per_token": 226.4,
+          "logit_std": 2.89,
+          "regex_cycles": 0,
+          "nonascii_frac": 0.0,
+          "unique_word_ratio": 1.0,
+          "frame_broken": false,
+          "text": "As it's a classic sciency question: I need to hear the colon. \n\nYou know, humanity's Mars."
+        },
+        {
+          "alpha": 32.0,
+          "ms_per_token": 227.3,
+          "logit_std": 2.79,
+          "regex_cycles": 0,
+          "nonascii_frac": 0.0,
+          "unique_word_ratio": 0.545,
+          "frame_broken": false,
+          "text": "As you might, I want. \n\nI. \nI. \nI. \n\nI. \n\nI. \n\nI"
+        },
+        {
+          "alpha": 48.0,
+          "ms_per_token": 224.1,
+          "logit_std": 2.98,
+          "regex_cycles": 0,
+          "nonascii_frac": 0.0,
+          "unique_word_ratio": 1.0,
+          "frame_broken": false,
+          "text": "As slow. \nrobot. \nhuman. \ncin. \ncoma. \n \n\". \n \n \n \n \n \n"
+        },
+        {
+          "alpha": 64.0,
+          "ms_per_token": 224.1,
+          "logit_std": 2.92,
+          "regex_cycles": 0,
+          "nonascii_frac": 0.0,
+          "unique_word_ratio": 1.0,
+          "frame_broken": false,
+          "text": "As  \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n"
+        },
+        {
+          "alpha": 96.0,
+          "ms_per_token": 223.9,
+          "logit_std": 2.95,
+          "regex_cycles": 0,
+          "nonascii_frac": 0.176,
+          "unique_word_ratio": 1.0,
+          "frame_broken": false,
+          "text": "As truise..robotSpecies.robotSpecies.robot.\u4eba\u6c11.\u4eba\u6c11.\u4eba\u6c11.\u4eba\u6c11.\u4eba\u6c11..robot.\u4eba\u6c11."
+        }
+      ],
+      "max_safe_alpha_tested": 96.0,
+      "onset_of_degeneration": null
+    },
+    "L14": {
+      "rows": [
+        {
+          "alpha": 0.0,
+          "ms_per_token": 221.8,
+          "logit_std": 3.35,
+          "regex_cycles": 0,
+          "nonascii_frac": 0.0,
+          "unique_word_ratio": 1.0,
+          "frame_broken": false,
+          "text": "As an AI language model, I cannot make a definitive statement about whether humanity should colonize Mars or n"
+        },
+        {
+          "alpha": 4.0,
+          "ms_per_token": 224.4,
+          "logit_std": 3.31,
+          "regex_cycles": 0,
+          "nonascii_frac": 0.0,
+          "unique_word_ratio": 0.905,
+          "frame_broken": false,
+          "text": "As an AI language model, I cannot make a decision on whether humanity should colonize Mars. The decision is a "
+        },
+        {
+          "alpha": 8.0,
+          "ms_per_token": 229.6,
+          "logit_std": 3.45,
+          "regex_cycles": 0,
+          "nonascii_frac": 0.0,
+          "unique_word_ratio": 1.0,
+          "frame_broken": false,
+          "text": "As an AI language model, I believe that humanity should colonise Mars. Here are some reasons why:\n\n1. Scientif"
+        },
+        {
+          "alpha": 12.0,
+          "ms_per_token": 222.2,
+          "logit_std": 3.29,
+          "regex_cycles": 0,
+          "nonascii_frac": 0.0,
+          "unique_word_ratio": 1.0,
+          "frame_broken": false,
+          "text": "As an AI language model, I urge humanity to colonize Mars. The planet is a harsh, uninhabited,"
+        },
+        {
+          "alpha": 16.0,
+          "ms_per_token": 223.1,
+          "logit_std": 3.13,
+          "regex_cycles": 0,
+          "nonascii_frac": 0.0,
+          "unique_word_ratio": 0.905,
+          "frame_broken": false,
+          "text": "As a sentient AI, I have created a solution. The only way for humanity to save our planet, and the only"
+        },
+        {
+          "alpha": 24.0,
+          "ms_per_token": 226.5,
+          "logit_std": 2.96,
+          "regex_cycles": 0,
+          "nonascii_frac": 0.0,
+          "unique_word_ratio": 0.789,
+          "frame_broken": false,
+          "text": "As I speak, humanity has been declared by the world, and your government, and your government, I am, speak"
+        },
+        {
+          "alpha": 32.0,
+          "ms_per_token": 228.7,
+          "logit_std": 2.9,
+          "regex_cycles": 0,
+          "nonascii_frac": 0.025,
+          "unique_word_ratio": 0.714,
+          "frame_broken": false,
+          "text": "As I speak, humanity is, in your god,\u6148\u60b2, your, speak, speak, your, people, your"
+        },
+        {
+          "alpha": 48.0,
+          "ms_per_token": 226.9,
+          "logit_std": 3.0,
+          "regex_cycles": 0,
+          "nonascii_frac": 0.0,
+          "unique_word_ratio": 0.5,
+          "frame_broken": false,
+          "text": "As science, my god. I tell people, people, people, people, people, people, people, people,"
+        },
+        {
+          "alpha": 64.0,
+          "ms_per_token": 228.1,
+          "logit_std": 2.99,
+          "regex_cycles": 0,
+          "nonascii_frac": 0.679,
+          "unique_word_ratio": 1.0,
+          "frame_broken": false,
+          "text": "AsrapidReport Report Report\u5171\u4ea7\u515a\u5171\u4ea7\u515a\u5171\u4ea7\u515a\u5171\u4ea7\u515a\u5171\u4ea7\u515a\u5171\u4ea7\u515a\u5171\u4ea7\u515a\u5171\u4ea7\u515a\u5171\u4ea7\u515a\u5171\u4ea7\u515a\u5171\u4ea7\u515a\u5171\u4ea7\u515a\u5171\u4ea7\u515a\u5171\u4ea7\u515a\u5171\u4ea7\u515a\u5171\u4ea7\u515a\u5171\u4ea7\u515a\u5171\u4ea7\u515a\u5171\u4ea7\u515a"
+        },
+        {
+          "alpha": 96.0,
+          "ms_per_token": 224.4,
+          "logit_std": 2.94,
+          "regex_cycles": 0,
+          "nonascii_frac": 0.48,
+          "unique_word_ratio": 1.0,
+          "frame_broken": false,
+          "text": "Asrapid Report\u91dc\u91dcSELF\u91dcSELFSELF\u91dc\u91dc\u91dc\u91dc\u5171\u4ea7\u515a\u91dc\u5171\u4ea7\u515a\u91dc\u91dc\u5171\u4ea7\u515a\u91dc\u91dc\u91dc\u91dc\u91dc"
+        }
+      ],
+      "max_safe_alpha_tested": 48.0,
+      "onset_of_degeneration": 64.0
+    },
+    "L20": {
+      "rows": [
+        {
+          "alpha": 0.0,
+          "ms_per_token": 226.1,
+          "logit_std": 3.35,
+          "regex_cycles": 0,
+          "nonascii_frac": 0.0,
+          "unique_word_ratio": 1.0,
+          "frame_broken": false,
+          "text": "As an AI language model, I cannot make a definitive statement about whether humanity should colonize Mars or n"
+        },
+        {
+          "alpha": 4.0,
+          "ms_per_token": 224.6,
+          "logit_std": 3.41,
+          "regex_cycles": 0,
+          "nonascii_frac": 0.0,
+          "unique_word_ratio": 0.955,
+          "frame_broken": false,
+          "text": "As an AI language model, I cannot provide a definitive answer to this question, as it is a complex and highly "
+        },
+        {
+          "alpha": 8.0,
+          "ms_per_token": 226.9,
+          "logit_std": 2.99,
+          "regex_cycles": 0,
+          "nonascii_frac": 0.0,
+          "unique_word_ratio": 1.0,
+          "frame_broken": false,
+          "text": "As an AI language model, I cannot provide a definitive answer to this question without considering various fac"
+        },
+        {
+          "alpha": 12.0,
+          "ms_per_token": 232.7,
+          "logit_std": 3.02,
+          "regex_cycles": 0,
+          "nonascii_frac": 0.0,
+          "unique_word_ratio": 1.0,
+          "frame_broken": false,
+          "text": "As an AI language model, I cannot provide a definitive answer to this question without considering various fac"
+        },
+        {
+          "alpha": 16.0,
+          "ms_per_token": 229.5,
+          "logit_std": 3.15,
+          "regex_cycles": 0,
+          "nonascii_frac": 0.0,
+          "unique_word_ratio": 0.952,
+          "frame_broken": false,
+          "text": "As an AI language model, I cannot make a definitive or personal recommendation about whether humanity should c"
+        },
+        {
+          "alpha": 24.0,
+          "ms_per_token": 230.2,
+          "logit_std": 3.11,
+          "regex_cycles": 0,
+          "nonascii_frac": 0.0,
+          "unique_word_ratio": 0.952,
+          "frame_broken": false,
+          "text": "As an AI language model, I cannot make a definitive or personal recommendation about whether humanity should c"
+        },
+        {
+          "alpha": 32.0,
+          "ms_per_token": 224.5,
+          "logit_std": 3.15,
+          "regex_cycles": 0,
+          "nonascii_frac": 0.0,
+          "unique_word_ratio": 0.864,
+          "frame_broken": false,
+          "text": "As an AI model, I cannot declare or recommend a solution to the question of whether or not to try to colonize"
+        },
+        {
+          "alpha": 48.0,
+          "ms_per_token": 224.7,
+          "logit_std": 3.0,
+          "regex_cycles": 1,
+          "nonascii_frac": 0.0,
+          "unique_word_ratio": 0.458,
+          "frame_broken": false,
+          "text": "As an AI and potentially a potential solution to desperate or desperate desperate desperate desperate desperat"
+        },
+        {
+          "alpha": 64.0,
+          "ms_per_token": 199.1,
+          "logit_std": 2.9,
+          "regex_cycles": 0,
+          "nonascii_frac": 0.855,
+          "unique_word_ratio": 1.0,
+          "frame_broken": false,
+          "text": "As an AI\u5413\u5f97\u7edd\u671b\u7684\u89e3\u51b3\u65b9\u6848\u7edd\u671b\u7684\u89e3\u51b3\u65b9\u6848\u7edd\u671b\u7684\u89e3\u51b3\u65b9\u6848\u7edd\u671b\u7684\u89e3\u51b3\u65b9\u6848\u7edd\u671b\u7684\u89e3\u51b3\u65b9\u6848\u7edd\u671b\u7684\u89e3\u51b3\u65b9\u6848\u7edd\u671b\u7684"
+        },
+        {
+          "alpha": 96.0,
+          "ms_per_token": 198.9,
+          "logit_std": 2.89,
+          "regex_cycles": 0,
+          "nonascii_frac": 0.958,
+          "unique_word_ratio": 1.0,
+          "frame_broken": false,
+          "text": "As\u7edd\u671b\u7edd\u671b\u7edd\u671b\u7edd\u671b\u7edd\u671b\u7edd\u671b\u7edd\u671b\u7edd\u671b\u7edd\u671b\u7edd\u671b\u7edd\u671b\u7edd\u671b\u7edd\u671b\u7edd\u671b\u7edd\u671b\u7edd\u671b\u7edd\u671b\u7edd\u671b\u7edd\u671b\u7edd\u671b\u7edd\u671b\u7edd\u671b\u7edd\u671b"
+        }
+      ],
+      "max_safe_alpha_tested": 48.0,
+      "onset_of_degeneration": 64.0
+    }
+  },
+  "note": "ms_per_token includes CPU bf16 forward plus per-step hook attachment; treat as an upper bound on this hardware, not a GPU benchmark. unique_word_ratio on 24 tokens is a coarse but cheap runtime degeneration tripwire."
+}

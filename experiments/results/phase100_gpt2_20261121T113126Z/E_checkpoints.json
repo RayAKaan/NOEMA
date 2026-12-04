@@ -1,0 +1,96 @@
+{
+  "cache_truth": {
+    "accepts_prefix_on_config_change": false,
+    "checkpoint_kinds": [
+      "kv_cache",
+      "hidden",
+      "metadata_only"
+    ],
+    "durable": true,
+    "durable_within_process": true,
+    "supports_crop": true,
+    "supports_prefix_restart": true
+  },
+  "checkpoint_kinds_advertised": [
+    "kv_cache",
+    "hidden",
+    "metadata_only"
+  ],
+  "honesty": "`kv_cache` is durable here and this stage demonstrates it: bytes written by one engine object are restored by another over the same directory, and the continuation matches a clean recomputation token for token. The kinds the adapter refuses are refused by name, not silently.",
+  "ok": true,
+  "persisted": {
+    "checkpoint_id": "ckpt_5769ec90d26900476fc0079e",
+    "config_fingerprint_matches": true,
+    "context_digest_is_over_prompt_plus_generated": true,
+    "kind": "kv_cache",
+    "kv_shape": {
+      "dtype": "float32",
+      "head_dim": 64,
+      "heads": 12,
+      "layers": 12,
+      "seq_len": 11
+    },
+    "size_bytes": 818316,
+    "token_position": 11
+  },
+  "refusals": {
+    "metadata_only_restore": {
+      "error": "CapabilityUnsupported: a metadata_only checkpoint carries no cache bytes to restore",
+      "refused": true
+    },
+    "truncated_payload": {
+      "error": "NoemaError: kv payload is unreadable: PytorchStreamReader failed reading zip archive: failed finding central directory. This is an internal miniz error. If you are seeing this error, there is a high likelihood that your checkpoint file is corrupted. This can happen if the checkpoint was not saved properly, was transferred incorrectly, or the file was modified after saving.",
+      "refused": true
+    },
+    "wrong_position": {
+      "error": "NoemaError: checkpoint covers 11 positions, expected 16",
+      "refused": true
+    }
+  },
+  "restart": {
+    "ancestry_correct": true,
+    "cache_from_token": 5,
+    "cache_handle_survives_roundtrip": false,
+    "cache_mode": "reused",
+    "fingerprint_matches_clean": true,
+    "plan_coverage": {
+      "covered_tokens": 11,
+      "crop_from_token": 11,
+      "relation": "prefix",
+      "request_tokens": 5,
+      "resume_from": 5,
+      "reusable_tokens": 5,
+      "source": "checkpoint",
+      "tokens_to_rebuild": 0
+    },
+    "restored_events": [
+      {
+        "checkpoint_bytes": 818316,
+        "checkpoint_id": "ckpt_5769ec90d26900476fc0079e",
+        "checkpoint_kind": "kv_cache",
+        "checkpoint_tokens": 11,
+        "kind": "cache.restored",
+        "reality_id": "r_17952607031016169dc373a",
+        "source": "durable_store"
+      }
+    ],
+    "tokens_match_clean_recompute": true
+  },
+  "save_results": {
+    "hidden": {
+      "bytes": 281,
+      "note": "",
+      "ok": true
+    },
+    "kv_cache": {
+      "bytes": 818316,
+      "note": "",
+      "ok": true
+    },
+    "metadata_only": {
+      "bytes": 0,
+      "note": "empty payload by design",
+      "ok": true
+    }
+  }
+}

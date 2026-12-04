@@ -1,0 +1,16 @@
+{
+  "_comment": [
+    "NOEMA's side of the decision provider. Point NOEMA at this file's values via the",
+    "NOEMA_DECISION_* / NOEMA_LAYA_* environment variables; see docs/PHASE_1_3_REPORT.md.",
+    "The provider is disabled by default and NOEMA works identically without it."
+  ],
+  "provider": "laya",
+  "base_url": "http://127.0.0.1:8731",
+  "model": "english",
+  "expected_checkpoint": "convaiinnovations/laya",
+  "expected_revision": "55cf4c4ebb4ebe31b2550e8bdf3bd21b99753851",
+  "api_key": null,
+  "timeout_s": 5.0,
+  "connect_timeout_s": 1.0,
+  "health_cache_s": 30.0
+}

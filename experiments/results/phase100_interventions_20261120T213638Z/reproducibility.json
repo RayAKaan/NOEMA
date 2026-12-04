@@ -1,0 +1,1208 @@
+{
+  "artefacts": {
+    "interventions.json": {
+      "status": "volatile-only",
+      "differences": 237,
+      "substantive": 0,
+      "volatile": 236
+    }
+  },
+  "substantive": [],
+  "volatile": [
+    {
+      "artefact": "interventions.json",
+      "path": "hardware.captured_at",
+      "detail": "'2026-11-20T21:39:59.221102+00:00' != '2026-11-21T11:41:04.380839+00:00'"
+    },
+    {
+      "artefact": "interventions.json",
+      "path": "peak_rss_mb",
+      "detail": "1020.44 != 1032.14"
+    },
+    {
+      "artefact": "interventions.json",
+      "path": "runs[0].elapsed_ms",
+      "detail": "607.66 != 752.95"
+    },
+    {
+      "artefact": "interventions.json",
+      "path": "runs[1].elapsed_ms",
+      "detail": "641.14 != 786.51"
+    },
+    {
+      "artefact": "interventions.json",
+      "path": "runs[2].elapsed_ms",
+      "detail": "645.01 != 809.47"
+    },
+    {
+      "artefact": "interventions.json",
+      "path": "runs[3].elapsed_ms",
+      "detail": "663.42 != 734.14"
+    },
+    {
+      "artefact": "interventions.json",
+      "path": "runs[4].elapsed_ms",
+      "detail": "666.76 != 833.85"
+    },
+    {
+      "artefact": "interventions.json",
+      "path": "runs[5].elapsed_ms",
+      "detail": "697.89 != 797.43"
+    },
+    {
+      "artefact": "interventions.json",
+      "path": "runs[6].elapsed_ms",
+      "detail": "639.04 != 747.25"
+    },
+    {
+      "artefact": "interventions.json",
+      "path": "runs[7].elapsed_ms",
+      "detail": "663.73 != 671.73"
+    },
+    {
+      "artefact": "interventions.json",
+      "path": "runs[8].elapsed_ms",
+      "detail": "695.65 != 754.48"
+    },
+    {
+      "artefact": "interventions.json",
+      "path": "runs[9].elapsed_ms",
+      "detail": "641.85 != 782.91"
+    },
+    {
+      "artefact": "interventions.json",
+      "path": "runs[10].elapsed_ms",
+      "detail": "664.79 != 803.0"
+    },
+    {
+      "artefact": "interventions.json",
+      "path": "runs[11].elapsed_ms",
+      "detail": "671.1 != 776.16"
+    },
+    {
+      "artefact": "interventions.json",
+      "path": "runs[12].elapsed_ms",
+      "detail": "616.58 != 690.79"
+    },
+    {
+      "artefact": "interventions.json",
+      "path": "runs[13].elapsed_ms",
+      "detail": "640.42 != 723.11"
+    },
+    {
+      "artefact": "interventions.json",
+      "path": "runs[14].elapsed_ms",
+      "detail": "655.44 != 669.35"
+    },
+    {
+      "artefact": "interventions.json",
+      "path": "runs[15].elapsed_ms",
+      "detail": "588.5 != 641.55"
+    },
+    {
+      "artefact": "interventions.json",
+      "path": "runs[16].elapsed_ms",
+      "detail": "606.4 != 633.69"
+    },
+    {
+      "artefact": "interventions.json",
+      "path": "runs[17].elapsed_ms",
+      "detail": "650.76 != 631.77"
+    },
+    {
+      "artefact": "interventions.json",
+      "path": "runs[18].elapsed_ms",
+      "detail": "642.7 != 663.03"
+    },
+    {
+      "artefact": "interventions.json",
+      "path": "runs[19].elapsed_ms",
+      "detail": "634.74 != 636.41"
+    },
+    {
+      "artefact": "interventions.json",
+      "path": "runs[20].elapsed_ms",
+      "detail": "637.1 != 639.71"
+    },
+    {
+      "artefact": "interventions.json",
+      "path": "runs[21].elapsed_ms",
+      "detail": "627.88 != 648.99"
+    },
+    {
+      "artefact": "interventions.json",
+      "path": "runs[22].elapsed_ms",
+      "detail": "635.93 != 629.6"
+    },
+    {
+      "artefact": "interventions.json",
+      "path": "runs[23].elapsed_ms",
+      "detail": "641.13 != 630.51"
+    },
+    {
+      "artefact": "interventions.json",
+      "path": "runs[24].elapsed_ms",
+      "detail": "628.75 != 631.74"
+    },
+    {
+      "artefact": "interventions.json",
+      "path": "runs[25].elapsed_ms",
+      "detail": "645.33 != 681.31"
+    },
+    {
+      "artefact": "interventions.json",
+      "path": "runs[26].elapsed_ms",
+      "detail": "636.75 != 710.42"
+    },
+    {
+      "artefact": "interventions.json",
+      "path": "runs[27].elapsed_ms",
+      "detail": "631.52 != 672.75"
+    },
+    {
+      "artefact": "interventions.json",
+      "path": "runs[28].elapsed_ms",
+      "detail": "618.58 != 724.61"
+    },
+    {
+      "artefact": "interventions.json",
+      "path": "runs[29].elapsed_ms",
+      "detail": "607.32 != 735.45"
+    },
+    {
+      "artefact": "interventions.json",
+      "path": "runs[30].elapsed_ms",
+      "detail": "640.65 != 749.59"
+    },
+    {
+      "artefact": "interventions.json",
+      "path": "runs[31].elapsed_ms",
+      "detail": "640.31 != 758.72"
+    },
+    {
+      "artefact": "interventions.json",
+      "path": "runs[32].elapsed_ms",
+      "detail": "633.61 != 747.41"
+    },
+    {
+      "artefact": "interventions.json",
+      "path": "runs[33].elapsed_ms",
+      "detail": "646.4 != 798.43"
+    },
+    {
+      "artefact": "interventions.json",
+      "path": "runs[34].elapsed_ms",
+      "detail": "649.08 != 730.11"
+    },
+    {
+      "artefact": "interventions.json",
+      "path": "runs[35].elapsed_ms",
+      "detail": "642.64 != 721.15"
+    },
+    {
+      "artefact": "interventions.json",
+      "path": "runs[36].elapsed_ms",
+      "detail": "653.14 != 690.34"
+    },
+    {
+      "artefact": "interventions.json",
+      "path": "runs[37].elapsed_ms",
+      "detail": "646.45 != 651.73"
+    },
+    {
+      "artefact": "interventions.json",
+      "path": "runs[38].elapsed_ms",
+      "detail": "640.75 != 648.74"
+    },
+    {
+      "artefact": "interventions.json",
+      "path": "runs[39].elapsed_ms",
+      "detail": "637.91 != 626.76"
+    },
+    {
+      "artefact": "interventions.json",
+      "path": "runs[40].elapsed_ms",
+      "detail": "670.0 != 688.06"
+    },
+    {
+      "artefact": "interventions.json",
+      "path": "runs[41].elapsed_ms",
+      "detail": "661.15 != 780.42"
+    },
+    {
+      "artefact": "interventions.json",
+      "path": "runs[42].elapsed_ms",
+      "detail": "672.21 != 780.23"
+    },
+    {
+      "artefact": "interventions.json",
+      "path": "runs[43].elapsed_ms",
+      "detail": "631.05 != 762.54"
+    },
+    {
+      "artefact": "interventions.json",
+      "path": "runs[44].elapsed_ms",
+      "detail": "628.02 != 745.96"
+    },
+    {
+      "artefact": "interventions.json",
+      "path": "runs[45].elapsed_ms",
+      "detail": "620.62 != 735.01"
+    },
+    {
+      "artefact": "interventions.json",
+      "path": "runs[46].elapsed_ms",
+      "detail": "663.16 != 753.17"
+    },
+    {
+      "artefact": "interventions.json",
+      "path": "runs[47].elapsed_ms",
+      "detail": "664.08 != 744.78"
+    },
+    {
+      "artefact": "interventions.json",
+      "path": "runs[48].elapsed_ms",
+      "detail": "652.1 != 780.65"
+    },
+    {
+      "artefact": "interventions.json",
+      "path": "runs[49].elapsed_ms",
+      "detail": "653.0 != 768.96"
+    },
+    {
+      "artefact": "interventions.json",
+      "path": "runs[50].elapsed_ms",
+      "detail": "646.39 != 774.68"
+    },
+    {
+      "artefact": "interventions.json",
+      "path": "runs[51].elapsed_ms",
+      "detail": "647.58 != 790.2"
+    },
+    {
+      "artefact": "interventions.json",
+      "path": "runs[52].elapsed_ms",
+      "detail": "649.02 != 756.4"
+    },
+    {
+      "artefact": "interventions.json",
+      "path": "runs[53].elapsed_ms",
+      "detail": "606.02 != 743.03"
+    },
+    {
+      "artefact": "interventions.json",
+      "path": "runs[54].elapsed_ms",
+      "detail": "654.8 != 774.02"
+    },
+    {
+      "artefact": "interventions.json",
+      "path": "runs[55].elapsed_ms",
+      "detail": "682.55 != 780.06"
+    },
+    {
+      "artefact": "interventions.json",
+      "path": "runs[56].elapsed_ms",
+      "detail": "683.65 != 782.13"
+    },
+    {
+      "artefact": "interventions.json",
+      "path": "runs[57].elapsed_ms",
+      "detail": "661.72 != 782.02"
+    },
+    {
+      "artefact": "interventions.json",
+      "path": "runs[58].elapsed_ms",
+      "detail": "672.21 != 799.66"
+    },
+    {
+      "artefact": "interventions.json",
+      "path": "runs[59].elapsed_ms",
+      "detail": "710.66 != 816.19"
+    },
+    {
+      "artefact": "interventions.json",
+      "path": "runs[60].elapsed_ms",
+      "detail": "645.58 != 798.85"
+    },
+    {
+      "artefact": "interventions.json",
+      "path": "runs[61].elapsed_ms",
+      "detail": "639.3 != 780.05"
+    },
+    {
+      "artefact": "interventions.json",
+      "path": "runs[62].elapsed_ms",
+      "detail": "680.3 != 787.1"
+    },
+    {
+      "artefact": "interventions.json",
+      "path": "runs[63].elapsed_ms",
+      "detail": "685.37 != 785.02"
+    },
+    {
+      "artefact": "interventions.json",
+      "path": "runs[64].elapsed_ms",
+      "detail": "669.35 != 818.77"
+    },
+    {
+      "artefact": "interventions.json",
+      "path": "runs[65].elapsed_ms",
+      "detail": "651.13 != 847.67"
+    },
+    {
+      "artefact": "interventions.json",
+      "path": "runs[66].elapsed_ms",
+      "detail": "687.89 != 825.14"
+    },
+    {
+      "artefact": "interventions.json",
+      "path": "runs[67].elapsed_ms",
+      "detail": "693.77 != 806.08"
+    },
+    {
+      "artefact": "interventions.json",
+      "path": "runs[68].elapsed_ms",
+      "detail": "671.96 != 808.65"
+    },
+    {
+      "artefact": "interventions.json",
+      "path": "runs[69].elapsed_ms",
+      "detail": "728.39 != 798.55"
+    },
+    {
+      "artefact": "interventions.json",
+      "path": "runs[70].elapsed_ms",
+      "detail": "691.91 != 798.39"
+    },
+    {
+      "artefact": "interventions.json",
+      "path": "runs[71].elapsed_ms",
+      "detail": "727.94 != 790.83"
+    },
+    {
+      "artefact": "interventions.json",
+      "path": "runs[72].elapsed_ms",
+      "detail": "712.76 != 787.85"
+    },
+    {
+      "artefact": "interventions.json",
+      "path": "runs[73].elapsed_ms",
+      "detail": "670.91 != 794.34"
+    },
+    {
+      "artefact": "interventions.json",
+      "path": "runs[74].elapsed_ms",
+      "detail": "725.76 != 857.91"
+    },
+    {
+      "artefact": "interventions.json",
+      "path": "runs[75].elapsed_ms",
+      "detail": "687.56 != 850.13"
+    },
+    {
+      "artefact": "interventions.json",
+      "path": "runs[76].elapsed_ms",
+      "detail": "675.94 != 848.05"
+    },
+    {
+      "artefact": "interventions.json",
+      "path": "runs[77].elapsed_ms",
+      "detail": "679.65 != 941.42"
+    },
+    {
+      "artefact": "interventions.json",
+      "path": "runs[78].elapsed_ms",
+      "detail": "682.95 != 879.27"
+    },
+    {
+      "artefact": "interventions.json",
+      "path": "runs[79].elapsed_ms",
+      "detail": "721.27 != 807.74"
+    },
+    {
+      "artefact": "interventions.json",
+      "path": "runs[80].elapsed_ms",
+      "detail": "676.73 != 828.49"
+    },
+    {
+      "artefact": "interventions.json",
+      "path": "runs[81].elapsed_ms",
+      "detail": "673.49 != 832.83"
+    },
+    {
+      "artefact": "interventions.json",
+      "path": "runs[82].elapsed_ms",
+      "detail": "693.78 != 820.03"
+    },
+    {
+      "artefact": "interventions.json",
+      "path": "runs[83].elapsed_ms",
+      "detail": "700.81 != 843.78"
+    },
+    {
+      "artefact": "interventions.json",
+      "path": "runs[84].elapsed_ms",
+      "detail": "686.7 != 812.78"
+    },
+    {
+      "artefact": "interventions.json",
+      "path": "runs[85].elapsed_ms",
+      "detail": "664.13 != 797.11"
+    },
+    {
+      "artefact": "interventions.json",
+      "path": "runs[86].elapsed_ms",
+      "detail": "682.13 != 812.67"
+    },
+    {
+      "artefact": "interventions.json",
+      "path": "runs[87].elapsed_ms",
+      "detail": "706.78 != 806.75"
+    },
+    {
+      "artefact": "interventions.json",
+      "path": "runs[88].elapsed_ms",
+      "detail": "742.44 != 843.8"
+    },
+    {
+      "artefact": "interventions.json",
+      "path": "runs[89].elapsed_ms",
+      "detail": "687.77 != 842.49"
+    },
+    {
+      "artefact": "interventions.json",
+      "path": "runs[90].elapsed_ms",
+      "detail": "657.76 != 784.19"
+    },
+    {
+      "artefact": "interventions.json",
+      "path": "runs[91].elapsed_ms",
+      "detail": "643.51 != 800.77"
+    },
+    {
+      "artefact": "interventions.json",
+      "path": "runs[92].elapsed_ms",
+      "detail": "649.86 != 794.39"
+    },
+    {
+      "artefact": "interventions.json",
+      "path": "runs[93].elapsed_ms",
+      "detail": "653.22 != 867.95"
+    },
+    {
+      "artefact": "interventions.json",
+      "path": "runs[94].elapsed_ms",
+      "detail": "657.27 != 826.57"
+    },
+    {
+      "artefact": "interventions.json",
+      "path": "runs[95].elapsed_ms",
+      "detail": "633.77 != 700.8"
+    },
+    {
+      "artefact": "interventions.json",
+      "path": "runs[96].elapsed_ms",
+      "detail": "649.11 != 755.37"
+    },
+    {
+      "artefact": "interventions.json",
+      "path": "runs[97].elapsed_ms",
+      "detail": "638.79 != 808.72"
+    },
+    {
+      "artefact": "interventions.json",
+      "path": "runs[98].elapsed_ms",
+      "detail": "671.15 != 779.21"
+    },
+    {
+      "artefact": "interventions.json",
+      "path": "runs[99].elapsed_ms",
+      "detail": "635.95 != 820.05"
+    },
+    {
+      "artefact": "interventions.json",
+      "path": "runs[100].elapsed_ms",
+      "detail": "646.71 != 781.94"
+    },
+    {
+      "artefact": "interventions.json",
+      "path": "runs[101].elapsed_ms",
+      "detail": "654.54 != 780.2"
+    },
+    {
+      "artefact": "interventions.json",
+      "path": "runs[102].elapsed_ms",
+      "detail": "668.08 != 796.83"
+    },
+    {
+      "artefact": "interventions.json",
+      "path": "runs[103].elapsed_ms",
+      "detail": "638.22 != 799.34"
+    },
+    {
+      "artefact": "interventions.json",
+      "path": "runs[104].elapsed_ms",
+      "detail": "649.19 != 813.44"
+    },
+    {
+      "artefact": "interventions.json",
+      "path": "runs[105].elapsed_ms",
+      "detail": "681.32 != 816.38"
+    },
+    {
+      "artefact": "interventions.json",
+      "path": "runs[106].elapsed_ms",
+      "detail": "695.38 != 842.2"
+    },
+    {
+      "artefact": "interventions.json",
+      "path": "runs[107].elapsed_ms",
+      "detail": "675.72 != 879.71"
+    },
+    {
+      "artefact": "interventions.json",
+      "path": "runs[108].elapsed_ms",
+      "detail": "674.95 != 864.35"
+    },
+    {
+      "artefact": "interventions.json",
+      "path": "runs[109].elapsed_ms",
+      "detail": "712.62 != 849.23"
+    },
+    {
+      "artefact": "interventions.json",
+      "path": "runs[110].elapsed_ms",
+      "detail": "712.85 != 842.67"
+    },
+    {
+      "artefact": "interventions.json",
+      "path": "runs[111].elapsed_ms",
+      "detail": "695.38 != 846.71"
+    },
+    {
+      "artefact": "interventions.json",
+      "path": "runs[112].elapsed_ms",
+      "detail": "676.97 != 902.34"
+    },
+    {
+      "artefact": "interventions.json",
+      "path": "runs[113].elapsed_ms",
+      "detail": "681.41 != 848.61"
+    },
+    {
+      "artefact": "interventions.json",
+      "path": "runs[114].elapsed_ms",
+      "detail": "717.61 != 823.18"
+    },
+    {
+      "artefact": "interventions.json",
+      "path": "runs[115].elapsed_ms",
+      "detail": "678.8 != 815.58"
+    },
+    {
+      "artefact": "interventions.json",
+      "path": "runs[116].elapsed_ms",
+      "detail": "684.95 != 808.91"
+    },
+    {
+      "artefact": "interventions.json",
+      "path": "runs[117].elapsed_ms",
+      "detail": "695.98 != 818.07"
+    },
+    {
+      "artefact": "interventions.json",
+      "path": "runs[118].elapsed_ms",
+      "detail": "709.31 != 842.94"
+    },
+    {
+      "artefact": "interventions.json",
+      "path": "runs[119].elapsed_ms",
+      "detail": "683.79 != 798.79"
+    },
+    {
+      "artefact": "interventions.json",
+      "path": "runs[120].elapsed_ms",
+      "detail": "676.55 != 806.71"
+    },
+    {
+      "artefact": "interventions.json",
+      "path": "runs[121].elapsed_ms",
+      "detail": "688.46 != 820.3"
+    },
+    {
+      "artefact": "interventions.json",
+      "path": "runs[122].elapsed_ms",
+      "detail": "720.51 != 857.93"
+    },
+    {
+      "artefact": "interventions.json",
+      "path": "runs[123].elapsed_ms",
+      "detail": "698.77 != 832.71"
+    },
+    {
+      "artefact": "interventions.json",
+      "path": "runs[124].elapsed_ms",
+      "detail": "700.14 != 790.75"
+    },
+    {
+      "artefact": "interventions.json",
+      "path": "runs[125].elapsed_ms",
+      "detail": "702.58 != 825.52"
+    },
+    {
+      "artefact": "interventions.json",
+      "path": "runs[126].elapsed_ms",
+      "detail": "651.44 != 789.69"
+    },
+    {
+      "artefact": "interventions.json",
+      "path": "runs[127].elapsed_ms",
+      "detail": "643.07 != 784.73"
+    },
+    {
+      "artefact": "interventions.json",
+      "path": "runs[128].elapsed_ms",
+      "detail": "645.54 != 774.87"
+    },
+    {
+      "artefact": "interventions.json",
+      "path": "runs[129].elapsed_ms",
+      "detail": "641.02 != 773.26"
+    },
+    {
+      "artefact": "interventions.json",
+      "path": "runs[130].elapsed_ms",
+      "detail": "644.88 != 816.68"
+    },
+    {
+      "artefact": "interventions.json",
+      "path": "runs[131].elapsed_ms",
+      "detail": "641.73 != 805.68"
+    },
+    {
+      "artefact": "interventions.json",
+      "path": "runs[132].elapsed_ms",
+      "detail": "675.46 != 787.75"
+    },
+    {
+      "artefact": "interventions.json",
+      "path": "runs[133].elapsed_ms",
+      "detail": "705.97 != 793.88"
+    },
+    {
+      "artefact": "interventions.json",
+      "path": "runs[134].elapsed_ms",
+      "detail": "701.22 != 777.52"
+    },
+    {
+      "artefact": "interventions.json",
+      "path": "runs[135].elapsed_ms",
+      "detail": "674.51 != 810.93"
+    },
+    {
+      "artefact": "interventions.json",
+      "path": "runs[136].elapsed_ms",
+      "detail": "634.9 != 775.84"
+    },
+    {
+      "artefact": "interventions.json",
+      "path": "runs[137].elapsed_ms",
+      "detail": "643.27 != 788.92"
+    },
+    {
+      "artefact": "interventions.json",
+      "path": "runs[138].elapsed_ms",
+      "detail": "688.33 != 812.4"
+    },
+    {
+      "artefact": "interventions.json",
+      "path": "runs[139].elapsed_ms",
+      "detail": "686.28 != 873.86"
+    },
+    {
+      "artefact": "interventions.json",
+      "path": "runs[140].elapsed_ms",
+      "detail": "676.17 != 845.73"
+    },
+    {
+      "artefact": "interventions.json",
+      "path": "runs[141].elapsed_ms",
+      "detail": "668.53 != 815.37"
+    },
+    {
+      "artefact": "interventions.json",
+      "path": "runs[142].elapsed_ms",
+      "detail": "669.88 != 822.15"
+    },
+    {
+      "artefact": "interventions.json",
+      "path": "runs[143].elapsed_ms",
+      "detail": "655.77 != 882.28"
+    },
+    {
+      "artefact": "interventions.json",
+      "path": "runs[144].elapsed_ms",
+      "detail": "668.58 != 831.16"
+    },
+    {
+      "artefact": "interventions.json",
+      "path": "runs[145].elapsed_ms",
+      "detail": "691.46 != 847.11"
+    },
+    {
+      "artefact": "interventions.json",
+      "path": "runs[146].elapsed_ms",
+      "detail": "671.26 != 847.3"
+    },
+    {
+      "artefact": "interventions.json",
+      "path": "runs[147].elapsed_ms",
+      "detail": "704.53 != 835.67"
+    },
+    {
+      "artefact": "interventions.json",
+      "path": "runs[148].elapsed_ms",
+      "detail": "674.18 != 808.09"
+    },
+    {
+      "artefact": "interventions.json",
+      "path": "runs[149].elapsed_ms",
+      "detail": "708.23 != 814.56"
+    },
+    {
+      "artefact": "interventions.json",
+      "path": "runs[150].elapsed_ms",
+      "detail": "689.55 != 804.74"
+    },
+    {
+      "artefact": "interventions.json",
+      "path": "runs[151].elapsed_ms",
+      "detail": "672.8 != 867.46"
+    },
+    {
+      "artefact": "interventions.json",
+      "path": "runs[152].elapsed_ms",
+      "detail": "686.02 != 818.2"
+    },
+    {
+      "artefact": "interventions.json",
+      "path": "runs[153].elapsed_ms",
+      "detail": "706.36 != 795.85"
+    },
+    {
+      "artefact": "interventions.json",
+      "path": "runs[154].elapsed_ms",
+      "detail": "666.95 != 796.38"
+    },
+    {
+      "artefact": "interventions.json",
+      "path": "runs[155].elapsed_ms",
+      "detail": "644.15 != 806.85"
+    },
+    {
+      "artefact": "interventions.json",
+      "path": "runs[156].elapsed_ms",
+      "detail": "669.25 != 859.4"
+    },
+    {
+      "artefact": "interventions.json",
+      "path": "runs[157].elapsed_ms",
+      "detail": "676.19 != 808.14"
+    },
+    {
+      "artefact": "interventions.json",
+      "path": "runs[158].elapsed_ms",
+      "detail": "656.63 != 816.46"
+    },
+    {
+      "artefact": "interventions.json",
+      "path": "runs[159].elapsed_ms",
+      "detail": "663.08 != 817.04"
+    },
+    {
+      "artefact": "interventions.json",
+      "path": "runs[160].elapsed_ms",
+      "detail": "696.85 != 817.58"
+    },
+    {
+      "artefact": "interventions.json",
+      "path": "runs[161].elapsed_ms",
+      "detail": "649.7 != 809.1"
+    },
+    {
+      "artefact": "interventions.json",
+      "path": "runs[162].elapsed_ms",
+      "detail": "674.61 != 762.33"
+    },
+    {
+      "artefact": "interventions.json",
+      "path": "runs[163].elapsed_ms",
+      "detail": "635.29 != 758.65"
+    },
+    {
+      "artefact": "interventions.json",
+      "path": "runs[164].elapsed_ms",
+      "detail": "638.96 != 759.39"
+    },
+    {
+      "artefact": "interventions.json",
+      "path": "runs[165].elapsed_ms",
+      "detail": "687.67 != 774.8"
+    },
+    {
+      "artefact": "interventions.json",
+      "path": "runs[166].elapsed_ms",
+      "detail": "641.79 != 772.91"
+    },
+    {
+      "artefact": "interventions.json",
+      "path": "runs[167].elapsed_ms",
+      "detail": "660.23 != 792.26"
+    },
+    {
+      "artefact": "interventions.json",
+      "path": "runs[168].elapsed_ms",
+      "detail": "691.9 != 778.82"
+    },
+    {
+      "artefact": "interventions.json",
+      "path": "runs[169].elapsed_ms",
+      "detail": "671.14 != 762.27"
+    },
+    {
+      "artefact": "interventions.json",
+      "path": "runs[170].elapsed_ms",
+      "detail": "654.61 != 801.07"
+    },
+    {
+      "artefact": "interventions.json",
+      "path": "runs[171].elapsed_ms",
+      "detail": "652.89 != 768.3"
+    },
+    {
+      "artefact": "interventions.json",
+      "path": "runs[172].elapsed_ms",
+      "detail": "641.0 != 758.25"
+    },
+    {
+      "artefact": "interventions.json",
+      "path": "runs[173].elapsed_ms",
+      "detail": "650.01 != 751.51"
+    },
+    {
+      "artefact": "interventions.json",
+      "path": "runs[174].elapsed_ms",
+      "detail": "629.09 != 765.86"
+    },
+    {
+      "artefact": "interventions.json",
+      "path": "runs[175].elapsed_ms",
+      "detail": "634.31 != 766.71"
+    },
+    {
+      "artefact": "interventions.json",
+      "path": "runs[176].elapsed_ms",
+      "detail": "639.17 != 757.66"
+    },
+    {
+      "artefact": "interventions.json",
+      "path": "runs[177].elapsed_ms",
+      "detail": "642.33 != 775.82"
+    },
+    {
+      "artefact": "interventions.json",
+      "path": "runs[178].elapsed_ms",
+      "detail": "660.59 != 754.43"
+    },
+    {
+      "artefact": "interventions.json",
+      "path": "runs[179].elapsed_ms",
+      "detail": "661.74 != 754.31"
+    },
+    {
+      "artefact": "interventions.json",
+      "path": "runs[180].elapsed_ms",
+      "detail": "685.13 != 753.67"
+    },
+    {
+      "artefact": "interventions.json",
+      "path": "runs[181].elapsed_ms",
+      "detail": "665.45 != 757.19"
+    },
+    {
+      "artefact": "interventions.json",
+      "path": "runs[182].elapsed_ms",
+      "detail": "635.68 != 777.52"
+    },
+    {
+      "artefact": "interventions.json",
+      "path": "runs[183].elapsed_ms",
+      "detail": "676.96 != 789.28"
+    },
+    {
+      "artefact": "interventions.json",
+      "path": "runs[184].elapsed_ms",
+      "detail": "773.74 != 782.23"
+    },
+    {
+      "artefact": "interventions.json",
+      "path": "runs[185].elapsed_ms",
+      "detail": "786.3 != 778.73"
+    },
+    {
+      "artefact": "interventions.json",
+      "path": "runs[186].elapsed_ms",
+      "detail": "746.95 != 803.87"
+    },
+    {
+      "artefact": "interventions.json",
+      "path": "runs[187].elapsed_ms",
+      "detail": "812.48 != 801.27"
+    },
+    {
+      "artefact": "interventions.json",
+      "path": "runs[188].elapsed_ms",
+      "detail": "768.58 != 790.19"
+    },
+    {
+      "artefact": "interventions.json",
+      "path": "runs[189].elapsed_ms",
+      "detail": "738.76 != 802.28"
+    },
+    {
+      "artefact": "interventions.json",
+      "path": "runs[190].elapsed_ms",
+      "detail": "737.43 != 795.93"
+    },
+    {
+      "artefact": "interventions.json",
+      "path": "runs[191].elapsed_ms",
+      "detail": "738.2 != 786.63"
+    },
+    {
+      "artefact": "interventions.json",
+      "path": "runs[192].elapsed_ms",
+      "detail": "659.47 != 835.0"
+    },
+    {
+      "artefact": "interventions.json",
+      "path": "runs[193].elapsed_ms",
+      "detail": "655.91 != 825.69"
+    },
+    {
+      "artefact": "interventions.json",
+      "path": "runs[194].elapsed_ms",
+      "detail": "641.34 != 835.06"
+    },
+    {
+      "artefact": "interventions.json",
+      "path": "runs[195].elapsed_ms",
+      "detail": "641.09 != 834.65"
+    },
+    {
+      "artefact": "interventions.json",
+      "path": "runs[196].elapsed_ms",
+      "detail": "673.43 != 810.8"
+    },
+    {
+      "artefact": "interventions.json",
+      "path": "runs[197].elapsed_ms",
+      "detail": "654.08 != 779.09"
+    },
+    {
+      "artefact": "interventions.json",
+      "path": "runs[198].elapsed_ms",
+      "detail": "615.94 != 752.03"
+    },
+    {
+      "artefact": "interventions.json",
+      "path": "runs[199].elapsed_ms",
+      "detail": "614.9 != 758.94"
+    },
+    {
+      "artefact": "interventions.json",
+      "path": "runs[200].elapsed_ms",
+      "detail": "623.8 != 788.61"
+    },
+    {
+      "artefact": "interventions.json",
+      "path": "runs[201].elapsed_ms",
+      "detail": "645.76 != 825.69"
+    },
+    {
+      "artefact": "interventions.json",
+      "path": "runs[202].elapsed_ms",
+      "detail": "629.45 != 735.1"
+    },
+    {
+      "artefact": "interventions.json",
+      "path": "runs[203].elapsed_ms",
+      "detail": "605.23 != 720.54"
+    },
+    {
+      "artefact": "interventions.json",
+      "path": "runs[204].elapsed_ms",
+      "detail": "611.14 != 752.47"
+    },
+    {
+      "artefact": "interventions.json",
+      "path": "runs[205].elapsed_ms",
+      "detail": "648.64 != 770.01"
+    },
+    {
+      "artefact": "interventions.json",
+      "path": "runs[206].elapsed_ms",
+      "detail": "662.07 != 762.94"
+    },
+    {
+      "artefact": "interventions.json",
+      "path": "runs[207].elapsed_ms",
+      "detail": "609.36 != 773.91"
+    },
+    {
+      "artefact": "interventions.json",
+      "path": "runs[208].elapsed_ms",
+      "detail": "624.36 != 851.05"
+    },
+    {
+      "artefact": "interventions.json",
+      "path": "runs[209].elapsed_ms",
+      "detail": "658.83 != 780.02"
+    },
+    {
+      "artefact": "interventions.json",
+      "path": "runs[210].elapsed_ms",
+      "detail": "625.15 != 774.8"
+    },
+    {
+      "artefact": "interventions.json",
+      "path": "runs[211].elapsed_ms",
+      "detail": "610.18 != 797.66"
+    },
+    {
+      "artefact": "interventions.json",
+      "path": "runs[212].elapsed_ms",
+      "detail": "614.56 != 778.98"
+    },
+    {
+      "artefact": "interventions.json",
+      "path": "runs[213].elapsed_ms",
+      "detail": "631.67 != 822.05"
+    },
+    {
+      "artefact": "interventions.json",
+      "path": "runs[214].elapsed_ms",
+      "detail": "635.18 != 810.6"
+    },
+    {
+      "artefact": "interventions.json",
+      "path": "runs[215].elapsed_ms",
+      "detail": "649.79 != 833.83"
+    },
+    {
+      "artefact": "interventions.json",
+      "path": "runs[216].elapsed_ms",
+      "detail": "651.17 != 810.41"
+    },
+    {
+      "artefact": "interventions.json",
+      "path": "runs[217].elapsed_ms",
+      "detail": "625.39 != 836.29"
+    },
+    {
+      "artefact": "interventions.json",
+      "path": "runs[218].elapsed_ms",
+      "detail": "615.03 != 782.5"
+    },
+    {
+      "artefact": "interventions.json",
+      "path": "runs[219].elapsed_ms",
+      "detail": "610.67 != 784.88"
+    },
+    {
+      "artefact": "interventions.json",
+      "path": "runs[220].elapsed_ms",
+      "detail": "606.13 != 823.86"
+    },
+    {
+      "artefact": "interventions.json",
+      "path": "runs[221].elapsed_ms",
+      "detail": "608.2 != 781.72"
+    },
+    {
+      "artefact": "interventions.json",
+      "path": "runs[222].elapsed_ms",
+      "detail": "603.51 != 768.53"
+    },
+    {
+      "artefact": "interventions.json",
+      "path": "runs[223].elapsed_ms",
+      "detail": "606.55 != 752.34"
+    },
+    {
+      "artefact": "interventions.json",
+      "path": "runs[224].elapsed_ms",
+      "detail": "607.16 != 736.27"
+    },
+    {
+      "artefact": "interventions.json",
+      "path": "runs[225].elapsed_ms",
+      "detail": "595.67 != 728.15"
+    },
+    {
+      "artefact": "interventions.json",
+      "path": "runs[226].elapsed_ms",
+      "detail": "589.25 != 729.29"
+    },
+    {
+      "artefact": "interventions.json",
+      "path": "runs[227].elapsed_ms",
+      "detail": "596.8 != 738.21"
+    },
+    {
+      "artefact": "interventions.json",
+      "path": "runs[228].elapsed_ms",
+      "detail": "589.2 != 744.62"
+    },
+    {
+      "artefact": "interventions.json",
+      "path": "runs[229].elapsed_ms",
+      "detail": "650.51 != 749.3"
+    },
+    {
+      "artefact": "interventions.json",
+      "path": "runs[230].elapsed_ms",
+      "detail": "613.75 != 755.03"
+    },
+    {
+      "artefact": "interventions.json",
+      "path": "runs[231].elapsed_ms",
+      "detail": "594.19 != 729.04"
+    },
+    {
+      "artefact": "interventions.json",
+      "path": "runs[232].elapsed_ms",
+      "detail": "676.32 != 759.67"
+    },
+    {
+      "artefact": "interventions.json",
+      "path": "runs[233].elapsed_ms",
+      "detail": "654.01 != 778.77"
+    }
+  ],
+  "provenance": [
+    {
+      "artefact": "interventions.json",
+      "path": "hardware.git.head",
+      "detail": "'84faf35f7830adea5a2ba527b4e687b56182f0d8' != '02015ff93a2385e0f78b44894cec4b63244c9fff'"
+    }
+  ],
+  "ok": true,
+  "summary": {
+    "artefacts": 1,
+    "provenance_differences": 1,
+    "identical": 0,
+    "volatile_only": 1,
+    "substantive": 0
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "cache_handle": {
+    "config_hash_matches_reality": true,
+    "context_digest_matches_prompt": true,
+    "durable": false,
+    "has_past_key_values": true,
+    "position": 11,
+    "type": "HFCheckpoint"
+  },
+  "checkpoint_kinds_advertised": [
+    "hidden",
+    "metadata_only"
+  ],
+  "honesty": "No simulated checkpoint is labelled real here. `kv_cache` is refused by the adapter, `hidden` is a serialised hidden-state tensor whose restore has not been demonstrated, and neither is claimed as a durable cache.",
+  "ok": true,
+  "persistence": {
+    "cache_handle_survives_roundtrip": false,
+    "declared_vs_actual": {
+      "checkpoint_contract_unit_tested": true,
+      "engine_calls_artifact_store": false,
+      "engine_calls_save_checkpoint": false
+    },
+    "explanation": "`Reality.cache_handle` is a live Python object and is not serialised. The durable path is `CheckpointMeta` in the Reality document plus bytes in an artefact store, and the API does not wire an artefact store, so `checkpoint_id` stays null on every served run.",
+    "reality_checkpoint_id_after_roundtrip": null
+  },
+  "save_results": {
+    "hidden": {
+      "bytes": 171,
+      "note": "",
+      "ok": true
+    },
+    "kv_cache": {
+      "error": "CapabilityUnsupported: durable kv_cache checkpoints are not verified on this runtime; use kind='hidden' or 'metadata_only'",
+      "ok": false
+    },
+    "metadata_only": {
+      "bytes": 0,
+      "note": "empty payload by design",
+      "ok": true
+    }
+  }
+}

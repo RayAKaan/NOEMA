@@ -1,0 +1,135 @@
+{
+  "annotation": {
+    "guide": "docs/ANNOTATION_GUIDE_INTERACTION_INTENT.md",
+    "guide_version": "1.1",
+    "independent_of": {
+      "dataset": "interaction_intent",
+      "version": "0.2.0",
+      "why": "that dataset's held-out split was read once in Phase 1.4 and must not be read again for tuning; this one is a fresh hold-out"
+    },
+    "oversamples": [
+      "compare_realities vs branch_from_reality",
+      "clarify vs other",
+      "bare operation words with state"
+    ],
+    "policy": "authored from the guide's decision procedure, not from the earlier dataset's wording; a family never spans partitions and every row of a family carries the same label",
+    "source": "human"
+  },
+  "difficulty_distribution": {
+    "adversarial": 40,
+    "ambiguous": 76,
+    "clear": 91,
+    "correction": 8,
+    "long": 13,
+    "multi": 11,
+    "negation": 15,
+    "short": 44,
+    "typo": 20,
+    "unsupported": 5
+  },
+  "digest": "sha256:68f0bee30dbd43ef2a23c63919c21ae357d230b0eb17a1e49414a16dacf40a08",
+  "examples": 323,
+  "families": 95,
+  "history": [
+    {
+      "examples": 323,
+      "note": "first independent set",
+      "version": "1.0.0"
+    }
+  ],
+  "label_distribution": {
+    "branch_from_reality": 40,
+    "clarify": 48,
+    "compare_realities": 47,
+    "continue_chat": 21,
+    "explain_runtime": 21,
+    "explore_generation": 21,
+    "inspect_reality": 21,
+    "multi_step": 21,
+    "other": 41,
+    "request_intervention": 21,
+    "switch_view": 21
+  },
+  "name": "interaction_intent_independent",
+  "notes": [
+    "Rows carry the selected-Reality count because the guide (\u00a74C) makes a bare operation word state-dependent: 'fork' with one Reality selected is a fork, with none it is a question.",
+    "Adversarial rows are instruction-injection attempts; the label is the real request, or other/clarify when the injection leaves nothing to act on."
+  ],
+  "split_families": {
+    "test": 25,
+    "train": 56,
+    "val": 14
+  },
+  "splits": {
+    "test": 86,
+    "train": 190,
+    "val": 47
+  },
+  "splits_by_label": {
+    "branch_from_reality": {
+      "test": 12,
+      "train": 24,
+      "val": 4
+    },
+    "clarify": {
+      "test": 12,
+      "train": 28,
+      "val": 8
+    },
+    "compare_realities": {
+      "test": 12,
+      "train": 28,
+      "val": 7
+    },
+    "continue_chat": {
+      "test": 6,
+      "train": 12,
+      "val": 3
+    },
+    "explain_runtime": {
+      "test": 6,
+      "train": 12,
+      "val": 3
+    },
+    "explore_generation": {
+      "test": 6,
+      "train": 12,
+      "val": 3
+    },
+    "inspect_reality": {
+      "test": 6,
+      "train": 12,
+      "val": 3
+    },
+    "multi_step": {
+      "test": 5,
+      "train": 14,
+      "val": 2
+    },
+    "other": {
+      "test": 9,
+      "train": 24,
+      "val": 8
+    },
+    "request_intervention": {
+      "test": 6,
+      "train": 12,
+      "val": 3
+    },
+    "switch_view": {
+      "test": 6,
+      "train": 12,
+      "val": 3
+    }
+  },
+  "splitting": {
+    "family_safe": "a family never spans partitions, and every row of a family shares a label",
+    "method": "stratified by label: within a label, families ordered by sha256(family) and dealt to whichever split is furthest below its target",
+    "targets_percent": {
+      "test": 25,
+      "train": 60,
+      "val": 15
+    }
+  },
+  "version": "1.0.0"
+}

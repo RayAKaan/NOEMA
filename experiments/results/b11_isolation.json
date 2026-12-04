@@ -1,0 +1,130 @@
+{
+  "1_sequential_different_strength": {
+    "result": {
+      "weak_stable": true,
+      "weak": [
+        262,
+        3139,
+        286,
+        262,
+        4141,
+        2066,
+        13,
+        383
+      ],
+      "strong": [
+        257,
+        1256,
+        286,
+        1561,
+        546,
+        262,
+        366,
+        3605
+      ],
+      "hooks_after": 0
+    },
+    "seconds": 1.989,
+    "passed": true
+  },
+  "2_different_layers": {
+    "result": {
+      "layer6_moves_6": 0.9876325130462646,
+      "layer6_moves_2": 0.0,
+      "layer6_moves_10": 1.91162109375,
+      "layer2_moves_2": 0.8549849987030029,
+      "layer2_moves_6": 2.468994140625,
+      "no_backward_contamination": true,
+      "forward_propagation_expected": true,
+      "isolated": true
+    },
+    "seconds": 0.253,
+    "passed": true
+  },
+  "3_concurrent_threads": {
+    "result": {
+      "requests": 5,
+      "rounds": 2,
+      "mismatches": [],
+      "errors": [],
+      "hooks_before": 0,
+      "hooks_after_final": 0,
+      "isolated": true
+    },
+    "seconds": 7.62,
+    "passed": true
+  },
+  "4_cancellation_midway": {
+    "result": {
+      "cancelled": true,
+      "tokens_before_cancel": 3,
+      "hooks_before": 0,
+      "hooks_after": 0,
+      "leaked_hooks": 0,
+      "next_request_unaffected": true
+    },
+    "seconds": 1.304,
+    "passed": true
+  },
+  "5_failure_during_execution": {
+    "result": {
+      "raised": true,
+      "leaked_hooks": 0,
+      "recovered": true
+    },
+    "seconds": 1.016,
+    "passed": true
+  },
+  "6_cache_aliasing": {
+    "result": {
+      "same_cache_object": false,
+      "branches_identical": true,
+      "shared_cache_untouched": true,
+      "branch_cache_grew": true,
+      "isolated": true
+    },
+    "seconds": 0.904,
+    "passed": true
+  },
+  "7_after_removal": {
+    "result": {
+      "equal": true,
+      "hooks": 0,
+      "tokens": [
+        262,
+        3139,
+        286,
+        262,
+        4141,
+        2066,
+        11,
+        290
+      ]
+    },
+    "seconds": 2.417,
+    "passed": true
+  },
+  "8_cache_refuses_cross_config_reuse": {
+    "result": {
+      "same_config_allows_reuse": true,
+      "different_strength_raises": true,
+      "different_prefix_raises": true,
+      "behaves_like_contract_b": true
+    },
+    "seconds": 0.174,
+    "passed": true
+  },
+  "summary": {
+    "seconds": 21.44,
+    "final_hook_count": 0,
+    "hook_leak": false,
+    "failed_experiments": [],
+    "isolation_established": true,
+    "execution_boundary": "one in-flight forward per model instance (HFHooksAdapter.MAX_IN_FLIGHT)",
+    "env": {
+      "device": "cpu",
+      "dtype": "float32",
+      "model": "gpt2"
+    }
+  }
+}

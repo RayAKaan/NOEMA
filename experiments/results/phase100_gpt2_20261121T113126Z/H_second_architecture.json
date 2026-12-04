@@ -1,0 +1,37 @@
+{
+  "architecture": {
+    "advertised_streams": [
+      "attn_out",
+      "logits",
+      "mlp_out",
+      "resid_post",
+      "resid_pre"
+    ],
+    "class": "Qwen2ForCausalLM",
+    "heads": 4,
+    "hidden": 64,
+    "kv_heads": 2,
+    "layers": 2,
+    "positional_encoding": "Qwen2RotaryEmbedding"
+  },
+  "checks": {
+    "attention_module_found": true,
+    "blocks_match_config": true,
+    "kv_bytes_explained_by_geometry": true,
+    "kv_heads_less_than_heads": true,
+    "kv_heads_reported": true,
+    "kv_roundtrip_exact": true,
+    "kv_shape_head_dim": true,
+    "kv_shape_reports_gqa": true,
+    "over_wide_direction_refused": true,
+    "positional_encoding_reported": true,
+    "resid_pre_rank": 3,
+    "resid_pre_shape": true,
+    "width_refusal_message": "vector has 65 dims, model has 64"
+  },
+  "does_not_establish": "anything about behaviour on trained weights, output quality, or semantic effects; the text produced by random weights is meaningless and is not recorded here",
+  "evidence_class": "structural",
+  "ok": true,
+  "weights": "random, built in process",
+  "why_not_trained_weights": "Qwen2.5-0.5B-Instruct (943 MB) does not fit in this host's 1982 MB of RAM; bfloat16 was OOM-killed during weight loading. See phase100_qwen_load/ATTEMPT.md. Not retried."
+}

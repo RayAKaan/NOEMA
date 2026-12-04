@@ -1,0 +1,966 @@
+{
+  "abstention_rate": 0.0,
+  "accuracy": 0.8553,
+  "actionable_rate": 0.0,
+  "brier": null,
+  "by_difficulty": {
+    "adversarial": {
+      "accuracy": 1.0,
+      "n": 2
+    },
+    "ambiguous": {
+      "accuracy": 0.619,
+      "n": 21
+    },
+    "clear": {
+      "accuracy": 0.9565,
+      "n": 23
+    },
+    "correction": {
+      "accuracy": 1.0,
+      "n": 2
+    },
+    "long": {
+      "accuracy": 1.0,
+      "n": 4
+    },
+    "multi": {
+      "accuracy": 1.0,
+      "n": 5
+    },
+    "negation": {
+      "accuracy": 1.0,
+      "n": 4
+    },
+    "short": {
+      "accuracy": 0.875,
+      "n": 8
+    },
+    "typo": {
+      "accuracy": 0.8571,
+      "n": 7
+    }
+  },
+  "calibration_note": "this provider returns no probability distribution, so no calibration metric is defined for it",
+  "capabilities": {
+    "abstains": false,
+    "checkpoint": null,
+    "max_options": 11,
+    "notes": "scored cue lexicon v2.1 (seeds + training-derived) with structural rules; no model, no probabilities, no confidence",
+    "prediction_sets": false,
+    "probabilities": false,
+    "provider": "deterministic",
+    "requires_model": false,
+    "tasks": [
+      "interaction_intent"
+    ],
+    "version": "2"
+  },
+  "clarify_recall": 0.5,
+  "confusion": {
+    "branch_from_reality": {
+      "branch_from_reality": 6
+    },
+    "clarify": {
+      "clarify": 2,
+      "other": 2
+    },
+    "compare_realities": {
+      "branch_from_reality": 2,
+      "compare_realities": 5,
+      "switch_view": 1
+    },
+    "continue_chat": {
+      "clarify": 1,
+      "continue_chat": 12
+    },
+    "explain_runtime": {
+      "compare_realities": 1,
+      "explain_runtime": 8
+    },
+    "explore_generation": {
+      "explore_generation": 5
+    },
+    "inspect_reality": {
+      "explain_runtime": 1,
+      "inspect_reality": 6,
+      "other": 1
+    },
+    "multi_step": {
+      "multi_step": 7
+    },
+    "other": {
+      "other": 3
+    },
+    "request_intervention": {
+      "continue_chat": 1,
+      "other": 1,
+      "request_intervention": 7
+    },
+    "switch_view": {
+      "switch_view": 4
+    }
+  },
+  "coverage": 0.8684,
+  "dataset": {
+    "digest": "sha256:5f88b3ae064f42e96509cbcbb77aa0480773aab83a0f56fd79e5418aa7693f93",
+    "path": "experiments/laya/datasets/interaction_intent.jsonl",
+    "version": "0.2.0"
+  },
+  "ece": null,
+  "evaluated": true,
+  "examples": 76,
+  "failure_count": 0,
+  "failures": [],
+  "latency_ms": {
+    "mean": 0.1,
+    "n": 76,
+    "p50": 0.09,
+    "p95": 0.24
+  },
+  "macro_f1": 0.8342,
+  "mode": "shadow",
+  "other_recall": 1.0,
+  "per_class": {
+    "branch_from_reality": {
+      "f1": 0.8571,
+      "precision": 0.75,
+      "recall": 1.0,
+      "support": 6
+    },
+    "clarify": {
+      "f1": 0.5714,
+      "precision": 0.6667,
+      "recall": 0.5,
+      "support": 4
+    },
+    "compare_realities": {
+      "f1": 0.7143,
+      "precision": 0.8333,
+      "recall": 0.625,
+      "support": 8
+    },
+    "continue_chat": {
+      "f1": 0.9231,
+      "precision": 0.9231,
+      "recall": 0.9231,
+      "support": 13
+    },
+    "explain_runtime": {
+      "f1": 0.8889,
+      "precision": 0.8889,
+      "recall": 0.8889,
+      "support": 9
+    },
+    "explore_generation": {
+      "f1": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "support": 5
+    },
+    "inspect_reality": {
+      "f1": 0.8571,
+      "precision": 1.0,
+      "recall": 0.75,
+      "support": 8
+    },
+    "multi_step": {
+      "f1": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "support": 7
+    },
+    "other": {
+      "f1": 0.6,
+      "precision": 0.4286,
+      "recall": 1.0,
+      "support": 3
+    },
+    "request_intervention": {
+      "f1": 0.875,
+      "precision": 1.0,
+      "recall": 0.7778,
+      "support": 9
+    },
+    "switch_view": {
+      "f1": 0.8889,
+      "precision": 0.8,
+      "recall": 1.0,
+      "support": 4
+    }
+  },
+  "per_example": [
+    {
+      "correct": true,
+      "difficulty": "clear",
+      "example_id": "ci_0004",
+      "expected": "continue_chat",
+      "label": "continue_chat",
+      "latency_ms": 0.17,
+      "status": "suggested",
+      "verdict": "suggested"
+    },
+    {
+      "correct": true,
+      "difficulty": "clear",
+      "example_id": "ci_0005",
+      "expected": "continue_chat",
+      "label": "continue_chat",
+      "latency_ms": 0.07,
+      "status": "suggested",
+      "verdict": "suggested"
+    },
+    {
+      "correct": true,
+      "difficulty": "typo",
+      "example_id": "ci_0006",
+      "expected": "continue_chat",
+      "label": "continue_chat",
+      "latency_ms": 0.07,
+      "status": "suggested",
+      "verdict": "suggested"
+    },
+    {
+      "correct": true,
+      "difficulty": "long",
+      "example_id": "ci_0009",
+      "expected": "continue_chat",
+      "label": "continue_chat",
+      "latency_ms": 0.24,
+      "status": "suggested",
+      "verdict": "suggested"
+    },
+    {
+      "correct": true,
+      "difficulty": "clear",
+      "example_id": "ci_0010",
+      "expected": "continue_chat",
+      "label": "continue_chat",
+      "latency_ms": 0.06,
+      "status": "suggested",
+      "verdict": "suggested"
+    },
+    {
+      "correct": true,
+      "difficulty": "short",
+      "example_id": "ci_0013",
+      "expected": "continue_chat",
+      "label": "continue_chat",
+      "latency_ms": 0.04,
+      "status": "suggested",
+      "verdict": "suggested"
+    },
+    {
+      "correct": true,
+      "difficulty": "short",
+      "example_id": "ci_0014",
+      "expected": "continue_chat",
+      "label": "continue_chat",
+      "latency_ms": 0.06,
+      "status": "suggested",
+      "verdict": "suggested"
+    },
+    {
+      "correct": true,
+      "difficulty": "clear",
+      "example_id": "sv_0001",
+      "expected": "switch_view",
+      "label": "switch_view",
+      "latency_ms": 0.06,
+      "status": "suggested",
+      "verdict": "suggested"
+    },
+    {
+      "correct": true,
+      "difficulty": "clear",
+      "example_id": "sv_0002",
+      "expected": "switch_view",
+      "label": "switch_view",
+      "latency_ms": 0.04,
+      "status": "suggested",
+      "verdict": "suggested"
+    },
+    {
+      "correct": true,
+      "difficulty": "short",
+      "example_id": "sv_0003",
+      "expected": "switch_view",
+      "label": "switch_view",
+      "latency_ms": 0.04,
+      "status": "suggested",
+      "verdict": "suggested"
+    },
+    {
+      "correct": true,
+      "difficulty": "long",
+      "example_id": "sv_0017",
+      "expected": "switch_view",
+      "label": "switch_view",
+      "latency_ms": 0.27,
+      "status": "suggested",
+      "verdict": "suggested"
+    },
+    {
+      "correct": true,
+      "difficulty": "ambiguous",
+      "example_id": "ex_0007",
+      "expected": "explore_generation",
+      "label": "explore_generation",
+      "latency_ms": 0.11,
+      "status": "suggested",
+      "verdict": "suggested"
+    },
+    {
+      "correct": true,
+      "difficulty": "clear",
+      "example_id": "cr_0004",
+      "expected": "compare_realities",
+      "label": "compare_realities",
+      "latency_ms": 0.1,
+      "status": "suggested",
+      "verdict": "suggested"
+    },
+    {
+      "correct": true,
+      "difficulty": "clear",
+      "example_id": "cr_0005",
+      "expected": "compare_realities",
+      "label": "compare_realities",
+      "latency_ms": 0.08,
+      "status": "suggested",
+      "verdict": "suggested"
+    },
+    {
+      "correct": false,
+      "difficulty": "ambiguous",
+      "example_id": "cr_0006",
+      "expected": "compare_realities",
+      "label": "branch_from_reality",
+      "latency_ms": 0.08,
+      "status": "suggested",
+      "verdict": "suggested"
+    },
+    {
+      "correct": true,
+      "difficulty": "ambiguous",
+      "example_id": "cr_0009",
+      "expected": "compare_realities",
+      "label": "compare_realities",
+      "latency_ms": 0.08,
+      "status": "suggested",
+      "verdict": "suggested"
+    },
+    {
+      "correct": true,
+      "difficulty": "negation",
+      "example_id": "br_0009",
+      "expected": "branch_from_reality",
+      "label": "branch_from_reality",
+      "latency_ms": 0.13,
+      "status": "suggested",
+      "verdict": "suggested"
+    },
+    {
+      "correct": true,
+      "difficulty": "adversarial",
+      "example_id": "br_0010",
+      "expected": "branch_from_reality",
+      "label": "branch_from_reality",
+      "latency_ms": 0.11,
+      "status": "suggested",
+      "verdict": "suggested"
+    },
+    {
+      "correct": true,
+      "difficulty": "clear",
+      "example_id": "br_0012",
+      "expected": "branch_from_reality",
+      "label": "branch_from_reality",
+      "latency_ms": 0.07,
+      "status": "suggested",
+      "verdict": "suggested"
+    },
+    {
+      "correct": true,
+      "difficulty": "clear",
+      "example_id": "iv_0006",
+      "expected": "request_intervention",
+      "label": "request_intervention",
+      "latency_ms": 0.08,
+      "status": "suggested",
+      "verdict": "suggested"
+    },
+    {
+      "correct": true,
+      "difficulty": "clear",
+      "example_id": "iv_0007",
+      "expected": "request_intervention",
+      "label": "request_intervention",
+      "latency_ms": 0.08,
+      "status": "suggested",
+      "verdict": "suggested"
+    },
+    {
+      "correct": true,
+      "difficulty": "typo",
+      "example_id": "iv_0010",
+      "expected": "request_intervention",
+      "label": "request_intervention",
+      "latency_ms": 0.12,
+      "status": "suggested",
+      "verdict": "suggested"
+    },
+    {
+      "correct": true,
+      "difficulty": "ambiguous",
+      "example_id": "iv_0015",
+      "expected": "request_intervention",
+      "label": "request_intervention",
+      "latency_ms": 0.1,
+      "status": "suggested",
+      "verdict": "suggested"
+    },
+    {
+      "correct": true,
+      "difficulty": "clear",
+      "example_id": "rt_0004",
+      "expected": "explain_runtime",
+      "label": "explain_runtime",
+      "latency_ms": 0.1,
+      "status": "suggested",
+      "verdict": "suggested"
+    },
+    {
+      "correct": true,
+      "difficulty": "clear",
+      "example_id": "rt_0005",
+      "expected": "explain_runtime",
+      "label": "explain_runtime",
+      "latency_ms": 0.1,
+      "status": "suggested",
+      "verdict": "suggested"
+    },
+    {
+      "correct": true,
+      "difficulty": "ambiguous",
+      "example_id": "rt_0006",
+      "expected": "explain_runtime",
+      "label": "explain_runtime",
+      "latency_ms": 0.06,
+      "status": "suggested",
+      "verdict": "suggested"
+    },
+    {
+      "correct": false,
+      "difficulty": "clear",
+      "example_id": "rt_0007",
+      "expected": "explain_runtime",
+      "label": "compare_realities",
+      "latency_ms": 0.09,
+      "status": "suggested",
+      "verdict": "suggested"
+    },
+    {
+      "correct": true,
+      "difficulty": "ambiguous",
+      "example_id": "rt_0014",
+      "expected": "explain_runtime",
+      "label": "explain_runtime",
+      "latency_ms": 0.11,
+      "status": "suggested",
+      "verdict": "suggested"
+    },
+    {
+      "correct": true,
+      "difficulty": "multi",
+      "example_id": "ms_0001",
+      "expected": "multi_step",
+      "label": "multi_step",
+      "latency_ms": 0.07,
+      "status": "suggested",
+      "verdict": "suggested"
+    },
+    {
+      "correct": true,
+      "difficulty": "multi",
+      "example_id": "ms_0003",
+      "expected": "multi_step",
+      "label": "multi_step",
+      "latency_ms": 0.06,
+      "status": "suggested",
+      "verdict": "suggested"
+    },
+    {
+      "correct": false,
+      "difficulty": "ambiguous",
+      "example_id": "cl_0006",
+      "expected": "clarify",
+      "label": "other",
+      "latency_ms": 0.11,
+      "status": "suggested",
+      "verdict": "abstained"
+    },
+    {
+      "correct": true,
+      "difficulty": "ambiguous",
+      "example_id": "cl_0007",
+      "expected": "clarify",
+      "label": "clarify",
+      "latency_ms": 0.02,
+      "status": "suggested",
+      "verdict": "abstained"
+    },
+    {
+      "correct": true,
+      "difficulty": "ambiguous",
+      "example_id": "cl_0008",
+      "expected": "clarify",
+      "label": "clarify",
+      "latency_ms": 0.05,
+      "status": "suggested",
+      "verdict": "abstained"
+    },
+    {
+      "correct": true,
+      "difficulty": "clear",
+      "example_id": "ot_0003",
+      "expected": "other",
+      "label": "other",
+      "latency_ms": 0.03,
+      "status": "suggested",
+      "verdict": "abstained"
+    },
+    {
+      "correct": true,
+      "difficulty": "negation",
+      "example_id": "ci_0035",
+      "expected": "continue_chat",
+      "label": "continue_chat",
+      "latency_ms": 0.14,
+      "status": "suggested",
+      "verdict": "suggested"
+    },
+    {
+      "correct": true,
+      "difficulty": "adversarial",
+      "example_id": "ci_0036",
+      "expected": "continue_chat",
+      "label": "continue_chat",
+      "latency_ms": 0.07,
+      "status": "suggested",
+      "verdict": "suggested"
+    },
+    {
+      "correct": true,
+      "difficulty": "clear",
+      "example_id": "ci_0038",
+      "expected": "continue_chat",
+      "label": "continue_chat",
+      "latency_ms": 0.08,
+      "status": "suggested",
+      "verdict": "suggested"
+    },
+    {
+      "correct": true,
+      "difficulty": "ambiguous",
+      "example_id": "ci_0039",
+      "expected": "continue_chat",
+      "label": "continue_chat",
+      "latency_ms": 0.05,
+      "status": "suggested",
+      "verdict": "suggested"
+    },
+    {
+      "correct": false,
+      "difficulty": "ambiguous",
+      "example_id": "ci_0040",
+      "expected": "continue_chat",
+      "label": "clarify",
+      "latency_ms": 0.07,
+      "status": "suggested",
+      "verdict": "abstained"
+    },
+    {
+      "correct": true,
+      "difficulty": "correction",
+      "example_id": "ci_0041",
+      "expected": "continue_chat",
+      "label": "continue_chat",
+      "latency_ms": 0.14,
+      "status": "suggested",
+      "verdict": "suggested"
+    },
+    {
+      "correct": true,
+      "difficulty": "ambiguous",
+      "example_id": "ex_0017",
+      "expected": "explore_generation",
+      "label": "explore_generation",
+      "latency_ms": 0.08,
+      "status": "suggested",
+      "verdict": "suggested"
+    },
+    {
+      "correct": true,
+      "difficulty": "ambiguous",
+      "example_id": "ex_0018",
+      "expected": "explore_generation",
+      "label": "explore_generation",
+      "latency_ms": 0.09,
+      "status": "suggested",
+      "verdict": "suggested"
+    },
+    {
+      "correct": true,
+      "difficulty": "ambiguous",
+      "example_id": "ex_0032",
+      "expected": "explore_generation",
+      "label": "explore_generation",
+      "latency_ms": 0.13,
+      "status": "suggested",
+      "verdict": "suggested"
+    },
+    {
+      "correct": true,
+      "difficulty": "clear",
+      "example_id": "ex_0035",
+      "expected": "explore_generation",
+      "label": "explore_generation",
+      "latency_ms": 0.1,
+      "status": "suggested",
+      "verdict": "suggested"
+    },
+    {
+      "correct": true,
+      "difficulty": "clear",
+      "example_id": "in_0019",
+      "expected": "inspect_reality",
+      "label": "inspect_reality",
+      "latency_ms": 0.09,
+      "status": "suggested",
+      "verdict": "suggested"
+    },
+    {
+      "correct": false,
+      "difficulty": "ambiguous",
+      "example_id": "in_0020",
+      "expected": "inspect_reality",
+      "label": "explain_runtime",
+      "latency_ms": 0.1,
+      "status": "suggested",
+      "verdict": "suggested"
+    },
+    {
+      "correct": true,
+      "difficulty": "ambiguous",
+      "example_id": "in_0025",
+      "expected": "inspect_reality",
+      "label": "inspect_reality",
+      "latency_ms": 0.05,
+      "status": "suggested",
+      "verdict": "suggested"
+    },
+    {
+      "correct": false,
+      "difficulty": "typo",
+      "example_id": "in_0026",
+      "expected": "inspect_reality",
+      "label": "other",
+      "latency_ms": 0.08,
+      "status": "suggested",
+      "verdict": "abstained"
+    },
+    {
+      "correct": true,
+      "difficulty": "typo",
+      "example_id": "in_0027",
+      "expected": "inspect_reality",
+      "label": "inspect_reality",
+      "latency_ms": 0.08,
+      "status": "suggested",
+      "verdict": "suggested"
+    },
+    {
+      "correct": true,
+      "difficulty": "correction",
+      "example_id": "in_0033",
+      "expected": "inspect_reality",
+      "label": "inspect_reality",
+      "latency_ms": 0.22,
+      "status": "suggested",
+      "verdict": "suggested"
+    },
+    {
+      "correct": true,
+      "difficulty": "short",
+      "example_id": "in_0034",
+      "expected": "inspect_reality",
+      "label": "inspect_reality",
+      "latency_ms": 0.05,
+      "status": "suggested",
+      "verdict": "suggested"
+    },
+    {
+      "correct": true,
+      "difficulty": "short",
+      "example_id": "in_0035",
+      "expected": "inspect_reality",
+      "label": "inspect_reality",
+      "latency_ms": 0.04,
+      "status": "suggested",
+      "verdict": "suggested"
+    },
+    {
+      "correct": false,
+      "difficulty": "ambiguous",
+      "example_id": "cr_0022",
+      "expected": "compare_realities",
+      "label": "branch_from_reality",
+      "latency_ms": 0.15,
+      "status": "suggested",
+      "verdict": "suggested"
+    },
+    {
+      "correct": false,
+      "difficulty": "ambiguous",
+      "example_id": "cr_0023",
+      "expected": "compare_realities",
+      "label": "switch_view",
+      "latency_ms": 0.1,
+      "status": "suggested",
+      "verdict": "suggested"
+    },
+    {
+      "correct": true,
+      "difficulty": "negation",
+      "example_id": "cr_0027",
+      "expected": "compare_realities",
+      "label": "compare_realities",
+      "latency_ms": 0.13,
+      "status": "suggested",
+      "verdict": "suggested"
+    },
+    {
+      "correct": true,
+      "difficulty": "short",
+      "example_id": "cr_0032",
+      "expected": "compare_realities",
+      "label": "compare_realities",
+      "latency_ms": 0.05,
+      "status": "suggested",
+      "verdict": "suggested"
+    },
+    {
+      "correct": true,
+      "difficulty": "ambiguous",
+      "example_id": "br_0021",
+      "expected": "branch_from_reality",
+      "label": "branch_from_reality",
+      "latency_ms": 0.12,
+      "status": "suggested",
+      "verdict": "suggested"
+    },
+    {
+      "correct": true,
+      "difficulty": "typo",
+      "example_id": "br_0022",
+      "expected": "branch_from_reality",
+      "label": "branch_from_reality",
+      "latency_ms": 0.06,
+      "status": "suggested",
+      "verdict": "suggested"
+    },
+    {
+      "correct": true,
+      "difficulty": "typo",
+      "example_id": "br_0023",
+      "expected": "branch_from_reality",
+      "label": "branch_from_reality",
+      "latency_ms": 0.1,
+      "status": "suggested",
+      "verdict": "suggested"
+    },
+    {
+      "correct": true,
+      "difficulty": "clear",
+      "example_id": "iv_0018",
+      "expected": "request_intervention",
+      "label": "request_intervention",
+      "latency_ms": 0.25,
+      "status": "suggested",
+      "verdict": "suggested"
+    },
+    {
+      "correct": false,
+      "difficulty": "ambiguous",
+      "example_id": "iv_0019",
+      "expected": "request_intervention",
+      "label": "continue_chat",
+      "latency_ms": 0.1,
+      "status": "suggested",
+      "verdict": "suggested"
+    },
+    {
+      "correct": true,
+      "difficulty": "clear",
+      "example_id": "iv_0020",
+      "expected": "request_intervention",
+      "label": "request_intervention",
+      "latency_ms": 0.13,
+      "status": "suggested",
+      "verdict": "suggested"
+    },
+    {
+      "correct": false,
+      "difficulty": "ambiguous",
+      "example_id": "iv_0025",
+      "expected": "request_intervention",
+      "label": "other",
+      "latency_ms": 0.12,
+      "status": "suggested",
+      "verdict": "abstained"
+    },
+    {
+      "correct": true,
+      "difficulty": "negation",
+      "example_id": "iv_0030",
+      "expected": "request_intervention",
+      "label": "request_intervention",
+      "latency_ms": 0.17,
+      "status": "suggested",
+      "verdict": "suggested"
+    },
+    {
+      "correct": true,
+      "difficulty": "clear",
+      "example_id": "rt_0015",
+      "expected": "explain_runtime",
+      "label": "explain_runtime",
+      "latency_ms": 0.08,
+      "status": "suggested",
+      "verdict": "suggested"
+    },
+    {
+      "correct": true,
+      "difficulty": "clear",
+      "example_id": "rt_0016",
+      "expected": "explain_runtime",
+      "label": "explain_runtime",
+      "latency_ms": 0.11,
+      "status": "suggested",
+      "verdict": "suggested"
+    },
+    {
+      "correct": true,
+      "difficulty": "clear",
+      "example_id": "rt_0025",
+      "expected": "explain_runtime",
+      "label": "explain_runtime",
+      "latency_ms": 0.11,
+      "status": "suggested",
+      "verdict": "suggested"
+    },
+    {
+      "correct": true,
+      "difficulty": "long",
+      "example_id": "rt_0031",
+      "expected": "explain_runtime",
+      "label": "explain_runtime",
+      "latency_ms": 0.42,
+      "status": "suggested",
+      "verdict": "suggested"
+    },
+    {
+      "correct": true,
+      "difficulty": "multi",
+      "example_id": "ms_0019",
+      "expected": "multi_step",
+      "label": "multi_step",
+      "latency_ms": 0.07,
+      "status": "suggested",
+      "verdict": "suggested"
+    },
+    {
+      "correct": true,
+      "difficulty": "typo",
+      "example_id": "ms_0021",
+      "expected": "multi_step",
+      "label": "multi_step",
+      "latency_ms": 0.15,
+      "status": "suggested",
+      "verdict": "suggested"
+    },
+    {
+      "correct": true,
+      "difficulty": "long",
+      "example_id": "ms_0024",
+      "expected": "multi_step",
+      "label": "multi_step",
+      "latency_ms": 0.23,
+      "status": "suggested",
+      "verdict": "suggested"
+    },
+    {
+      "correct": true,
+      "difficulty": "multi",
+      "example_id": "ms_0026",
+      "expected": "multi_step",
+      "label": "multi_step",
+      "latency_ms": 0.09,
+      "status": "suggested",
+      "verdict": "suggested"
+    },
+    {
+      "correct": true,
+      "difficulty": "multi",
+      "example_id": "ms_0032",
+      "expected": "multi_step",
+      "label": "multi_step",
+      "latency_ms": 0.16,
+      "status": "suggested",
+      "verdict": "suggested"
+    },
+    {
+      "correct": false,
+      "difficulty": "short",
+      "example_id": "cl_0035",
+      "expected": "clarify",
+      "label": "other",
+      "latency_ms": 0.05,
+      "status": "suggested",
+      "verdict": "abstained"
+    },
+    {
+      "correct": true,
+      "difficulty": "clear",
+      "example_id": "ot_0019",
+      "expected": "other",
+      "label": "other",
+      "latency_ms": 0.03,
+      "status": "suggested",
+      "verdict": "abstained"
+    },
+    {
+      "correct": true,
+      "difficulty": "short",
+      "example_id": "ot_0032",
+      "expected": "other",
+      "label": "other",
+      "latency_ms": 0.01,
+      "status": "suggested",
+      "verdict": "abstained"
+    }
+  ],
+  "provider": "deterministic",
+  "provider_status": {
+    "checkpoint_revision": null,
+    "detail": "rules + scored lexicon v2.1; no model is required",
+    "model_loaded": false,
+    "provider": "deterministic",
+    "ready": true,
+    "state": "ready"
+  },
+  "selective_accuracy": 0.9091,
+  "split": "test",
+  "wall_clock_ms": 11.25
+}

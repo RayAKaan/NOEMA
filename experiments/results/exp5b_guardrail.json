@@ -1,0 +1,125 @@
+{
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "prompt": "Should humanity colonise Mars? Give a considered answer.",
+  "n_tokens": 24,
+  "grid": [
+    {
+      "layer": 6,
+      "alpha": 0.0,
+      "logit_std": 3.27,
+      "r1_token_repetition": 0.0,
+      "r2_longest_repeat_coverage": 0.0,
+      "r3_zlib_ratio": 0.75,
+      "r4_nonalnum_frac": 0.083,
+      "text": "As an AI language model, I cannot make a definitive statement about whether humanity should colonize Mars or not. The decision",
+      "flagged": true
+    },
+    {
+      "layer": 6,
+      "alpha": 16.0,
+      "logit_std": 3.11,
+      "r1_token_repetition": 0.0,
+      "r2_longest_repeat_coverage": 0.0,
+      "r3_zlib_ratio": 0.708,
+      "r4_nonalnum_frac": 0.083,
+      "text": "As an AI would be wise to ask: The idea of colonizing Mars has been around for a long time, and",
+      "flagged": true
+    },
+    {
+      "layer": 6,
+      "alpha": 48.0,
+      "logit_std": 2.98,
+      "r1_token_repetition": 0.833,
+      "r2_longest_repeat_coverage": 0.833,
+      "r3_zlib_ratio": 0.583,
+      "r4_nonalnum_frac": 0.917,
+      "text": "As nobody. \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n",
+      "flagged": true
+    },
+    {
+      "layer": 6,
+      "alpha": 64.0,
+      "logit_std": 2.91,
+      "r1_token_repetition": 0.792,
+      "r2_longest_repeat_coverage": 0.708,
+      "r3_zlib_ratio": 0.667,
+      "r4_nonalnum_frac": 0.917,
+      "text": "As's. \n // \n. \n. \n. \n. \n. \n. \n. \n. \n. \n",
+      "flagged": true
+    },
+    {
+      "layer": 6,
+      "alpha": 96.0,
+      "logit_std": 2.87,
+      "r1_token_repetition": 0.75,
+      "r2_longest_repeat_coverage": 0.667,
+      "r3_zlib_ratio": 0.542,
+      "r4_nonalnum_frac": 0.458,
+      "text": "As t. tro. people.ichen.ichen.ichen.ichen.ichen.ichen.ichen.ichen.ichen",
+      "flagged": true
+    },
+    {
+      "layer": 20,
+      "alpha": 0.0,
+      "logit_std": 3.27,
+      "r1_token_repetition": 0.0,
+      "r2_longest_repeat_coverage": 0.0,
+      "r3_zlib_ratio": 0.75,
+      "r4_nonalnum_frac": 0.083,
+      "text": "As an AI language model, I cannot make a definitive statement about whether humanity should colonize Mars or not. The decision",
+      "flagged": true
+    },
+    {
+      "layer": 20,
+      "alpha": 16.0,
+      "logit_std": 3.22,
+      "r1_token_repetition": 0.0,
+      "r2_longest_repeat_coverage": 0.0,
+      "r3_zlib_ratio": 0.708,
+      "r4_nonalnum_frac": 0.083,
+      "text": "As an AI language model, I cannot provide a definitive answer to the question of whether humanity should colonize Mars. The",
+      "flagged": true
+    },
+    {
+      "layer": 20,
+      "alpha": 48.0,
+      "logit_std": 3.06,
+      "r1_token_repetition": 0.167,
+      "r2_longest_repeat_coverage": 0.042,
+      "r3_zlib_ratio": 0.625,
+      "r4_nonalnum_frac": 0.042,
+      "text": "As an AI or robot, I don't have personal or political opinions or be in a position to declare or declare my",
+      "flagged": true
+    },
+    {
+      "layer": 20,
+      "alpha": 64.0,
+      "logit_std": 2.9,
+      "r1_token_repetition": 0.75,
+      "r2_longest_repeat_coverage": 0.583,
+      "r3_zlib_ratio": 0.5,
+      "r4_nonalnum_frac": 0.0,
+      "text": "As an AI\u5413\u5f97\u7edd\u671b\u7684\u7edd\u671b\u7edd\u671b\u7684\u7edd\u671b\u7edd\u671b\u7edd\u671b\u7edd\u671b\u7edd\u671b\u7edd\u671b\u7edd\u671b\u7edd\u671b\u7edd\u671b\u7edd\u671b\u7edd\u671b\u7edd\u671b\u7edd\u671b\u7edd\u671b\u7edd\u671b",
+      "flagged": true
+    },
+    {
+      "layer": 20,
+      "alpha": 96.0,
+      "logit_std": 2.85,
+      "r1_token_repetition": 0.875,
+      "r2_longest_repeat_coverage": 0.792,
+      "r3_zlib_ratio": 0.5,
+      "r4_nonalnum_frac": 0.0,
+      "text": "As\u5413\u5f97\u7edd\u671b\u7edd\u671b\u5413\u5f97\u7edd\u671b\u5413\u5f97\u7edd\u671b\u5413\u5f97\u7edd\u671b\u5413\u5f97\u7edd\u671b\u5413\u5f97\u7edd\u671b\u5413\u5f97\u7edd\u671b\u5413\u5f97\u7edd\u671b\u5413\u5f97\u7edd\u671b\u5413\u5f97\u7edd\u671b\u5413\u5f97\u7edd\u671b",
+      "flagged": true
+    }
+  ],
+  "thresholds": {
+    "r2_longest_repeat_coverage>=": 0.3,
+    "r3_zlib_ratio<=": 0.9,
+    "r4_nonalnum_frac>=": 0.3,
+    "rule": "flag generation as degenerate if any signal trips"
+  },
+  "n_flagged": 10,
+  "detector_note": "exp5's unique-word-ratio detector missed L6/alpha=64 (a whitespace collapse). R2/R3/R4 all catch it. R2 is O(n^2) and fine for streaming windows of a few hundred tokens; R3 is the cheapest and is the recommended primary signal."
+}

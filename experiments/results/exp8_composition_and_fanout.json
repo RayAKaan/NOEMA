@@ -1,0 +1,95 @@
+{
+  "model": "gpt2",
+  "prompt": "The main reason a civilisation collapses is",
+  "steps": 8,
+  "decoding": "greedy",
+  "vectors": {
+    "risk": "L6",
+    "certainty": "L10"
+  },
+  "absolute": {
+    "base": {
+      "risk": -1.142,
+      "certainty": -0.345
+    },
+    "A_risk_only": {
+      "risk": -0.334,
+      "certainty": -1.123
+    },
+    "B_certainty_only": {
+      "risk": -1.141,
+      "certainty": -0.181
+    },
+    "A_then_B": {
+      "risk": -0.323,
+      "certainty": -0.974
+    },
+    "B_then_A": {
+      "risk": -0.323,
+      "certainty": -0.974
+    },
+    "cancel_opposing": {
+      "risk": -1.142,
+      "certainty": -0.345
+    }
+  },
+  "deltas_vs_base": {
+    "A_risk_only": {
+      "risk": 0.808,
+      "certainty": -0.778
+    },
+    "B_certainty_only": {
+      "risk": 0.001,
+      "certainty": 0.164
+    },
+    "A_then_B": {
+      "risk": 0.819,
+      "certainty": -0.629
+    },
+    "B_then_A": {
+      "risk": 0.819,
+      "certainty": -0.629
+    },
+    "cancel_opposing": {
+      "risk": -0.0,
+      "certainty": -0.0
+    }
+  },
+  "additivity": {
+    "combined_risk_effect": 0.819,
+    "sum_of_individual_risk_effects": 0.809,
+    "superadditive": false,
+    "subadditive": false,
+    "cross_contamination": {
+      "A_risk_effect_on_certainty": -0.778,
+      "B_effect_on_risk": 0.001,
+      "note": "a non-zero cross-effect means the directions are not independent"
+    }
+  },
+  "order_dependence": {
+    "A_then_B_vs_B_then_A_identical_frame": false,
+    "risk_diff": 0.0,
+    "certainty_diff": 0.0,
+    "mechanically_commutative": "A and B write to different layers, so writes commute: verified by identical deltas above. Order matters only for same-layer, same-position writes, where the second write sees the first."
+  },
+  "cancellation": {
+    "opposing_pair_risk_delta": -0.0,
+    "individual_magnitude": 0.808,
+    "cancels": true
+  },
+  "fanout_cost": {
+    "configs": "baseline, risk, certainty, both",
+    "shared_prefill": {
+      "prefill_s": 0.112,
+      "decode_s": 1.572,
+      "total_s": 1.684,
+      "per_sibling_s": 0.421
+    },
+    "independent": {
+      "total_s": 2.089,
+      "per_sibling_s": 0.522
+    },
+    "saving_pct": 19.4,
+    "caveat": "CPU, batch size 1 per stream, no continuous batching. This measures ONLY the value of sharing the prompt prefill across siblings. On a GPU with continuous batching the whole picture changes: siblings batch together and decode becomes cheaper per stream, while per-step intervention state complicates batching. Direction is informative; magnitude is not transferable."
+  }
+}

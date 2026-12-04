@@ -1,0 +1,1899 @@
+{
+  "configs": [
+    {
+      "config": "v1_frozen",
+      "provider": "deterministic_v1",
+      "splits": {
+        "train": {
+          "accuracy": 0.5889,
+          "by_difficulty": {
+            "adversarial": {
+              "accuracy": 0.8696,
+              "n": 23
+            },
+            "ambiguous": {
+              "accuracy": 0.4459,
+              "n": 74
+            },
+            "clear": {
+              "accuracy": 0.6778,
+              "n": 90
+            },
+            "correction": {
+              "accuracy": 0.75,
+              "n": 8
+            },
+            "long": {
+              "accuracy": 0.5714,
+              "n": 14
+            },
+            "multi": {
+              "accuracy": 0.6429,
+              "n": 14
+            },
+            "negation": {
+              "accuracy": 0.6667,
+              "n": 9
+            },
+            "short": {
+              "accuracy": 0.5,
+              "n": 20
+            },
+            "typo": {
+              "accuracy": 0.2083,
+              "n": 24
+            },
+            "unsupported": {
+              "accuracy": 1.0,
+              "n": 11
+            }
+          },
+          "clarify_recall": 0.3077,
+          "coverage": 0.5296,
+          "latency_ms": {
+            "max": 0.26,
+            "p50": 0.04
+          },
+          "macro_f1": 0.6215,
+          "n": 287,
+          "other_precision": 0.3656,
+          "other_recall": 0.9444,
+          "per_class": {
+            "branch_from_reality": {
+              "f1": 0.7925,
+              "precision": 0.75,
+              "recall": 0.84,
+              "support": 25
+            },
+            "clarify": {
+              "f1": 0.2353,
+              "precision": 0.1905,
+              "recall": 0.3077,
+              "support": 26
+            },
+            "compare_realities": {
+              "f1": 0.76,
+              "precision": 0.76,
+              "recall": 0.76,
+              "support": 25
+            },
+            "continue_chat": {
+              "f1": 0.7059,
+              "precision": 0.8571,
+              "recall": 0.6,
+              "support": 20
+            },
+            "explain_runtime": {
+              "f1": 0.7027,
+              "precision": 0.9286,
+              "recall": 0.5652,
+              "support": 23
+            },
+            "explore_generation": {
+              "f1": 0.4186,
+              "precision": 0.6923,
+              "recall": 0.3,
+              "support": 30
+            },
+            "inspect_reality": {
+              "f1": 0.6111,
+              "precision": 0.9167,
+              "recall": 0.4583,
+              "support": 24
+            },
+            "multi_step": {
+              "f1": 0.7568,
+              "precision": 0.875,
+              "recall": 0.6667,
+              "support": 21
+            },
+            "other": {
+              "f1": 0.5271,
+              "precision": 0.3656,
+              "recall": 0.9444,
+              "support": 36
+            },
+            "request_intervention": {
+              "f1": 0.7778,
+              "precision": 1.0,
+              "recall": 0.6364,
+              "support": 22
+            },
+            "switch_view": {
+              "f1": 0.549,
+              "precision": 0.875,
+              "recall": 0.4,
+              "support": 35
+            }
+          },
+          "ruleset": null,
+          "selective_accuracy": 0.8355,
+          "slices": {
+            "actionable_on_non_operation": 4,
+            "false_positives_total": 118,
+            "known_vocabulary": {
+              "accuracy": 0.5424,
+              "n": 59
+            },
+            "non_operation_on_actionable": 77,
+            "predictions": {
+              "branch_from_reality": {
+                "false_positives": 7,
+                "from_other_or_clarify": 1,
+                "predicted": 28
+              },
+              "clarify": {
+                "false_positives": 34,
+                "from_other_or_clarify": 2,
+                "predicted": 42
+              },
+              "compare_realities": {
+                "false_positives": 6,
+                "from_other_or_clarify": 1,
+                "predicted": 25
+              },
+              "continue_chat": {
+                "false_positives": 2,
+                "from_other_or_clarify": 0,
+                "predicted": 14
+              },
+              "explain_runtime": {
+                "false_positives": 1,
+                "from_other_or_clarify": 0,
+                "predicted": 14
+              },
+              "explore_generation": {
+                "false_positives": 4,
+                "from_other_or_clarify": 0,
+                "predicted": 13
+              },
+              "inspect_reality": {
+                "false_positives": 1,
+                "from_other_or_clarify": 1,
+                "predicted": 12
+              },
+              "multi_step": {
+                "false_positives": 2,
+                "from_other_or_clarify": 0,
+                "predicted": 16
+              },
+              "other": {
+                "false_positives": 59,
+                "from_other_or_clarify": 14,
+                "predicted": 93
+              },
+              "request_intervention": {
+                "false_positives": 0,
+                "from_other_or_clarify": 0,
+                "predicted": 14
+              },
+              "switch_view": {
+                "false_positives": 2,
+                "from_other_or_clarify": 1,
+                "predicted": 16
+              }
+            },
+            "unseen_vocabulary": {
+              "accuracy": 0.6009,
+              "n": 228
+            }
+          }
+        },
+        "val": {
+          "accuracy": 0.6053,
+          "by_difficulty": {
+            "adversarial": {
+              "accuracy": 1.0,
+              "n": 1
+            },
+            "ambiguous": {
+              "accuracy": 0.6667,
+              "n": 9
+            },
+            "clear": {
+              "accuracy": 0.3846,
+              "n": 13
+            },
+            "long": {
+              "accuracy": 0.0,
+              "n": 1
+            },
+            "multi": {
+              "accuracy": 0.6667,
+              "n": 6
+            },
+            "negation": {
+              "accuracy": 1.0,
+              "n": 2
+            },
+            "short": {
+              "accuracy": 0.75,
+              "n": 4
+            },
+            "typo": {
+              "accuracy": 1.0,
+              "n": 2
+            }
+          },
+          "clarify_recall": 0.6,
+          "coverage": 0.5,
+          "latency_ms": {
+            "max": 0.22,
+            "p50": 0.04
+          },
+          "macro_f1": 0.5065,
+          "n": 38,
+          "other_precision": 0.25,
+          "other_recall": 1.0,
+          "per_class": {
+            "branch_from_reality": {
+              "f1": 0.8889,
+              "precision": 0.8,
+              "recall": 1.0,
+              "support": 4
+            },
+            "clarify": {
+              "f1": 0.5,
+              "precision": 0.4286,
+              "recall": 0.6,
+              "support": 5
+            },
+            "compare_realities": {
+              "f1": 0.0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "support": 2
+            },
+            "continue_chat": {
+              "f1": 0.7692,
+              "precision": 1.0,
+              "recall": 0.625,
+              "support": 8
+            },
+            "explain_runtime": {
+              "f1": 0.5,
+              "precision": 1.0,
+              "recall": 0.3333,
+              "support": 3
+            },
+            "explore_generation": {
+              "f1": 0.0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "support": 0
+            },
+            "inspect_reality": {
+              "f1": 0.0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "support": 3
+            },
+            "multi_step": {
+              "f1": 0.8333,
+              "precision": 1.0,
+              "recall": 0.7143,
+              "support": 7
+            },
+            "other": {
+              "f1": 0.4,
+              "precision": 0.25,
+              "recall": 1.0,
+              "support": 3
+            },
+            "request_intervention": {
+              "f1": 0.6667,
+              "precision": 0.6667,
+              "recall": 0.6667,
+              "support": 3
+            },
+            "switch_view": {
+              "f1": 0.0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "support": 0
+            }
+          },
+          "ruleset": null,
+          "selective_accuracy": 0.8947,
+          "slices": {
+            "actionable_on_non_operation": 0,
+            "false_positives_total": 15,
+            "known_vocabulary": {
+              "accuracy": 0.6667,
+              "n": 6
+            },
+            "non_operation_on_actionable": 11,
+            "predictions": {
+              "branch_from_reality": {
+                "false_positives": 1,
+                "from_other_or_clarify": 0,
+                "predicted": 5
+              },
+              "clarify": {
+                "false_positives": 4,
+                "from_other_or_clarify": 0,
+                "predicted": 7
+              },
+              "continue_chat": {
+                "false_positives": 0,
+                "from_other_or_clarify": 0,
+                "predicted": 5
+              },
+              "explain_runtime": {
+                "false_positives": 0,
+                "from_other_or_clarify": 0,
+                "predicted": 1
+              },
+              "multi_step": {
+                "false_positives": 0,
+                "from_other_or_clarify": 0,
+                "predicted": 5
+              },
+              "other": {
+                "false_positives": 9,
+                "from_other_or_clarify": 2,
+                "predicted": 12
+              },
+              "request_intervention": {
+                "false_positives": 1,
+                "from_other_or_clarify": 0,
+                "predicted": 3
+              }
+            },
+            "unseen_vocabulary": {
+              "accuracy": 0.5938,
+              "n": 32
+            }
+          }
+        }
+      }
+    },
+    {
+      "config": "v2_full",
+      "provider": "deterministic",
+      "splits": {
+        "train": {
+          "accuracy": 0.9477,
+          "by_difficulty": {
+            "adversarial": {
+              "accuracy": 1.0,
+              "n": 23
+            },
+            "ambiguous": {
+              "accuracy": 0.9054,
+              "n": 74
+            },
+            "clear": {
+              "accuracy": 0.9556,
+              "n": 90
+            },
+            "correction": {
+              "accuracy": 0.875,
+              "n": 8
+            },
+            "long": {
+              "accuracy": 0.9286,
+              "n": 14
+            },
+            "multi": {
+              "accuracy": 1.0,
+              "n": 14
+            },
+            "negation": {
+              "accuracy": 0.8889,
+              "n": 9
+            },
+            "short": {
+              "accuracy": 1.0,
+              "n": 20
+            },
+            "typo": {
+              "accuracy": 0.9583,
+              "n": 24
+            },
+            "unsupported": {
+              "accuracy": 1.0,
+              "n": 11
+            }
+          },
+          "clarify_recall": 1.0,
+          "coverage": 0.7631,
+          "latency_ms": {
+            "max": 0.37,
+            "p50": 0.08
+          },
+          "macro_f1": 0.9474,
+          "n": 287,
+          "other_precision": 0.9722,
+          "other_recall": 0.9722,
+          "per_class": {
+            "branch_from_reality": {
+              "f1": 0.9362,
+              "precision": 1.0,
+              "recall": 0.88,
+              "support": 25
+            },
+            "clarify": {
+              "f1": 0.8966,
+              "precision": 0.8125,
+              "recall": 1.0,
+              "support": 26
+            },
+            "compare_realities": {
+              "f1": 0.9796,
+              "precision": 1.0,
+              "recall": 0.96,
+              "support": 25
+            },
+            "continue_chat": {
+              "f1": 0.9,
+              "precision": 0.9,
+              "recall": 0.9,
+              "support": 20
+            },
+            "explain_runtime": {
+              "f1": 0.9778,
+              "precision": 1.0,
+              "recall": 0.9565,
+              "support": 23
+            },
+            "explore_generation": {
+              "f1": 0.9667,
+              "precision": 0.9667,
+              "recall": 0.9667,
+              "support": 30
+            },
+            "inspect_reality": {
+              "f1": 0.9362,
+              "precision": 0.9565,
+              "recall": 0.9167,
+              "support": 24
+            },
+            "multi_step": {
+              "f1": 0.9268,
+              "precision": 0.95,
+              "recall": 0.9048,
+              "support": 21
+            },
+            "other": {
+              "f1": 0.9722,
+              "precision": 0.9722,
+              "recall": 0.9722,
+              "support": 36
+            },
+            "request_intervention": {
+              "f1": 1.0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "support": 22
+            },
+            "switch_view": {
+              "f1": 0.9296,
+              "precision": 0.9167,
+              "recall": 0.9429,
+              "support": 35
+            }
+          },
+          "ruleset": "2.1",
+          "selective_accuracy": 0.9635,
+          "slices": {
+            "actionable_on_non_operation": 0,
+            "false_positives_total": 15,
+            "known_vocabulary": {
+              "accuracy": 0.9322,
+              "n": 59
+            },
+            "non_operation_on_actionable": 6,
+            "predictions": {
+              "branch_from_reality": {
+                "false_positives": 0,
+                "from_other_or_clarify": 0,
+                "predicted": 22
+              },
+              "clarify": {
+                "false_positives": 6,
+                "from_other_or_clarify": 1,
+                "predicted": 32
+              },
+              "compare_realities": {
+                "false_positives": 0,
+                "from_other_or_clarify": 0,
+                "predicted": 24
+              },
+              "continue_chat": {
+                "false_positives": 2,
+                "from_other_or_clarify": 0,
+                "predicted": 20
+              },
+              "explain_runtime": {
+                "false_positives": 0,
+                "from_other_or_clarify": 0,
+                "predicted": 22
+              },
+              "explore_generation": {
+                "false_positives": 1,
+                "from_other_or_clarify": 0,
+                "predicted": 30
+              },
+              "inspect_reality": {
+                "false_positives": 1,
+                "from_other_or_clarify": 0,
+                "predicted": 23
+              },
+              "multi_step": {
+                "false_positives": 1,
+                "from_other_or_clarify": 0,
+                "predicted": 20
+              },
+              "other": {
+                "false_positives": 1,
+                "from_other_or_clarify": 0,
+                "predicted": 36
+              },
+              "request_intervention": {
+                "false_positives": 0,
+                "from_other_or_clarify": 0,
+                "predicted": 22
+              },
+              "switch_view": {
+                "false_positives": 3,
+                "from_other_or_clarify": 0,
+                "predicted": 36
+              }
+            },
+            "unseen_vocabulary": {
+              "accuracy": 0.9518,
+              "n": 228
+            }
+          }
+        },
+        "val": {
+          "accuracy": 0.9737,
+          "by_difficulty": {
+            "adversarial": {
+              "accuracy": 1.0,
+              "n": 1
+            },
+            "ambiguous": {
+              "accuracy": 0.8889,
+              "n": 9
+            },
+            "clear": {
+              "accuracy": 1.0,
+              "n": 13
+            },
+            "long": {
+              "accuracy": 1.0,
+              "n": 1
+            },
+            "multi": {
+              "accuracy": 1.0,
+              "n": 6
+            },
+            "negation": {
+              "accuracy": 1.0,
+              "n": 2
+            },
+            "short": {
+              "accuracy": 1.0,
+              "n": 4
+            },
+            "typo": {
+              "accuracy": 1.0,
+              "n": 2
+            }
+          },
+          "clarify_recall": 1.0,
+          "coverage": 0.7895,
+          "latency_ms": {
+            "max": 0.54,
+            "p50": 0.14
+          },
+          "macro_f1": 0.9767,
+          "n": 38,
+          "other_precision": 1.0,
+          "other_recall": 1.0,
+          "per_class": {
+            "branch_from_reality": {
+              "f1": 0.8571,
+              "precision": 1.0,
+              "recall": 0.75,
+              "support": 4
+            },
+            "clarify": {
+              "f1": 1.0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "support": 5
+            },
+            "compare_realities": {
+              "f1": 1.0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "support": 2
+            },
+            "continue_chat": {
+              "f1": 1.0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "support": 8
+            },
+            "explain_runtime": {
+              "f1": 1.0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "support": 3
+            },
+            "explore_generation": {
+              "f1": 0.0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "support": 0
+            },
+            "inspect_reality": {
+              "f1": 1.0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "support": 3
+            },
+            "multi_step": {
+              "f1": 0.9333,
+              "precision": 0.875,
+              "recall": 1.0,
+              "support": 7
+            },
+            "other": {
+              "f1": 1.0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "support": 3
+            },
+            "request_intervention": {
+              "f1": 1.0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "support": 3
+            },
+            "switch_view": {
+              "f1": 0.0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "support": 0
+            }
+          },
+          "ruleset": "2.1",
+          "selective_accuracy": 0.9667,
+          "slices": {
+            "actionable_on_non_operation": 0,
+            "false_positives_total": 1,
+            "known_vocabulary": {
+              "accuracy": 1.0,
+              "n": 6
+            },
+            "non_operation_on_actionable": 0,
+            "predictions": {
+              "branch_from_reality": {
+                "false_positives": 0,
+                "from_other_or_clarify": 0,
+                "predicted": 3
+              },
+              "clarify": {
+                "false_positives": 0,
+                "from_other_or_clarify": 0,
+                "predicted": 5
+              },
+              "compare_realities": {
+                "false_positives": 0,
+                "from_other_or_clarify": 0,
+                "predicted": 2
+              },
+              "continue_chat": {
+                "false_positives": 0,
+                "from_other_or_clarify": 0,
+                "predicted": 8
+              },
+              "explain_runtime": {
+                "false_positives": 0,
+                "from_other_or_clarify": 0,
+                "predicted": 3
+              },
+              "inspect_reality": {
+                "false_positives": 0,
+                "from_other_or_clarify": 0,
+                "predicted": 3
+              },
+              "multi_step": {
+                "false_positives": 1,
+                "from_other_or_clarify": 0,
+                "predicted": 8
+              },
+              "other": {
+                "false_positives": 0,
+                "from_other_or_clarify": 0,
+                "predicted": 3
+              },
+              "request_intervention": {
+                "false_positives": 0,
+                "from_other_or_clarify": 0,
+                "predicted": 3
+              }
+            },
+            "unseen_vocabulary": {
+              "accuracy": 0.9688,
+              "n": 32
+            }
+          }
+        }
+      }
+    },
+    {
+      "config": "v2_no_typo_tolerance",
+      "provider": "deterministic",
+      "splits": {
+        "train": {
+          "accuracy": 0.9303,
+          "by_difficulty": {
+            "adversarial": {
+              "accuracy": 1.0,
+              "n": 23
+            },
+            "ambiguous": {
+              "accuracy": 0.9054,
+              "n": 74
+            },
+            "clear": {
+              "accuracy": 0.9556,
+              "n": 90
+            },
+            "correction": {
+              "accuracy": 0.875,
+              "n": 8
+            },
+            "long": {
+              "accuracy": 0.9286,
+              "n": 14
+            },
+            "multi": {
+              "accuracy": 1.0,
+              "n": 14
+            },
+            "negation": {
+              "accuracy": 0.8889,
+              "n": 9
+            },
+            "short": {
+              "accuracy": 1.0,
+              "n": 20
+            },
+            "typo": {
+              "accuracy": 0.75,
+              "n": 24
+            },
+            "unsupported": {
+              "accuracy": 1.0,
+              "n": 11
+            }
+          },
+          "clarify_recall": 1.0,
+          "coverage": 0.7456,
+          "latency_ms": {
+            "max": 0.68,
+            "p50": 0.08
+          },
+          "macro_f1": 0.9308,
+          "n": 287,
+          "other_precision": 0.9459,
+          "other_recall": 0.9722,
+          "per_class": {
+            "branch_from_reality": {
+              "f1": 0.913,
+              "precision": 1.0,
+              "recall": 0.84,
+              "support": 25
+            },
+            "clarify": {
+              "f1": 0.8387,
+              "precision": 0.7222,
+              "recall": 1.0,
+              "support": 26
+            },
+            "compare_realities": {
+              "f1": 0.9583,
+              "precision": 1.0,
+              "recall": 0.92,
+              "support": 25
+            },
+            "continue_chat": {
+              "f1": 0.9,
+              "precision": 0.9,
+              "recall": 0.9,
+              "support": 20
+            },
+            "explain_runtime": {
+              "f1": 0.9778,
+              "precision": 1.0,
+              "recall": 0.9565,
+              "support": 23
+            },
+            "explore_generation": {
+              "f1": 0.9492,
+              "precision": 0.9655,
+              "recall": 0.9333,
+              "support": 30
+            },
+            "inspect_reality": {
+              "f1": 0.913,
+              "precision": 0.9545,
+              "recall": 0.875,
+              "support": 24
+            },
+            "multi_step": {
+              "f1": 0.9,
+              "precision": 0.9474,
+              "recall": 0.8571,
+              "support": 21
+            },
+            "other": {
+              "f1": 0.9589,
+              "precision": 0.9459,
+              "recall": 0.9722,
+              "support": 36
+            },
+            "request_intervention": {
+              "f1": 1.0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "support": 22
+            },
+            "switch_view": {
+              "f1": 0.9296,
+              "precision": 0.9167,
+              "recall": 0.9429,
+              "support": 35
+            }
+          },
+          "ruleset": "2.1",
+          "selective_accuracy": 0.9626,
+          "slices": {
+            "actionable_on_non_operation": 0,
+            "false_positives_total": 20,
+            "known_vocabulary": {
+              "accuracy": 0.9153,
+              "n": 59
+            },
+            "non_operation_on_actionable": 11,
+            "predictions": {
+              "branch_from_reality": {
+                "false_positives": 0,
+                "from_other_or_clarify": 0,
+                "predicted": 21
+              },
+              "clarify": {
+                "false_positives": 10,
+                "from_other_or_clarify": 1,
+                "predicted": 36
+              },
+              "compare_realities": {
+                "false_positives": 0,
+                "from_other_or_clarify": 0,
+                "predicted": 23
+              },
+              "continue_chat": {
+                "false_positives": 2,
+                "from_other_or_clarify": 0,
+                "predicted": 20
+              },
+              "explain_runtime": {
+                "false_positives": 0,
+                "from_other_or_clarify": 0,
+                "predicted": 22
+              },
+              "explore_generation": {
+                "false_positives": 1,
+                "from_other_or_clarify": 0,
+                "predicted": 29
+              },
+              "inspect_reality": {
+                "false_positives": 1,
+                "from_other_or_clarify": 0,
+                "predicted": 22
+              },
+              "multi_step": {
+                "false_positives": 1,
+                "from_other_or_clarify": 0,
+                "predicted": 19
+              },
+              "other": {
+                "false_positives": 2,
+                "from_other_or_clarify": 0,
+                "predicted": 37
+              },
+              "request_intervention": {
+                "false_positives": 0,
+                "from_other_or_clarify": 0,
+                "predicted": 22
+              },
+              "switch_view": {
+                "false_positives": 3,
+                "from_other_or_clarify": 0,
+                "predicted": 36
+              }
+            },
+            "unseen_vocabulary": {
+              "accuracy": 0.9342,
+              "n": 228
+            }
+          }
+        },
+        "val": {
+          "accuracy": 0.9211,
+          "by_difficulty": {
+            "adversarial": {
+              "accuracy": 1.0,
+              "n": 1
+            },
+            "ambiguous": {
+              "accuracy": 0.8889,
+              "n": 9
+            },
+            "clear": {
+              "accuracy": 1.0,
+              "n": 13
+            },
+            "long": {
+              "accuracy": 1.0,
+              "n": 1
+            },
+            "multi": {
+              "accuracy": 1.0,
+              "n": 6
+            },
+            "negation": {
+              "accuracy": 1.0,
+              "n": 2
+            },
+            "short": {
+              "accuracy": 0.75,
+              "n": 4
+            },
+            "typo": {
+              "accuracy": 0.5,
+              "n": 2
+            }
+          },
+          "clarify_recall": 1.0,
+          "coverage": 0.7632,
+          "latency_ms": {
+            "max": 0.27,
+            "p50": 0.08
+          },
+          "macro_f1": 0.9301,
+          "n": 38,
+          "other_precision": 0.75,
+          "other_recall": 1.0,
+          "per_class": {
+            "branch_from_reality": {
+              "f1": 0.8571,
+              "precision": 1.0,
+              "recall": 0.75,
+              "support": 4
+            },
+            "clarify": {
+              "f1": 1.0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "support": 5
+            },
+            "compare_realities": {
+              "f1": 1.0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "support": 2
+            },
+            "continue_chat": {
+              "f1": 1.0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "support": 8
+            },
+            "explain_runtime": {
+              "f1": 1.0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "support": 3
+            },
+            "explore_generation": {
+              "f1": 0.0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "support": 0
+            },
+            "inspect_reality": {
+              "f1": 1.0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "support": 3
+            },
+            "multi_step": {
+              "f1": 0.8571,
+              "precision": 0.8571,
+              "recall": 0.8571,
+              "support": 7
+            },
+            "other": {
+              "f1": 0.8571,
+              "precision": 0.75,
+              "recall": 1.0,
+              "support": 3
+            },
+            "request_intervention": {
+              "f1": 0.8,
+              "precision": 1.0,
+              "recall": 0.6667,
+              "support": 3
+            },
+            "switch_view": {
+              "f1": 0.0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "support": 0
+            }
+          },
+          "ruleset": "2.1",
+          "selective_accuracy": 0.931,
+          "slices": {
+            "actionable_on_non_operation": 0,
+            "false_positives_total": 3,
+            "known_vocabulary": {
+              "accuracy": 0.6667,
+              "n": 6
+            },
+            "non_operation_on_actionable": 1,
+            "predictions": {
+              "branch_from_reality": {
+                "false_positives": 0,
+                "from_other_or_clarify": 0,
+                "predicted": 3
+              },
+              "clarify": {
+                "false_positives": 0,
+                "from_other_or_clarify": 0,
+                "predicted": 5
+              },
+              "compare_realities": {
+                "false_positives": 0,
+                "from_other_or_clarify": 0,
+                "predicted": 2
+              },
+              "continue_chat": {
+                "false_positives": 0,
+                "from_other_or_clarify": 0,
+                "predicted": 8
+              },
+              "explain_runtime": {
+                "false_positives": 0,
+                "from_other_or_clarify": 0,
+                "predicted": 3
+              },
+              "inspect_reality": {
+                "false_positives": 0,
+                "from_other_or_clarify": 0,
+                "predicted": 3
+              },
+              "multi_step": {
+                "false_positives": 1,
+                "from_other_or_clarify": 0,
+                "predicted": 7
+              },
+              "other": {
+                "false_positives": 1,
+                "from_other_or_clarify": 0,
+                "predicted": 4
+              },
+              "request_intervention": {
+                "false_positives": 0,
+                "from_other_or_clarify": 0,
+                "predicted": 2
+              },
+              "switch_view": {
+                "false_positives": 1,
+                "from_other_or_clarify": 0,
+                "predicted": 1
+              }
+            },
+            "unseen_vocabulary": {
+              "accuracy": 0.9688,
+              "n": 32
+            }
+          }
+        }
+      }
+    },
+    {
+      "config": "v2_seeds_only",
+      "provider": "deterministic",
+      "splits": {
+        "train": {
+          "accuracy": 0.9303,
+          "by_difficulty": {
+            "adversarial": {
+              "accuracy": 1.0,
+              "n": 23
+            },
+            "ambiguous": {
+              "accuracy": 0.8649,
+              "n": 74
+            },
+            "clear": {
+              "accuracy": 0.9444,
+              "n": 90
+            },
+            "correction": {
+              "accuracy": 0.875,
+              "n": 8
+            },
+            "long": {
+              "accuracy": 0.8571,
+              "n": 14
+            },
+            "multi": {
+              "accuracy": 1.0,
+              "n": 14
+            },
+            "negation": {
+              "accuracy": 0.8889,
+              "n": 9
+            },
+            "short": {
+              "accuracy": 1.0,
+              "n": 20
+            },
+            "typo": {
+              "accuracy": 0.9583,
+              "n": 24
+            },
+            "unsupported": {
+              "accuracy": 1.0,
+              "n": 11
+            }
+          },
+          "clarify_recall": 1.0,
+          "coverage": 0.7526,
+          "latency_ms": {
+            "max": 0.49,
+            "p50": 0.08
+          },
+          "macro_f1": 0.9307,
+          "n": 287,
+          "other_precision": 0.9444,
+          "other_recall": 0.9444,
+          "per_class": {
+            "branch_from_reality": {
+              "f1": 0.9362,
+              "precision": 1.0,
+              "recall": 0.88,
+              "support": 25
+            },
+            "clarify": {
+              "f1": 0.8525,
+              "precision": 0.7429,
+              "recall": 1.0,
+              "support": 26
+            },
+            "compare_realities": {
+              "f1": 0.9583,
+              "precision": 1.0,
+              "recall": 0.92,
+              "support": 25
+            },
+            "continue_chat": {
+              "f1": 0.8718,
+              "precision": 0.8947,
+              "recall": 0.85,
+              "support": 20
+            },
+            "explain_runtime": {
+              "f1": 0.9545,
+              "precision": 1.0,
+              "recall": 0.913,
+              "support": 23
+            },
+            "explore_generation": {
+              "f1": 0.9492,
+              "precision": 0.9655,
+              "recall": 0.9333,
+              "support": 30
+            },
+            "inspect_reality": {
+              "f1": 0.9362,
+              "precision": 0.9565,
+              "recall": 0.9167,
+              "support": 24
+            },
+            "multi_step": {
+              "f1": 0.9268,
+              "precision": 0.95,
+              "recall": 0.9048,
+              "support": 21
+            },
+            "other": {
+              "f1": 0.9444,
+              "precision": 0.9444,
+              "recall": 0.9444,
+              "support": 36
+            },
+            "request_intervention": {
+              "f1": 0.9778,
+              "precision": 0.9565,
+              "recall": 1.0,
+              "support": 22
+            },
+            "switch_view": {
+              "f1": 0.9296,
+              "precision": 0.9167,
+              "recall": 0.9429,
+              "support": 35
+            }
+          },
+          "ruleset": "2.1-seeds-only",
+          "selective_accuracy": 0.9583,
+          "slices": {
+            "actionable_on_non_operation": 1,
+            "false_positives_total": 20,
+            "known_vocabulary": {
+              "accuracy": 0.9322,
+              "n": 59
+            },
+            "non_operation_on_actionable": 10,
+            "predictions": {
+              "branch_from_reality": {
+                "false_positives": 0,
+                "from_other_or_clarify": 0,
+                "predicted": 22
+              },
+              "clarify": {
+                "false_positives": 9,
+                "from_other_or_clarify": 1,
+                "predicted": 35
+              },
+              "compare_realities": {
+                "false_positives": 0,
+                "from_other_or_clarify": 0,
+                "predicted": 23
+              },
+              "continue_chat": {
+                "false_positives": 2,
+                "from_other_or_clarify": 0,
+                "predicted": 19
+              },
+              "explain_runtime": {
+                "false_positives": 0,
+                "from_other_or_clarify": 0,
+                "predicted": 21
+              },
+              "explore_generation": {
+                "false_positives": 1,
+                "from_other_or_clarify": 0,
+                "predicted": 29
+              },
+              "inspect_reality": {
+                "false_positives": 1,
+                "from_other_or_clarify": 0,
+                "predicted": 23
+              },
+              "multi_step": {
+                "false_positives": 1,
+                "from_other_or_clarify": 0,
+                "predicted": 20
+              },
+              "other": {
+                "false_positives": 2,
+                "from_other_or_clarify": 0,
+                "predicted": 36
+              },
+              "request_intervention": {
+                "false_positives": 1,
+                "from_other_or_clarify": 1,
+                "predicted": 23
+              },
+              "switch_view": {
+                "false_positives": 3,
+                "from_other_or_clarify": 0,
+                "predicted": 36
+              }
+            },
+            "unseen_vocabulary": {
+              "accuracy": 0.9298,
+              "n": 228
+            }
+          }
+        },
+        "val": {
+          "accuracy": 0.9737,
+          "by_difficulty": {
+            "adversarial": {
+              "accuracy": 1.0,
+              "n": 1
+            },
+            "ambiguous": {
+              "accuracy": 0.8889,
+              "n": 9
+            },
+            "clear": {
+              "accuracy": 1.0,
+              "n": 13
+            },
+            "long": {
+              "accuracy": 1.0,
+              "n": 1
+            },
+            "multi": {
+              "accuracy": 1.0,
+              "n": 6
+            },
+            "negation": {
+              "accuracy": 1.0,
+              "n": 2
+            },
+            "short": {
+              "accuracy": 1.0,
+              "n": 4
+            },
+            "typo": {
+              "accuracy": 1.0,
+              "n": 2
+            }
+          },
+          "clarify_recall": 1.0,
+          "coverage": 0.7895,
+          "latency_ms": {
+            "max": 0.29,
+            "p50": 0.08499999999999999
+          },
+          "macro_f1": 0.9767,
+          "n": 38,
+          "other_precision": 1.0,
+          "other_recall": 1.0,
+          "per_class": {
+            "branch_from_reality": {
+              "f1": 0.8571,
+              "precision": 1.0,
+              "recall": 0.75,
+              "support": 4
+            },
+            "clarify": {
+              "f1": 1.0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "support": 5
+            },
+            "compare_realities": {
+              "f1": 1.0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "support": 2
+            },
+            "continue_chat": {
+              "f1": 1.0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "support": 8
+            },
+            "explain_runtime": {
+              "f1": 1.0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "support": 3
+            },
+            "explore_generation": {
+              "f1": 0.0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "support": 0
+            },
+            "inspect_reality": {
+              "f1": 1.0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "support": 3
+            },
+            "multi_step": {
+              "f1": 0.9333,
+              "precision": 0.875,
+              "recall": 1.0,
+              "support": 7
+            },
+            "other": {
+              "f1": 1.0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "support": 3
+            },
+            "request_intervention": {
+              "f1": 1.0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "support": 3
+            },
+            "switch_view": {
+              "f1": 0.0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "support": 0
+            }
+          },
+          "ruleset": "2.1-seeds-only",
+          "selective_accuracy": 0.9667,
+          "slices": {
+            "actionable_on_non_operation": 0,
+            "false_positives_total": 1,
+            "known_vocabulary": {
+              "accuracy": 1.0,
+              "n": 6
+            },
+            "non_operation_on_actionable": 0,
+            "predictions": {
+              "branch_from_reality": {
+                "false_positives": 0,
+                "from_other_or_clarify": 0,
+                "predicted": 3
+              },
+              "clarify": {
+                "false_positives": 0,
+                "from_other_or_clarify": 0,
+                "predicted": 5
+              },
+              "compare_realities": {
+                "false_positives": 0,
+                "from_other_or_clarify": 0,
+                "predicted": 2
+              },
+              "continue_chat": {
+                "false_positives": 0,
+                "from_other_or_clarify": 0,
+                "predicted": 8
+              },
+              "explain_runtime": {
+                "false_positives": 0,
+                "from_other_or_clarify": 0,
+                "predicted": 3
+              },
+              "inspect_reality": {
+                "false_positives": 0,
+                "from_other_or_clarify": 0,
+                "predicted": 3
+              },
+              "multi_step": {
+                "false_positives": 1,
+                "from_other_or_clarify": 0,
+                "predicted": 8
+              },
+              "other": {
+                "false_positives": 0,
+                "from_other_or_clarify": 0,
+                "predicted": 3
+              },
+              "request_intervention": {
+                "false_positives": 0,
+                "from_other_or_clarify": 0,
+                "predicted": 3
+              }
+            },
+            "unseen_vocabulary": {
+              "accuracy": 0.9688,
+              "n": 32
+            }
+          }
+        }
+      }
+    },
+    {
+      "config": "v2_bare_continuation_not_a_step",
+      "provider": "deterministic",
+      "splits": {
+        "train": {
+          "accuracy": 0.9443,
+          "by_difficulty": {
+            "adversarial": {
+              "accuracy": 1.0,
+              "n": 23
+            },
+            "ambiguous": {
+              "accuracy": 0.9054,
+              "n": 74
+            },
+            "clear": {
+              "accuracy": 0.9556,
+              "n": 90
+            },
+            "correction": {
+              "accuracy": 0.875,
+              "n": 8
+            },
+            "long": {
+              "accuracy": 0.9286,
+              "n": 14
+            },
+            "multi": {
+              "accuracy": 0.9286,
+              "n": 14
+            },
+            "negation": {
+              "accuracy": 0.8889,
+              "n": 9
+            },
+            "short": {
+              "accuracy": 1.0,
+              "n": 20
+            },
+            "typo": {
+              "accuracy": 0.9583,
+              "n": 24
+            },
+            "unsupported": {
+              "accuracy": 1.0,
+              "n": 11
+            }
+          },
+          "clarify_recall": 1.0,
+          "coverage": 0.7631,
+          "latency_ms": {
+            "max": 2.25,
+            "p50": 0.08
+          },
+          "macro_f1": 0.9432,
+          "n": 287,
+          "other_precision": 0.9722,
+          "other_recall": 0.9722,
+          "per_class": {
+            "branch_from_reality": {
+              "f1": 0.9167,
+              "precision": 0.9565,
+              "recall": 0.88,
+              "support": 25
+            },
+            "clarify": {
+              "f1": 0.8966,
+              "precision": 0.8125,
+              "recall": 1.0,
+              "support": 26
+            },
+            "compare_realities": {
+              "f1": 0.9796,
+              "precision": 1.0,
+              "recall": 0.96,
+              "support": 25
+            },
+            "continue_chat": {
+              "f1": 0.9,
+              "precision": 0.9,
+              "recall": 0.9,
+              "support": 20
+            },
+            "explain_runtime": {
+              "f1": 0.9778,
+              "precision": 1.0,
+              "recall": 0.9565,
+              "support": 23
+            },
+            "explore_generation": {
+              "f1": 0.9667,
+              "precision": 0.9667,
+              "recall": 0.9667,
+              "support": 30
+            },
+            "inspect_reality": {
+              "f1": 0.9362,
+              "precision": 0.9565,
+              "recall": 0.9167,
+              "support": 24
+            },
+            "multi_step": {
+              "f1": 0.9,
+              "precision": 0.9474,
+              "recall": 0.8571,
+              "support": 21
+            },
+            "other": {
+              "f1": 0.9722,
+              "precision": 0.9722,
+              "recall": 0.9722,
+              "support": 36
+            },
+            "request_intervention": {
+              "f1": 1.0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "support": 22
+            },
+            "switch_view": {
+              "f1": 0.9296,
+              "precision": 0.9167,
+              "recall": 0.9429,
+              "support": 35
+            }
+          },
+          "ruleset": "2.1",
+          "selective_accuracy": 0.9589,
+          "slices": {
+            "actionable_on_non_operation": 0,
+            "false_positives_total": 16,
+            "known_vocabulary": {
+              "accuracy": 0.9322,
+              "n": 59
+            },
+            "non_operation_on_actionable": 6,
+            "predictions": {
+              "branch_from_reality": {
+                "false_positives": 1,
+                "from_other_or_clarify": 0,
+                "predicted": 23
+              },
+              "clarify": {
+                "false_positives": 6,
+                "from_other_or_clarify": 1,
+                "predicted": 32
+              },
+              "compare_realities": {
+                "false_positives": 0,
+                "from_other_or_clarify": 0,
+                "predicted": 24
+              },
+              "continue_chat": {
+                "false_positives": 2,
+                "from_other_or_clarify": 0,
+                "predicted": 20
+              },
+              "explain_runtime": {
+                "false_positives": 0,
+                "from_other_or_clarify": 0,
+                "predicted": 22
+              },
+              "explore_generation": {
+                "false_positives": 1,
+                "from_other_or_clarify": 0,
+                "predicted": 30
+              },
+              "inspect_reality": {
+                "false_positives": 1,
+                "from_other_or_clarify": 0,
+                "predicted": 23
+              },
+              "multi_step": {
+                "false_positives": 1,
+                "from_other_or_clarify": 0,
+                "predicted": 19
+              },
+              "other": {
+                "false_positives": 1,
+                "from_other_or_clarify": 0,
+                "predicted": 36
+              },
+              "request_intervention": {
+                "false_positives": 0,
+                "from_other_or_clarify": 0,
+                "predicted": 22
+              },
+              "switch_view": {
+                "false_positives": 3,
+                "from_other_or_clarify": 0,
+                "predicted": 36
+              }
+            },
+            "unseen_vocabulary": {
+              "accuracy": 0.9474,
+              "n": 228
+            }
+          }
+        },
+        "val": {
+          "accuracy": 0.9474,
+          "by_difficulty": {
+            "adversarial": {
+              "accuracy": 1.0,
+              "n": 1
+            },
+            "ambiguous": {
+              "accuracy": 1.0,
+              "n": 9
+            },
+            "clear": {
+              "accuracy": 1.0,
+              "n": 13
+            },
+            "long": {
+              "accuracy": 1.0,
+              "n": 1
+            },
+            "multi": {
+              "accuracy": 0.6667,
+              "n": 6
+            },
+            "negation": {
+              "accuracy": 1.0,
+              "n": 2
+            },
+            "short": {
+              "accuracy": 1.0,
+              "n": 4
+            },
+            "typo": {
+              "accuracy": 1.0,
+              "n": 2
+            }
+          },
+          "clarify_recall": 1.0,
+          "coverage": 0.7895,
+          "latency_ms": {
+            "max": 0.35,
+            "p50": 0.1
+          },
+          "macro_f1": 0.9533,
+          "n": 38,
+          "other_precision": 1.0,
+          "other_recall": 1.0,
+          "per_class": {
+            "branch_from_reality": {
+              "f1": 0.8889,
+              "precision": 0.8,
+              "recall": 1.0,
+              "support": 4
+            },
+            "clarify": {
+              "f1": 1.0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "support": 5
+            },
+            "compare_realities": {
+              "f1": 1.0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "support": 2
+            },
+            "continue_chat": {
+              "f1": 1.0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "support": 8
+            },
+            "explain_runtime": {
+              "f1": 1.0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "support": 3
+            },
+            "explore_generation": {
+              "f1": 0.0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "support": 0
+            },
+            "inspect_reality": {
+              "f1": 1.0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "support": 3
+            },
+            "multi_step": {
+              "f1": 0.8333,
+              "precision": 1.0,
+              "recall": 0.7143,
+              "support": 7
+            },
+            "other": {
+              "f1": 1.0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "support": 3
+            },
+            "request_intervention": {
+              "f1": 0.8571,
+              "precision": 0.75,
+              "recall": 1.0,
+              "support": 3
+            },
+            "switch_view": {
+              "f1": 0.0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "support": 0
+            }
+          },
+          "ruleset": "2.1",
+          "selective_accuracy": 0.9333,
+          "slices": {
+            "actionable_on_non_operation": 0,
+            "false_positives_total": 2,
+            "known_vocabulary": {
+              "accuracy": 0.8333,
+              "n": 6
+            },
+            "non_operation_on_actionable": 0,
+            "predictions": {
+              "branch_from_reality": {
+                "false_positives": 1,
+                "from_other_or_clarify": 0,
+                "predicted": 5
+              },
+              "clarify": {
+                "false_positives": 0,
+                "from_other_or_clarify": 0,
+                "predicted": 5
+              },
+              "compare_realities": {
+                "false_positives": 0,
+                "from_other_or_clarify": 0,
+                "predicted": 2
+              },
+              "continue_chat": {
+                "false_positives": 0,
+                "from_other_or_clarify": 0,
+                "predicted": 8
+              },
+              "explain_runtime": {
+                "false_positives": 0,
+                "from_other_or_clarify": 0,
+                "predicted": 3
+              },
+              "inspect_reality": {
+                "false_positives": 0,
+                "from_other_or_clarify": 0,
+                "predicted": 3
+              },
+              "multi_step": {
+                "false_positives": 0,
+                "from_other_or_clarify": 0,
+                "predicted": 5
+              },
+              "other": {
+                "false_positives": 0,
+                "from_other_or_clarify": 0,
+                "predicted": 3
+              },
+              "request_intervention": {
+                "false_positives": 1,
+                "from_other_or_clarify": 0,
+                "predicted": 4
+              }
+            },
+            "unseen_vocabulary": {
+              "accuracy": 0.9688,
+              "n": 32
+            }
+          }
+        }
+      }
+    }
+  ],
+  "dataset": {
+    "digest": "sha256:5f88b3ae064f42e96509cbcbb77aa0480773aab83a0f56fd79e5418aa7693f93",
+    "version": "0.2.0"
+  },
+  "generated_at": "2026-11-28T10:38:31Z",
+  "note": "development splits only: the test split is read once, by evaluation.py, after the ruleset is frozen",
+  "splits": [
+    "train",
+    "val"
+  ]
+}

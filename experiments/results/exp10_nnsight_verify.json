@@ -1,0 +1,53 @@
+{
+  "nnsight_version": "0.8.2",
+  "torch_version": "2.15.0+cpu",
+  "checks": {
+    "a_read_residual": {
+      "ok": true,
+      "shape": [
+        1,
+        7,
+        768
+      ],
+      "norm_last": 102.3919,
+      "note": "transformers.h[6].output is the residual stream AFTER block 6; in nnsight 0.8.2 .output is the raw (1,T,d) tensor (0.6 docs show [0] first)"
+    },
+    "b_write_residual": {
+      "ok": true,
+      "logits_shape": [
+        1,
+        7,
+        50257
+      ],
+      "top1": 780
+    },
+    "b2_equivalence": {
+      "ok": false,
+      "max_abs_logit_diff": 0.298775,
+      "note": "raw hooks (dev adapter) vs nnsight (prod adapter) must agree, otherwise every measured effect in this project is adapter-specific"
+    },
+    "c_per_step_iter": {
+      "ok": true,
+      "n_saved": 1,
+      "note": "tracer.iter[:5] should run the body on 5 generation steps"
+    },
+    "d_vllm_wrapper": {
+      "ok": true,
+      "importable": true,
+      "note": "importable; NOT executed (needs GPU). Existence proven, behaviour not."
+    }
+  },
+  "errors": {},
+  "summary": {
+    "verified": [
+      "a_read_residual",
+      "b_write_residual",
+      "c_per_step_iter",
+      "d_vllm_wrapper"
+    ],
+    "unverified": [
+      "b2_equivalence"
+    ],
+    "conclusion": null
+  }
+}

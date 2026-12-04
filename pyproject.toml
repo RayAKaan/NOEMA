@@ -1,0 +1,63 @@
+[project]
+name = "noema"
+version = "0.1.0"
+description = "NOEMA — inference-control interaction platform (Phase 0.75 CPU foundation)"
+requires-python = ">=3.11"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q --strict-markers"
+markers = [
+  "gpu: requires a GPU (skipped in CPU CI)",
+  "slow: takes more than a few seconds",
+  "real: runs a real model on CPU (skipped when weights are absent)",
+]
+filterwarnings = ["ignore::DeprecationWarning"]
+
+[tool.mypy]
+python_version = "3.11"
+strict = true
+# `api` is part of the shipped surface: it is where a continuation request becomes a plan, and a
+# type error there is a product defect. `web/` and `experiments/` stay out: one is JavaScript with
+# a thin static server, the other is the research harness.
+files = ["core", "adapters", "api"]
+ignore_missing_imports = true
+
+[tool.ruff]
+# 120, not 100, and the reason matters. 100 was declared but never enforced: 82 shipped lines ran
+# to 101-110 columns (docstring prose and word-list literals), and three ran past 600. The choice
+# was either to reflow ~80 prose lines - which risks changing message strings that tests and the
+# frozen fixtures assert on - or to state the width the code actually keeps and enforce it. 120 is
+# that width. It is enforced with zero tolerance on every bytecode Python file in the repository
+# (see .github/workflows/ci.yml, job `ruff`), and Phase 1.6.2 reflowed the five lines that exceeded
+# it (three single-line word lists and two regex alternatives, each verified equivalent to HEAD).
+line-length = 120
+target-version = "py311"
+extend-exclude = ["web/dist", "web/node_modules"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM", "RUF", "BLE"]
+ignore = [
+  # `class X(str, Enum)` is the wire representation of every closed vocabulary in NOEMA
+  # (RelationType, RealityState, StopReason, FaultKind, Replayability, ...). `enum.StrEnum` is
+  # not a drop-in replacement: it changes `str()`/f-string output from "RelationType.FORK" to
+  # "fork", and the API payloads, the frozen fixtures and the browser assertions compare against
+  # those strings. Replacing the base class would change the wire format to satisfy a style rule.
+  "UP042",
+]
+# The product's own vocabulary uses symbols rather than words: alpha as α, the flow arrows,
+# the middle dot as a separator, the en dash in ranges. RUF001-003 exist to catch homoglyph
+# confusables that *look* like ASCII; these are deliberate, documented glyphs, so they are
+# declared here and the rule keeps working for every other character.
+allowed-confusables = [
+  "α", "→", "←", "↑", "↓", "·", "×", "≤", "≥", "≠", "−", "±", "–", "—", "…",
+]
+
+[tool.ruff.lint.per-file-ignores]
+# The real-model suite cannot run in CPU CI (it needs torch and downloaded weights), so its
+# assertions are the one place where the exception type genuinely comes from torch rather than
+# from NOEMA: `test_checkpoint_durability.py` asserts that a corrupted KV payload is rejected by
+# whatever the runtime raises. Narrowing it here would be asserting a torch version's behaviour.
+"tests/real/test_checkpoint_durability.py" = ["B017"]
+
+# markers added in Phase 0.85

@@ -1,0 +1,84 @@
+{
+  "_comment": [
+    "Phase 1.5 evaluation configuration: LAYA candidate `multilingual`.",
+    "Usable directly: python3 experiments/laya/evaluation.py --provider laya --config experiments/laya/configs/laya_multilingual.json --split test",
+    "Nothing here is a measurement. A run against this config is only a LAYA number once the service reports the checkpoint resident at the pinned revision on the host that ran it."
+  ],
+  "provider": "laya",
+  "candidate": "multilingual",
+  "base_url": "http://127.0.0.1:8731",
+  "model": "multilingual",
+  "expected_checkpoint": "convaiinnovations/laya",
+  "expected_revision": "55cf4c4ebb4ebe31b2550e8bdf3bd21b99753851",
+  "api_key": null,
+  "timeout_s": 5.0,
+  "connect_timeout_s": 1.0,
+  "health_cache_s": 30.0,
+  "service": {
+    "alias": "multilingual",
+    "served_from": {
+      "repo": "convaiinnovations/laya",
+      "subfolder": "multilingual",
+      "revision": "55cf4c4ebb4ebe31b2550e8bdf3bd21b99753851"
+    },
+    "standalone_repo": {
+      "repo": "convaiinnovations/laya-multilingual",
+      "reviewed_sha": "e4e9ddf21a7b1903b7acffd8814ad4307bf63a67",
+      "used_by_the_service": false,
+      "why_recorded": "upstream's own reviewed pin for that repository; it is what a deployment that loads the standalone repo would serve, and it is not what `laya.serve` loads"
+    },
+    "pin_basis": "The pinned release's service loads every alias from the bundled repo `convaiinnovations/laya` and selects a subfolder (`laya/router.py::DEFAULT_MODELS`), and `laya.serve` exposes no per-alias revision map: `LAYA_REVISION` is one commit applied to every load. So the revision that can be pinned through the service is the *bundle* commit, and `expected_revision` below is that commit for all three aliases. The standalone repos carry their own reviewed SHAs, recorded as `service.standalone_repo`; they are not what the service downloads, and pinning one of them through `LAYA_REVISION` would ask the bundle repo for a commit it does not have.",
+    "context_tokens": 1024,
+    "params": "322M mmBERT-base, 100+ languages",
+    "weights_bytes": 643800000,
+    "start_command": "services/laya/start.sh multilingual",
+    "health_command": "services/laya/healthcheck.sh",
+    "expected_health": {
+      "loaded": [
+        "multilingual"
+      ],
+      "revisions": {
+        "multilingual": "55cf4c4ebb4ebe31b2550e8bdf3bd21b99753851"
+      },
+      "device": "cpu"
+    },
+    "requires_api_key": false,
+    "max_len_sent": null,
+    "max_len_why": "not sent: the service defaults to the checkpoint's own context (1024 tokens), and a state that exceeds it comes back with usage.truncated, which the gate refuses",
+    "hub_file_is_bf16": true,
+    "resident_fp32_mb": 1300,
+    "resident_note": "the Hub file is bf16 and `laya/agent.py` loads fp32 on CPU, so resident weights are about twice the download (1685 MB measured, 1700 MB preflighted); `services/laya/start.sh multilingual` refuses to start below preflight_needs_mb",
+    "preflight_needs_mb": 1560
+  },
+  "evaluation": {
+    "dataset": "interaction_intent_independent",
+    "dataset_version": "1.0.0",
+    "dataset_path": "experiments/laya/datasets/interaction_intent_independent.jsonl",
+    "manifest": "experiments/laya/manifests/baseline_independent.json",
+    "splits": {
+      "development": "val",
+      "held_out": "test",
+      "rule": "the held-out split is read once, by a run that writes a result file; development work uses val only"
+    },
+    "gate_mode": "suggest",
+    "policy": {
+      "require_route_auto": true,
+      "min_confidence": null,
+      "calibrated": false,
+      "why": "classic checkpoints report no route, so require_route_auto is inert for them; min_confidence stays null because uncalibrated probabilities cannot justify a threshold (PolicyConfig refuses one unless calibrated=True)"
+    },
+    "compare_against": [
+      "deterministic",
+      "deterministic_v2"
+    ],
+    "record": [
+      "provider_version",
+      "checkpoint_revision",
+      "dataset.digest",
+      "taxonomy_digest",
+      "latency_ms",
+      "truncated",
+      "warnings"
+    ]
+  }
+}

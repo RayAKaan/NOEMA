@@ -1,0 +1,61 @@
+{
+  "annotation": {
+    "guide": "docs/PHASE_1_3_ANNOTATION_GUIDE.md",
+    "policy": "paraphrases share a `family`; a family is never split across partitions",
+    "source": "human"
+  },
+  "dataset": "interaction_intent",
+  "difficulty_distribution": {
+    "adversarial": 26,
+    "ambiguous": 104,
+    "clear": 126,
+    "correction": 10,
+    "long": 19,
+    "multi": 25,
+    "negation": 15,
+    "short": 32,
+    "typo": 33,
+    "unsupported": 11
+  },
+  "digest": "sha256:5f88b3ae064f42e96509cbcbb77aa0480773aab83a0f56fd79e5418aa7693f93",
+  "examples": 401,
+  "families": 290,
+  "history": [
+    {
+      "examples": 166,
+      "note": "seeded slice",
+      "version": "0.1.0"
+    },
+    {
+      "examples": 401,
+      "note": "expanded to ~400 by appending new rows and new families only. No existing row was edited, so the v0 test rows are still test rows and the two measurements are comparable.",
+      "version": "0.2.0"
+    }
+  ],
+  "label_distribution": {
+    "branch_from_reality": 35,
+    "clarify": 35,
+    "compare_realities": 35,
+    "continue_chat": 41,
+    "explain_runtime": 35,
+    "explore_generation": 35,
+    "inspect_reality": 35,
+    "multi_step": 35,
+    "other": 42,
+    "request_intervention": 34,
+    "switch_view": 39
+  },
+  "notes": [
+    "The brief targets 400-600 examples; 401 is inside that band. The count is generated, never rounded.",
+    "Rows contain requests that are not NOEMA operations, instruction-injection attempts and contradictions on purpose: a clean-only dataset flatters every candidate.",
+    "Every row is hand-written. No row is generated from a template, and paraphrases of one base example share a `family`, which is never split across partitions.",
+    "The file name carries no version: the authoritative version is `version` here, so a later expansion cannot leave a stale `v0` in the path."
+  ],
+  "path": "datasets/interaction_intent.jsonl",
+  "splits": {
+    "test": 76,
+    "train": 287,
+    "val": 38
+  },
+  "version": "0.2.0"
+}

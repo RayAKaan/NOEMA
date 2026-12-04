@@ -1,0 +1,194 @@
+{
+  "model": "gpt2",
+  "prompt": "The main reason a civilisation collapses is",
+  "layer": 8,
+  "n_tokens": 20,
+  "divergence_sweep": [
+    {
+      "kind": "residual_alpha",
+      "value": 0.05,
+      "first_divergence": null,
+      "kl_step0": 0.0,
+      "kl_step1": -0.0,
+      "kl_mean": 0.0,
+      "text": " because it is unable to adapt to the new conditions"
+    },
+    {
+      "kind": "residual_alpha",
+      "value": 0.1,
+      "first_divergence": null,
+      "kl_step0": 0.0,
+      "kl_step1": 0.0,
+      "kl_mean": 0.0,
+      "text": " because it is unable to adapt to the new conditions"
+    },
+    {
+      "kind": "residual_alpha",
+      "value": 0.25,
+      "first_divergence": null,
+      "kl_step0": 1e-05,
+      "kl_step1": 1e-05,
+      "kl_mean": 0.0,
+      "text": " because it is unable to adapt to the new conditions"
+    },
+    {
+      "kind": "residual_alpha",
+      "value": 0.5,
+      "first_divergence": null,
+      "kl_step0": 3e-05,
+      "kl_step1": 3e-05,
+      "kl_mean": 0.0,
+      "text": " because it is unable to adapt to the new conditions"
+    },
+    {
+      "kind": "residual_alpha",
+      "value": 1.0,
+      "first_divergence": 9,
+      "kl_step0": 0.0001,
+      "kl_step1": 0.00011,
+      "kl_mean": 0.026,
+      "text": " because it is unable to adapt to the new environmen"
+    },
+    {
+      "kind": "residual_alpha",
+      "value": 2.0,
+      "first_divergence": 9,
+      "kl_step0": 0.00039,
+      "kl_step1": 0.00044,
+      "kl_mean": 0.026,
+      "text": " because it is unable to adapt to the new environmen"
+    },
+    {
+      "kind": "residual_alpha",
+      "value": 4.0,
+      "first_divergence": 1,
+      "kl_step0": 0.00151,
+      "kl_step1": 0.00177,
+      "kl_mean": 5.991,
+      "text": " because of the lack of a stable, stable, stable, st"
+    },
+    {
+      "kind": "attn_bias_span4",
+      "value": 0.01,
+      "first_divergence": null,
+      "kl_step0": 0.0,
+      "kl_step1": 0.0,
+      "kl_mean": 0.0,
+      "text": " because it is unable to adapt to the new conditions"
+    },
+    {
+      "kind": "attn_bias_span4",
+      "value": 0.1,
+      "first_divergence": 8,
+      "kl_step0": 0.00021,
+      "kl_step1": 0.00039,
+      "kl_mean": 5.028,
+      "text": " because it is unable to adapt to the changes in the"
+    },
+    {
+      "kind": "attn_bias_span4",
+      "value": 1.0,
+      "first_divergence": 1,
+      "kl_step0": 0.09031,
+      "kl_step1": 0.04383,
+      "kl_mean": 6.044,
+      "text": " because of the lack of a coherent, coherent, cohere"
+    },
+    {
+      "kind": "attn_bias_span4",
+      "value": 5.0,
+      "first_divergence": 0,
+      "kl_step0": 5.9176,
+      "kl_step1": 8.22135,
+      "kl_mean": 9.176,
+      "text": " civilisation civilisation civilisation civilisation"
+    }
+  ],
+  "sensitivity_floor": [
+    {
+      "alpha": 0.001,
+      "identical": true,
+      "first_divergence": null,
+      "kl_step0": -1.4e-07
+    },
+    {
+      "alpha": 0.01,
+      "identical": true,
+      "first_divergence": null,
+      "kl_step0": -2.2e-07
+    },
+    {
+      "alpha": 0.05,
+      "identical": true,
+      "first_divergence": null,
+      "kl_step0": 5.5e-07
+    }
+  ],
+  "greedy_vs_sampled": {
+    "sampled_5_seeds": {
+      "0.0": {
+        "mean": NaN,
+        "values": [
+          NaN,
+          NaN,
+          NaN,
+          NaN,
+          NaN
+        ],
+        "sd": NaN
+      },
+      "2.0": {
+        "mean": NaN,
+        "values": [
+          NaN,
+          NaN,
+          NaN,
+          NaN,
+          NaN
+        ],
+        "sd": NaN
+      },
+      "4.0": {
+        "mean": NaN,
+        "values": [
+          NaN,
+          NaN,
+          NaN,
+          NaN,
+          NaN
+        ],
+        "sd": NaN
+      },
+      "8.0": {
+        "mean": NaN,
+        "values": [
+          NaN,
+          NaN,
+          NaN,
+          NaN,
+          NaN
+        ],
+        "sd": NaN
+      }
+    },
+    "greedy_single_path": {
+      "0.0": {
+        "score": -0.7602
+      },
+      "2.0": {
+        "score": -0.7505
+      },
+      "4.0": {
+        "score": 0.8687
+      },
+      "8.0": {
+        "score": 0.8539
+      }
+    }
+  },
+  "slopes": {
+    "greedy": 0.23038,
+    "sampled_mean": NaN
+  },
+  "interpretation": "If first_divergence is small and irregular even for alpha=0.001..0.1, greedy decoding is chaotic w.r.t. the perturbation, and mean-KL/single-path scores are measuring divergence events rather than effect size. The sampled multi-seed mean is then the valid effect estimator, and single-path greedy slopes must not be used to certify or reject a control."
+}

@@ -1,0 +1,9 @@
+5c50939 feat(ui): show what the runtime did, including what it could not establish
+13cf98c fix(cache): a resumed cache must hold exactly what the run recorded
+4d9a6c2 fix(engine): a continuation that reproduces the cache must reuse it
+6a30547 Phase 1.1 P1: runtime transparency, and the plan made durable
+c5ec9d0 Phase 1.0: report, and the defect log it references
+e904e33 Phase 1.0 P6: reproduce the results, and prove it rather than assert it
+ M tests/browser/test_ui_browser.py
+ M web/src/styles/app.css
+?? experiments/results/phase110_runtime_transparency_ui/

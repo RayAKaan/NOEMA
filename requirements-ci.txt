@@ -1,0 +1,35 @@
+# CI and local-verification pins for the CPU test/lint/type gates (Phase 1.6.2).
+#
+# Every version here is `==`, never `>=` or a range: a gate that moves on its own cannot tell a
+# regression from an upgrade. These are the versions the Phase 1.6.2 baseline numbers were measured
+# with on Python 3.13.18 (CPU only), and the ones `.github/workflows/ci.yml` installs.
+#
+# What is deliberately *not* here:
+#   * torch / transformers / safetensors / huggingface_hub — the CPU gates never construct a real
+#     model. `adapters/hf_hooks.py` is exercised only by `tests/real`, which CI does not run and
+#     which is why that module appears in the coverage report as environment-blocked, not covered.
+#   * The LAYA service — pinned separately in `services/laya/requirements.lock`. CI never starts it;
+#     the decision gate is exercised through `disabled`/`shadow` modes and a stub provider.
+#   * Anything that publishes, deploys or calls a hosted inference API.
+
+# ---- test runner -------------------------------------------------------------------------------
+pytest==9.0.3
+pytest-cov==7.1.0
+coverage==7.17.5
+hypothesis==6.170.23
+
+# ---- browser gate (job `browser`) --------------------------------------------------------------
+# `playwright install --with-deps chromium` in CI installs the browser build that matches this
+# Python package exactly; the suite drives Chromium only.
+playwright==1.65.2
+
+# ---- the application surface the API and server tests import -----------------------------------
+fastapi==0.165.0
+starlette==1.10.0
+uvicorn==0.54.0
+pydantic==2.14.4
+httpx==0.28.1
+
+# ---- gates G and H: lint and types -------------------------------------------------------------
+ruff==0.17.6
+mypy==2.4.1

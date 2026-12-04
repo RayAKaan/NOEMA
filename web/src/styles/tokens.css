@@ -1,0 +1,216 @@
+/* NOEMA design tokens.
+ *
+ * Mirrors `web/design_tokens.py` — that Python module is the documented source of truth and
+ * is asserted in tests, so this file must stay in agreement with it. It is duplicated here
+ * because the browser cannot import Python; `verify_implementation.py` checks the two agree.
+ *
+ * Standing direction: near-black warm ground, vermilion/copper accents, monospace for
+ * measured data, editorial serif for prose. Explicitly not blue/purple/teal as a dominant.
+ */
+:root {
+  color-scheme: dark;
+
+  /* ground */
+  --bg: #0b0a09;
+  --bg-raised: #141210;
+  --bg-inset: #070706;
+  --surface: #12100e;
+  --line: #2a2521;
+  --line-soft: #1d1a17;
+  --line-strong: #3d3630;
+
+  /* accents */
+  --vermilion: #e8552f;
+  --vermilion-dim: #a63a20;
+  --vermilion-glow: rgba(232, 85, 47, 0.55);
+  --copper: #c98b5e;
+  --copper-dim: #8a5f3e;
+  --ember: #f2a65a;
+  --path-unexplored: rgba(201, 139, 94, 0.22);
+
+  /*
+   * Text, measured rather than chosen by eye.
+   *
+   * The four steps are now all >= 4.5:1 against every ground they are used on (--bg, --bg-raised
+   * and the canvas --bg-inset), which is the WCAG 2.2 AA minimum for normal-size text. They were
+   * not: `--text-ghost` measured 2.01:1 and `--text-faint` 3.43:1, and between them they carried
+   * ~160 rendered labels — the rail's own labels, column counts, field keys, graph captions,
+   * inspector hints. `--ghost` was *only* ever used as a text colour (never as a border or a
+   * stroke), so promoting it was safe; `--faint` is used for strokes as well, so it is split into
+   * a text value and a line value below.
+   *
+   *   --text        15.99:1  prose, values
+   *   --text-muted   7.34:1  secondary values, metadata
+   *   --text-faint   5.48:1  tertiary labels, hints (was 3.43:1)
+   *   --text-ghost   4.91:1  uppercase chrome, the dimmest legible step (was 2.01:1)
+   *
+   * Zero uses of the old values remain; the scripted audit in tests/browser/test_ui_browser.py
+   * recomputes every rendered text node against its composited background and fails on a
+   * regression, because "it looks fine" is not a measurement.
+   */
+  --text: #ede6de;
+  --text-muted: #a69c92;
+  --text-faint: #8c867c;
+  --text-ghost: #847e74;
+  /* Non-text counterpart of --text-faint, for hairlines and marks that must stay quiet. */
+  --line-quiet: #4a423b;
+
+  /* states. Each is >= 3:1 against the ground so it remains legible as text (AA) and as a
+     non-text indicator (1.4.11). --simulated measured 4.51:1 on --bg but 4.26:1 on --bg-raised,
+     so it is lifted slightly to clear the raised ground too. */
+  --ok: #7a8b6f;
+  --warn: #c98b5e;
+  --refused: #cf5b48;
+  --refused-line: #b33a2b;
+  --simulated: #9d7fb8;
+
+  /* type */
+  --mono: "IBM Plex Mono", "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --serif: "Newsreader", "Source Serif 4", "Iowan Old Style", Palatino, Georgia, serif;
+  --sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  /*
+   * Type scale.
+   *
+   * There are three roles and they are not interchangeable:
+   *
+   *   micro   8.5-10px  uppercase mono chrome: rail labels, column heads, chips, field keys.
+   *                     Nothing a reader must parse a sentence from lives here.
+   *   data    10.5-12px mono: ids, hashes, alphas, counts, token ranges. Measured values only.
+   *   reading 13-18px   sans for interface prose, serif for model output.
+   *
+   * The floor is 8.5px and it is deliberate rather than incidental: it was 7.5px in the rail and
+   * 7.5px in graph captions, which is below the point where "COMPARE" and "CHAT" separate in
+   * greyscale at the weights used here. `--fs-micro` is now the smallest size in the product
+   * and it is only ever used for a label that is duplicated by an accessible name or a tooltip.
+   *
+   * The scale is in px, not rem, because the graph renders into an SVG measured in CSS pixels:
+   * a root font-size change would move markers and captions out of step with the layout that
+   * reserves room for them (see LABEL_CLEARANCE in graph/layout.ts). User text-size settings
+   * therefore act on the reading sizes (.prose, .mono-plain) — which is where legibility
+   * actually matters — and not on the chrome.
+   */
+  --fs-micro: 8.5px;   /* floor: uppercase chrome, never a sentence */
+  --fs-label: 9.5px;   /* chips, column heads, small buttons */
+  --fs-mono: 11px;     /* .mono default */
+  --fs-data: 10.5px;   /* .mono-value: ids, hashes, alphas */
+  --fs-data-lg: 12px;  /* inspector values that need to be read, not scanned */
+  --fs-ui: 13px;       /* .mono-plain: interface prose in the sans face */
+  --fs-body: 16.5px;   /* .prose: model output, in the serif face */
+  --fs-read: 14.5px;   /* card prose: model output when it is being scanned, not read */
+  --fs-lead: 15.5px;   /* panel and card headings */
+  --fs-title: 22px;    /* the brand mark */
+  --fs-display: 30px;  /* the empty state, once per session */
+  --lh-body: 1.62;
+  --lh-ui: 1.55;
+
+  /* rhythm */
+  --s1: 4px;
+  --s2: 8px;
+  --s3: 12px;
+  --s4: 16px;
+  --s5: 24px;
+  --s6: 32px;
+  --s7: 48px;
+  --radius: 3px;
+  --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+* { box-sizing: border-box; }
+
+html, body, #root { height: 100%; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--sans);
+  font-size: 14px;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overflow: hidden; /* the shell scrolls, not the document: no horizontal overflow */
+}
+
+button, textarea, input, select { font: inherit; color: inherit; }
+button { background: none; border: 0; cursor: pointer; }
+button:disabled { cursor: default; }
+
+:focus-visible {
+  outline: 1px solid var(--vermilion);
+  outline-offset: 2px;
+}
+
+::selection { background: rgba(232, 85, 47, 0.3); }
+
+/* --- shared primitives ------------------------------------------------- */
+
+.mono {
+  font-family: var(--mono);
+  font-size: var(--fs-mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/*
+ * `mono-plain` is named for "not uppercased", not for "monospace". It is used for every
+ * sentence the interface says to the reader — the empty state, notices, inspector hints — and
+ * setting those in a monospaced face made the product read as a terminal dump. Prose is
+ * serif; anything with a *measured* value in it keeps the mono face via `.mono` / `.mono-value`.
+ */
+.mono-plain {
+  font-family: var(--sans);
+  font-size: var(--fs-ui);
+  line-height: var(--lh-ui);
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+/* A measured value: ids, hashes, alphas, counts. Monospace, never uppercased. */
+.mono-value {
+  font-family: var(--mono);
+  font-size: var(--fs-data);
+  letter-spacing: 0.02em;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+
+.prose {
+  font-family: var(--serif);
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.hairline { border-bottom: 1px solid var(--line-soft); }
+
+.chip {
+  font-family: var(--mono);
+  font-size: var(--fs-label);
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  padding: 3px 6px;
+  border: 1px solid var(--line-strong);
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+.chip.sim { border-color: var(--simulated); color: #c4aad8; }
+.chip.warn { border-color: var(--copper-dim); color: var(--copper); }
+.chip.refused { border-color: var(--refused-line); color: var(--refused); }
+.chip.ok { border-color: #5a6653; color: var(--ok); }
+
+.scroll { overflow-y: auto; overscroll-behavior: contain; }
+.scroll::-webkit-scrollbar { width: 9px; height: 9px; }
+.scroll::-webkit-scrollbar-track { background: transparent; }
+.scroll::-webkit-scrollbar-thumb { background: #2b2622; border-radius: 9px; }
+.scroll::-webkit-scrollbar-thumb:hover { background: #3b342e; }
+
+/* Motion is decorative only; prefer-reduced-motion turns it off wholesale. */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}

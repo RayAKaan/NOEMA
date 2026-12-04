@@ -1,0 +1,26 @@
+{
+  "name": "noema-web",
+  "private": true,
+  "version": "0.1.0",
+  "description": "NOEMA web client. Vite + TypeScript; `build:single` emits the committed single-file bundle the static server serves.",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "build:single": "vite build --config vite.single.config.ts",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit",
+    "build:all": "npm run build:single"
+  },
+  "dependencies": {
+    "react": "18.3.1",
+    "react-dom": "18.3.1"
+  },
+  "devDependencies": {
+    "@types/react": "18.3.31",
+    "@types/react-dom": "18.3.7",
+    "@vitejs/plugin-react": "4.7.0",
+    "esbuild": "0.24.2",
+    "typescript": "5.9.3",
+    "vite": "5.4.21"
+  }
+}

@@ -1,0 +1,268 @@
+name: CI
+
+# Phase 1.6.2 — automated, reproducible quality gates.
+#
+# Eight jobs, one per gate (A–H in docs/PHASE_1_6_2_CI_AND_ENGINEERING_QUALITY_GATES.md). They run
+# on every pull request and on every push to `master`, which is this repository's main development
+# branch. `master` is not protected against direct pushes yet — the recommendations, and what they
+# would have caught, are in the phase doc rather than in a claim that protection is active.
+#
+# What this workflow deliberately never does:
+#   * downloads model weights, or installs torch/transformers (the CPU suite uses `FakeModel`, and
+#     `tests/real` is excluded by name, not by marker: markers can be forgotten);
+#   * starts the LAYA decision service or calls any hosted inference API (the decision gate runs in
+#     `disabled`/`shadow` mode against a stub provider);
+#   * deploys, publishes, tags or pushes anything — every job has read-only permissions;
+#   * caches anything that could make a gate pass on stale input (no coverage or dist caches).
+
+on:
+  pull_request:
+  push:
+    branches: [master, main]
+  workflow_dispatch:
+
+# A superseded run tells nobody anything. Cancel it, but never cancel the run on master.
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+permissions:
+  contents: read
+
+env:
+  PYTHONUNBUFFERED: "1"
+  PIP_DISABLE_PIP_VERSION_CHECK: "1"
+  # The gates must never reach the network for a model. If any future code path tries, it fails
+  # loudly here instead of quietly downloading 2 GB on a shared runner.
+  HF_HUB_OFFLINE: "1"
+  TRANSFORMERS_OFFLINE: "1"
+  NOEMA_DECISION_MODE: "disabled"
+  NOEMA_DECISION_PROVIDER: "disabled"
+
+jobs:
+  # ---------------------------------------------------------------- A: CPU test suite
+  python-tests:
+    name: A · pytest (CPU)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.11", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+          cache: pip
+          cache-dependency-path: requirements-ci.txt
+      - name: Install pinned test dependencies
+        run: pip install -r requirements-ci.txt
+      - name: Show what is being tested
+        run: |
+          python -V
+          pip freeze --exclude-editable | sort > installed.txt
+          cat installed.txt
+      - name: pytest (excluding the real-model and browser suites)
+        run: |
+          python -m pytest tests --ignore=tests/real --ignore=tests/browser \
+            -o addopts="" -p no:cacheprovider -rfEs --durations=10 \
+            --junitxml=reports/pytest-cpu.xml -q
+      - name: Report skips explicitly
+        # A skip is not a pass. The CPU suite is expected to skip exactly the tests that need a
+        # GPU or weights; anything else that skips silently is a hole in the gate.
+        run: python tools/report_skips.py reports/pytest-cpu.xml
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: pytest-cpu-${{ matrix.python-version }}
+          path: reports/
+          if-no-files-found: warn
+
+  # ---------------------------------------------------------------- B: browser suite
+  browser-tests:
+    name: B · pytest (browser, Chromium)
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+          cache-dependency-path: requirements-ci.txt
+      - name: Install pinned test dependencies
+        run: pip install -r requirements-ci.txt
+      - name: Install the browser and the system libraries it needs
+        run: python -m playwright install --with-deps chromium
+      - name: Record the browser build so a failure can be reproduced
+        run: python -m playwright --version
+      - name: pytest (browser suite)
+        run: |
+          python -m pytest tests/browser -o addopts="" -p no:cacheprovider \
+            -rfEs --durations=10 --junitxml=reports/pytest-browser.xml -q
+      - name: Report skips explicitly
+        run: python tools/report_skips.py reports/pytest-browser.xml
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: pytest-browser
+          path: |
+            reports/
+            test-results/
+          if-no-files-found: warn
+
+  # ---------------------------------------------------------------- C: TypeScript types
+  typescript:
+    name: C · tsc --noEmit
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: web
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+      - name: Install exactly what the lockfile pins
+        run: npm ci --no-audit --no-fund
+      - name: Type-check
+        run: npx tsc --noEmit -p .
+
+  # ---------------------------------------------------------------- D: production bundle
+  build:
+    name: D · build:single
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: web
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+      - name: Install exactly what the lockfile pins
+        run: npm ci --no-audit --no-fund
+      - name: Build the single-file bundle the static server serves
+        run: npm run build:single
+      - name: The build must produce the two files the server actually serves
+        # `web/index.html` is hand-written and loads `dist/noema.js` + `dist/noema.css` by name,
+        # which is why the single-file config turns off content hashing. Those two files are the
+        # build's contract with `web/static_server.py`; if either goes missing the UI is blank.
+        run: |
+          test -s dist/noema.js  || { echo "dist/noema.js is missing or empty"; exit 1; }
+          test -s dist/noema.css || { echo "dist/noema.css is missing or empty"; exit 1; }
+          ls -l dist/
+      - name: Upload the bundle (evidence, not a release)
+        uses: actions/upload-artifact@v4
+        with:
+          name: web-bundle
+          path: |
+            web/dist/noema.js
+            web/dist/noema.css
+          if-no-files-found: error
+
+  # ---------------------------------------------------------------- E: the implementation verifier
+  verifier:
+    name: E · verify_implementation.py
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+          cache-dependency-path: requirements-ci.txt
+      - name: Install pinned test dependencies
+        run: pip install -r requirements-ci.txt
+      # The verifier is a static check of the 35 claims the report makes. It must not need to
+      # build or run anything, so it is a cheap independent opinion on the same tree.
+      - run: python verify_implementation.py
+
+  # ---------------------------------------------------------------- F: lint
+  ruff:
+    name: F · ruff
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+          cache-dependency-path: requirements-ci.txt
+      - run: pip install -r requirements-ci.txt
+      - name: ruff on everything the product ships, and on the tests that guard it
+        # Zero tolerance: Phase 1.6.2 brought this scope to zero findings, so any finding here is
+        # new. The `select` and per-file-ignore rules live in pyproject.toml with their reasons.
+        run: |
+          ruff check core api adapters store services web tests verify_implementation.py \
+            --output-format concise
+      - name: ruff on the research harness (pinned, not hidden)
+        # `experiments/` is frozen evidence rather than shipped code; its findings are pinned by
+        # tools/quality_baseline.py, which fails if the count or the shape of that set grows.
+        run: python tools/quality_baseline.py check ruff
+
+  # ---------------------------------------------------------------- G: types
+  types:
+    name: G · mypy
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+          cache-dependency-path: requirements-ci.txt
+      - run: pip install -r requirements-ci.txt
+      - name: mypy strict over core, adapters and api
+        # 47 errors exist at the Phase 1.6.2 baseline and none of them are silenced with a cast or
+        # a `type: ignore`. mypy therefore reports them; the gate is that the *set* cannot grow.
+        run: mypy --no-error-summary | tee mypy-report.txt || true
+      - name: Fail on any new type error
+        run: python tools/quality_baseline.py check mypy
+      - name: Publish the pinned type errors in the job summary
+        if: always()
+        run: |
+          {
+            echo '### mypy (informational — pinned, not suppressed)'
+            echo '```'
+            cat mypy-report.txt || echo 'no report produced'
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+
+  # ---------------------------------------------------------------- H: coverage floor
+  coverage:
+    name: H · coverage floor
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+          cache-dependency-path: requirements-ci.txt
+      - run: pip install -r requirements-ci.txt
+      - name: pytest with coverage over core, api, store and adapters
+        run: |
+          python -m pytest tests --ignore=tests/real --ignore=tests/browser \
+            -o addopts="" -p no:cacheprovider -q \
+            --cov=core --cov=api --cov=store --cov=adapters \
+            --cov-report=json:coverage.json --cov-report=term
+      - name: Enforce both floors and name the environment-blocked module
+        run: python tools/coverage_floor.py coverage.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: coverage
+          path: coverage.json
+          if-no-files-found: warn

@@ -1,0 +1,293 @@
+{
+  "artefacts": {
+    "A_generation.json": {
+      "status": "volatile-only",
+      "differences": 7,
+      "substantive": 0,
+      "volatile": 7
+    },
+    "B_identity.json": {
+      "status": "volatile-only",
+      "differences": 6,
+      "substantive": 0,
+      "volatile": 6
+    },
+    "C_branching.json": {
+      "status": "volatile-only",
+      "differences": 3,
+      "substantive": 0,
+      "volatile": 3
+    },
+    "D_interventions.json": {
+      "status": "volatile-only",
+      "differences": 6,
+      "substantive": 0,
+      "volatile": 6
+    },
+    "E_checkpoints.json": {
+      "status": "volatile-only",
+      "differences": 1,
+      "substantive": 0,
+      "volatile": 1
+    },
+    "F_comparison.json": {
+      "status": "volatile-only",
+      "differences": 10,
+      "substantive": 0,
+      "volatile": 10
+    },
+    "G_coverage.json": {
+      "status": "volatile-only",
+      "differences": 2,
+      "substantive": 0,
+      "volatile": 2
+    },
+    "H_second_architecture.json": {
+      "status": "identical",
+      "differences": 0,
+      "substantive": 0,
+      "volatile": 0
+    },
+    "manifest.json": {
+      "status": "volatile-only",
+      "differences": 10,
+      "substantive": 0,
+      "volatile": 10
+    }
+  },
+  "substantive": [],
+  "volatile": [
+    {
+      "artefact": "A_generation.json",
+      "path": "latency.engine_run_ms",
+      "detail": "807.68 != 657.98"
+    },
+    {
+      "artefact": "A_generation.json",
+      "path": "latency.reported_decode_ms_per_token",
+      "detail": "67.1901 != 54.698"
+    },
+    {
+      "artefact": "A_generation.json",
+      "path": "latency.reported_prefill_ms",
+      "detail": "348.8148 != 179.5538"
+    },
+    {
+      "artefact": "A_generation.json",
+      "path": "memory.peak_rss_mb",
+      "detail": "1027.72 != 1036.59"
+    },
+    {
+      "artefact": "A_generation.json",
+      "path": "reality.cost.decode_ms_per_token",
+      "detail": "67.1901 != 54.698"
+    },
+    {
+      "artefact": "A_generation.json",
+      "path": "reality.cost.prefill_ms",
+      "detail": "348.8148 != 179.5538"
+    },
+    {
+      "artefact": "A_generation.json",
+      "path": "reality.reality_id",
+      "detail": "'r_1795260697277722dad2f1c' != 'r_179526093652934a1ddaf56'"
+    },
+    {
+      "artefact": "B_identity.json",
+      "path": "child.parent_ids[0]",
+      "detail": "'r_1795260697277722dad2f1c' != 'r_179526093652934a1ddaf56'"
+    },
+    {
+      "artefact": "B_identity.json",
+      "path": "child.reality_id",
+      "detail": "'r_17952606980860b7a2c7d25' != 'r_179526093718873e34630dd'"
+    },
+    {
+      "artefact": "B_identity.json",
+      "path": "latency.engine_run_ms",
+      "detail": "0.53 != 0.57"
+    },
+    {
+      "artefact": "B_identity.json",
+      "path": "parent.cost.decode_ms_per_token",
+      "detail": "67.1901 != 54.698"
+    },
+    {
+      "artefact": "B_identity.json",
+      "path": "parent.cost.prefill_ms",
+      "detail": "348.8148 != 179.5538"
+    },
+    {
+      "artefact": "B_identity.json",
+      "path": "parent.reality_id",
+      "detail": "'r_1795260697277722dad2f1c' != 'r_179526093652934a1ddaf56'"
+    },
+    {
+      "artefact": "C_branching.json",
+      "path": "from_scratch_control.engine_run_ms",
+      "detail": "450.02 != 482.41"
+    },
+    {
+      "artefact": "C_branching.json",
+      "path": "live_parent.engine_run_ms",
+      "detail": "377.13 != 383.98"
+    },
+    {
+      "artefact": "C_branching.json",
+      "path": "parent_from_store.engine_run_ms",
+      "detail": "446.96 != 474.5"
+    },
+    {
+      "artefact": "D_interventions.json",
+      "path": "baseline.engine_run_ms",
+      "detail": "535.38 != 553.52"
+    },
+    {
+      "artefact": "D_interventions.json",
+      "path": "conditions[0].engine_run_ms",
+      "detail": "543.16 != 566.24"
+    },
+    {
+      "artefact": "D_interventions.json",
+      "path": "conditions[1].engine_run_ms",
+      "detail": "524.54 != 544.04"
+    },
+    {
+      "artefact": "D_interventions.json",
+      "path": "conditions[2].engine_run_ms",
+      "detail": "537.01 != 567.5"
+    },
+    {
+      "artefact": "D_interventions.json",
+      "path": "conditions[3].engine_run_ms",
+      "detail": "544.36 != 528.2"
+    },
+    {
+      "artefact": "D_interventions.json",
+      "path": "unsupported_kind.engine_run_ms",
+      "detail": "0.57 != 0.6"
+    },
+    {
+      "artefact": "E_checkpoints.json",
+      "path": "restart.restored_events[0].reality_id",
+      "detail": "'r_17952607031016169dc373a' != 'r_1795260942298cc3d6fa6a1'"
+    },
+    {
+      "artefact": "F_comparison.json",
+      "path": "a.cost.decode_ms_per_token",
+      "detail": "65.2785 != 57.523"
+    },
+    {
+      "artefact": "F_comparison.json",
+      "path": "a.cost.prefill_ms",
+      "detail": "217.9758 != 174.0508"
+    },
+    {
+      "artefact": "F_comparison.json",
+      "path": "a.reality_id",
+      "detail": "'r_1795260704644c2a7f83285' != 'r_17952609430388cc9f5bc0a'"
+    },
+    {
+      "artefact": "F_comparison.json",
+      "path": "b.cost.decode_ms_per_token",
+      "detail": "56.9947 != 56.8225"
+    },
+    {
+      "artefact": "F_comparison.json",
+      "path": "b.cost.prefill_ms",
+      "detail": "166.0625 != 175.4205"
+    },
+    {
+      "artefact": "F_comparison.json",
+      "path": "b.reality_id",
+      "detail": "'r_1795260705298e5e39ac107' != 'r_1795260943615ba87cc1c5f'"
+    },
+    {
+      "artefact": "F_comparison.json",
+      "path": "latency.a_ms",
+      "detail": "654.01 != 576.0"
+    },
+    {
+      "artefact": "F_comparison.json",
+      "path": "latency.b_ms",
+      "detail": "570.87 != 569.17"
+    },
+    {
+      "artefact": "F_comparison.json",
+      "path": "server_compare_payload.a",
+      "detail": "'r_1795260704644c2a7f83285' != 'r_17952609430388cc9f5bc0a'"
+    },
+    {
+      "artefact": "F_comparison.json",
+      "path": "server_compare_payload.b",
+      "detail": "'r_1795260705298e5e39ac107' != 'r_1795260943615ba87cc1c5f'"
+    },
+    {
+      "artefact": "G_coverage.json",
+      "path": "cases[0].cache_events[0].reality_id",
+      "detail": "'r_179526070633281a45230f6' != 'r_179526094465932dcc422f9'"
+    },
+    {
+      "artefact": "G_coverage.json",
+      "path": "cases[2].cache_events[0].reality_id",
+      "detail": "'r_1795260707477e7b577edcf' != 'r_179526094579018527b5fc7'"
+    },
+    {
+      "artefact": "manifest.json",
+      "path": "elapsed_seconds",
+      "detail": "18.65 != 16.96"
+    },
+    {
+      "artefact": "manifest.json",
+      "path": "environment.captured_at",
+      "detail": "'2026-11-21T11:31:28.751605+00:00' != '2026-11-21T11:35:28.349153+00:00'"
+    },
+    {
+      "artefact": "manifest.json",
+      "path": "peak_rss_mb",
+      "detail": "1027.72 != 1036.59"
+    },
+    {
+      "artefact": "manifest.json",
+      "path": "stages.A.seconds",
+      "detail": "0.81 != 0.66"
+    },
+    {
+      "artefact": "manifest.json",
+      "path": "stages.C.seconds",
+      "detail": "1.3 != 1.36"
+    },
+    {
+      "artefact": "manifest.json",
+      "path": "stages.D.seconds",
+      "detail": "3.3 != 3.38"
+    },
+    {
+      "artefact": "manifest.json",
+      "path": "stages.E.seconds",
+      "detail": "1.96 != 1.11"
+    },
+    {
+      "artefact": "manifest.json",
+      "path": "stages.F.seconds",
+      "detail": "1.23 != 1.15"
+    },
+    {
+      "artefact": "manifest.json",
+      "path": "stages.G.seconds",
+      "detail": "3.59 != 3.55"
+    },
+    {
+      "artefact": "manifest.json",
+      "path": "stages.H.seconds",
+      "detail": "0.27 != 0.25"
+    }
+  ],
+  "ok": true,
+  "summary": {
+    "artefacts": 9,
+    "identical": 1,
+    "volatile_only": 8,
+    "substantive": 0
+  }
+}

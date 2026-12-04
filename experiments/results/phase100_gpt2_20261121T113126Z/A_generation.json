@@ -1,0 +1,298 @@
+{
+  "control_steps": [
+    {
+      "alpha": null,
+      "guardrail": null,
+      "margin": 0.567772,
+      "step": 0,
+      "top1": 262
+    },
+    {
+      "alpha": null,
+      "guardrail": null,
+      "margin": 1.621521,
+      "step": 1,
+      "top1": 3139
+    },
+    {
+      "alpha": null,
+      "guardrail": null,
+      "margin": 3.870914,
+      "step": 2,
+      "top1": 286
+    },
+    {
+      "alpha": null,
+      "guardrail": null,
+      "margin": 0.332466,
+      "step": 3,
+      "top1": 262
+    },
+    {
+      "alpha": null,
+      "guardrail": null,
+      "margin": 0.963028,
+      "step": 4,
+      "top1": 4141
+    },
+    {
+      "alpha": null,
+      "guardrail": null,
+      "margin": 1.315208,
+      "step": 5,
+      "top1": 2066
+    },
+    {
+      "alpha": null,
+      "guardrail": null,
+      "margin": 0.007141,
+      "step": 6,
+      "top1": 11
+    },
+    {
+      "alpha": null,
+      "guardrail": null,
+      "margin": 1.045151,
+      "step": 7,
+      "top1": 290
+    },
+    {
+      "alpha": null,
+      "guardrail": null,
+      "margin": 0.719276,
+      "step": 8,
+      "top1": 262
+    },
+    {
+      "alpha": null,
+      "guardrail": null,
+      "margin": 0.571899,
+      "step": 9,
+      "top1": 3139
+    },
+    {
+      "alpha": null,
+      "guardrail": null,
+      "margin": 4.109776,
+      "step": 10,
+      "top1": 286
+    },
+    {
+      "alpha": null,
+      "guardrail": null,
+      "margin": 0.52774,
+      "step": 11,
+      "top1": 262
+    }
+  ],
+  "gen_tokens": 12,
+  "generated_text": " the capital of the French Republic, and the capital of the",
+  "generated_token_ids": [
+    262,
+    3139,
+    286,
+    262,
+    4141,
+    2066,
+    11,
+    290,
+    262,
+    3139,
+    286,
+    262
+  ],
+  "latency": {
+    "cost_record_note": "gpu_ms must stay null on a CPU runtime; a CPU wall-clock in a field named gpu_ms is a mislabelled number",
+    "engine_run_ms": 807.68,
+    "reported_decode_ms_per_token": 67.1901,
+    "reported_gpu_ms": null,
+    "reported_prefill_ms": 348.8148
+  },
+  "max_new_tokens": 12,
+  "mechanical": {
+    "decode_encode_is_lossless_here": true,
+    "simulated_flag": false,
+    "steps_recorded": 12,
+    "text_is_decoding_of_ids": true,
+    "token_count_matches_history": true
+  },
+  "memory": {
+    "peak_rss_mb": 1027.72
+  },
+  "ok": true,
+  "prompt": "The capital of France is",
+  "prompt_token_ids": [
+    464,
+    3139,
+    286,
+    4881,
+    318
+  ],
+  "prompt_tokens": 5,
+  "reality": {
+    "cache": {
+      "checkpoint_id": null,
+      "from_token": null,
+      "mode": "none"
+    },
+    "config_hash": "sha256:6d1a291395634e18f5665466ffe3f9982d9384620045ab239441f54de531c1e6",
+    "content": {
+      "attention_mask_digest": "sha256:d17f25ecfbcc7857f7bebea469308be0",
+      "position_ids_digest": "sha256:6484c68c0c85987f9beb3db42175c469",
+      "prompt_ids_digest": "sha256:dd4fa294e2cf3c6645d04ae50e9ed387",
+      "prompt_token_ids": [
+        464,
+        3139,
+        286,
+        4881,
+        318
+      ],
+      "text": " the capital of the French Republic, and the capital of the",
+      "token_ids": [
+        262,
+        3139,
+        286,
+        262,
+        4141,
+        2066,
+        11,
+        290,
+        262,
+        3139,
+        286,
+        262
+      ]
+    },
+    "conversation_id": "phase092",
+    "cost": {
+      "decode_ms_per_token": 67.1901,
+      "gen_tokens": 12,
+      "gpu_ms": null,
+      "prefill_ms": 348.8148,
+      "prompt_tokens": 5,
+      "ttft_ms": null,
+      "usd": null
+    },
+    "fault": null,
+    "fork_at_token": null,
+    "gen_tokens": 12,
+    "label": "gpt2 continuation",
+    "model": {
+      "family": "gpt2",
+      "id": "gpt2",
+      "precision": "float32",
+      "revision": "main",
+      "simulated": false,
+      "tokenizer_hash": "sha256:5e4da8ba30f9c37729f48968ba183638",
+      "weight_hash": "sha256:15fa26d95e37156c12da0e9920d3fd11"
+    },
+    "parent_ids": [],
+    "prompt_len": 5,
+    "reality_id": "r_1795260697277722dad2f1c",
+    "relation_type": "root",
+    "resolved_fingerprint": "sha256:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "resolved_masks": [],
+    "runtime": {
+      "adapter": "hf_hooks",
+      "engine": "cpu",
+      "version": "float32"
+    },
+    "state": "paused",
+    "steps": [
+      {
+        "alpha": null,
+        "guardrail": null,
+        "margin": 0.567772,
+        "step": 0,
+        "top1": 262
+      },
+      {
+        "alpha": null,
+        "guardrail": null,
+        "margin": 1.621521,
+        "step": 1,
+        "top1": 3139
+      },
+      {
+        "alpha": null,
+        "guardrail": null,
+        "margin": 3.870914,
+        "step": 2,
+        "top1": 286
+      },
+      {
+        "alpha": null,
+        "guardrail": null,
+        "margin": 0.332466,
+        "step": 3,
+        "top1": 262
+      },
+      {
+        "alpha": null,
+        "guardrail": null,
+        "margin": 0.963028,
+        "step": 4,
+        "top1": 4141
+      },
+      {
+        "alpha": null,
+        "guardrail": null,
+        "margin": 1.315208,
+        "step": 5,
+        "top1": 2066
+      },
+      {
+        "alpha": null,
+        "guardrail": null,
+        "margin": 0.007141,
+        "step": 6,
+        "top1": 11
+      },
+      {
+        "alpha": null,
+        "guardrail": null,
+        "margin": 1.045151,
+        "step": 7,
+        "top1": 290
+      },
+      {
+        "alpha": null,
+        "guardrail": null,
+        "margin": 0.719276,
+        "step": 8,
+        "top1": 262
+      },
+      {
+        "alpha": null,
+        "guardrail": null,
+        "margin": 0.571899,
+        "step": 9,
+        "top1": 3139
+      },
+      {
+        "alpha": null,
+        "guardrail": null,
+        "margin": 4.109776,
+        "step": 10,
+        "top1": 286
+      },
+      {
+        "alpha": null,
+        "guardrail": null,
+        "margin": 0.52774,
+        "step": 11,
+        "top1": 262
+      }
+    ],
+    "stop_reason": "guardrail",
+    "turn_index": 0
+  },
+  "sampling": {
+    "mode": "greedy",
+    "seed": null,
+    "temperature": 0.0,
+    "top_p": 1.0
+  },
+  "stop_reason": "guardrail",
+  "token_fingerprint": "sha256:4557f0500bf8113861202faf622f7e3f"
+}

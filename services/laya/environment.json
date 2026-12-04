@@ -1,0 +1,159 @@
+{
+  "phase": "1.3, corrected in 1.5",
+  "measured_on": "2026-11-28",
+  "host": {
+    "cpu_cores": 2,
+    "ram_total_mb": 1982,
+    "ram_available_mb": 1485,
+    "swap_mb": 0,
+    "gpu": null,
+    "note": "measured with free -m before any model was loaded"
+  },
+  "python": {
+    "version": "3.13.18",
+    "venv": "/home/user/.venv-laya",
+    "venv_flags": "--system-site-packages (reuses the installed CPU torch)",
+    "isolation": "separate from NOEMA's backend environment; NOEMA never imports laya"
+  },
+  "packages": {
+    "laya": "0.5.6",
+    "vegaml": "0.20.1",
+    "torch": "2.15.0+cpu",
+    "transformers": "5.24.1",
+    "cryptography": "50.0.2",
+    "fastapi": "0.165.0",
+    "uvicorn": "0.54.0",
+    "note": "torch/transformers/safetensors/numpy/huggingface_hub come from the system interpreter (`--system-site-packages`); laya, vegaml, cryptography, fastapi and uvicorn are installed into the venv"
+  },
+  "release": {
+    "tag": "v0.5.6",
+    "commit": "309f865eb2373ffaf1b9e375f30496841492d7b0",
+    "published": "2026-11-27T14:15:09Z",
+    "pypi": "laya==0.5.6 (wheel 0.5 MB, sdist 1.5 MB)",
+    "licence": "Apache-2.0 (package and weights); vegaml-learn is PolyForm Noncommercial and is NOT installed"
+  },
+  "checkpoints": {
+    "english": {
+      "served_from": {
+        "repo": "convaiinnovations/laya",
+        "subfolder": null,
+        "revision": "55cf4c4ebb4ebe31b2550e8bdf3bd21b99753851",
+        "repo_head_at_audit": "246177e5cb70"
+      },
+      "standalone_repo": null,
+      "weights_file": "model.safetensors",
+      "weights_bytes": 842600000,
+      "weights_are_bf16_on_the_hub": true,
+      "resident_fp32_mb": 1700,
+      "params": "421M (ModernBERT-large encoder)",
+      "context_tokens": 512,
+      "downloaded": false,
+      "download": {
+        "files": {
+          "model.safetensors": 842609210,
+          "tokenizer/tokenizer.json": 3583228,
+          "tokenizer/tokenizer_config.json": 308,
+          "encoder/config.json": 2083,
+          "rl_agent_config.json": 745
+        },
+        "total_bytes": 846195574,
+        "total_mb": 846.2,
+        "note": "exactly what `laya.load` fetches for this alias: allow_patterns is rl_agent_config.json + model.safetensors + tokenizer/* + encoder/* under the subfolder. The multilingual tokenizer is 34.4 MB, ten times the English one."
+      }
+    },
+    "typed-decisions": {
+      "served_from": {
+        "repo": "convaiinnovations/laya",
+        "subfolder": "typed-decisions",
+        "revision": "55cf4c4ebb4ebe31b2550e8bdf3bd21b99753851",
+        "repo_head_at_audit": "246177e5cb70"
+      },
+      "standalone_repo": {
+        "repo": "convaiinnovations/laya-typed-decisions",
+        "reviewed_sha": "1a793eb568e6718f15941d08f85432581df534e3",
+        "used_by_the_service": false,
+        "hub_head_sha_at_audit": "d5018892f188"
+      },
+      "weights_file": "model.safetensors",
+      "weights_bytes": 842600000,
+      "weights_are_bf16_on_the_hub": true,
+      "resident_fp32_mb": 1700,
+      "params": "421M (ModernBERT-large encoder)",
+      "context_tokens": 1024,
+      "downloaded": false,
+      "download": {
+        "files": {
+          "typed-decisions/model.safetensors": 842609220,
+          "typed-decisions/tokenizer/tokenizer.json": 3583228,
+          "typed-decisions/tokenizer/tokenizer_config.json": 337,
+          "typed-decisions/encoder/config.json": 2084,
+          "typed-decisions/rl_agent_config.json": 847
+        },
+        "total_bytes": 846195716,
+        "total_mb": 846.2,
+        "note": "exactly what `laya.load` fetches for this alias: allow_patterns is rl_agent_config.json + model.safetensors + tokenizer/* + encoder/* under the subfolder. The multilingual tokenizer is 34.4 MB, ten times the English one."
+      }
+    },
+    "multilingual": {
+      "served_from": {
+        "repo": "convaiinnovations/laya",
+        "subfolder": "multilingual",
+        "revision": "55cf4c4ebb4ebe31b2550e8bdf3bd21b99753851",
+        "repo_head_at_audit": "246177e5cb70"
+      },
+      "standalone_repo": {
+        "repo": "convaiinnovations/laya-multilingual",
+        "reviewed_sha": "e4e9ddf21a7b1903b7acffd8814ad4307bf63a67",
+        "used_by_the_service": false,
+        "hub_head_sha_at_audit": "814e3248ffd0"
+      },
+      "weights_file": "model.safetensors",
+      "weights_bytes": 643800000,
+      "weights_are_bf16_on_the_hub": true,
+      "resident_fp32_mb": 1300,
+      "params": "322M (mmBERT-base encoder)",
+      "context_tokens": 1024,
+      "downloaded": false,
+      "download": {
+        "files": {
+          "multilingual/model.safetensors": 643835514,
+          "multilingual/tokenizer/tokenizer.json": 34363188,
+          "multilingual/tokenizer/tokenizer_config.json": 524,
+          "multilingual/encoder/config.json": 1938,
+          "multilingual/rl_agent_config.json": 472
+        },
+        "total_bytes": 678201636,
+        "total_mb": 678.2,
+        "note": "exactly what `laya.load` fetches for this alias: allow_patterns is rl_agent_config.json + model.safetensors + tokenizer/* + encoder/* under the subfolder. The multilingual tokenizer is 34.4 MB, ten times the English one."
+      }
+    }
+  },
+  "weight_hashes": {
+    "sha256": null,
+    "why_null": "the hashes are of bytes that were never downloaded on this machine; recording a value here would be a fabrication. Fill them in after acquisition with: sha256sum <cache>/models--convaiinnovations--laya/snapshots/<sha>/model.safetensors"
+  },
+  "memory_measurements": {
+    "import_laya_only_mb": 35,
+    "import_laya_torch_transformers_mb": 244,
+    "expected_resident_fp32_english_mb": 1960,
+    "expected_resident_fp32_multilingual_mb": 1560,
+    "verdict": "no LAYA checkpoint fits in this host's 1485 MB of available RAM alongside NOEMA's generation model; see docs/PHASE_1_3_UPSTREAM_AUDIT.md section 4",
+    "measured_import_laya_alone_mb_at_prep": 39,
+    "measured_import_laya_alone_ms_at_prep": 268,
+    "note": "the 1.3 numbers (35 MB import alone, 244 MB with torch/transformers) were measured on a host where torch was installed; Phase 1.5 re-measured `import laya` alone at 268 ms / 39 MB, which agrees. Resident estimates are runtime (260 MB) plus fp32 weights (about twice the bf16 file)"
+  },
+  "corrected_on": "2026-11-18",
+  "revision_pin_basis": "`laya.serve` builds `Router(device=..., auto_task_detection=..., max_loaded=..., default=..., models=...)` and exposes neither `standalone_repos` nor a per-alias `revisions` map (`laya/serve.py::_router_from_env`). Without `standalone_repos`, every alias resolves through `laya/router.py::DEFAULT_MODELS` to the bundled repo `convaiinnovations/laya` plus a subfolder, and `LAYA_REVISION` is one commit applied to every load. So the revision a deployment can actually pin is the *bundle* commit. Phase 1.3 recorded the standalone repositories' reviewed SHAs here as if they were what the service loads; they are not, and pinning one of them would ask the bundle repo for a commit it does not have.",
+  "download_sizes": {
+    "verified_on": "2026-11-18",
+    "method": "huggingface.co /api/models/convaiinnovations/laya/tree/55cf4c4ebb4ebe31b2550e8bdf3bd21b99753851?recursive=true \u2014 repository metadata only; no weight bytes were fetched and the local Hub cache stayed empty",
+    "all_three_aliases_bytes": 2370592926,
+    "all_three_aliases_mb": 2370.6,
+    "revisions_resolved": {
+      "convaiinnovations/laya@55cf4c4ebb4ebe31b2550e8bdf3bd21b99753851": "public, ungated",
+      "convaiinnovations/laya-typed-decisions@1a793eb568e6718f15941d08f85432581df534e3": "public, ungated",
+      "convaiinnovations/laya-multilingual@e4e9ddf21a7b1903b7acffd8814ad4307bf63a67": "public, ungated"
+    },
+    "token_required": false
+  }
+}

@@ -1,0 +1,71 @@
+{
+  "from_scratch_control": {
+    "engine_run_ms": 502.6,
+    "recorded_cache_mode": "none",
+    "token_fingerprint": "sha256:a838b48935ffb84628c190005762d621",
+    "tokens": [
+      262,
+      3139,
+      286,
+      262,
+      4141,
+      2066,
+      11,
+      290
+    ]
+  },
+  "live_parent": {
+    "engine_run_ms": 423.09,
+    "identical_to_scratch": true,
+    "plan": "reuse",
+    "reasons": [
+      "no_change"
+    ],
+    "recorded_cache_mode": "reused",
+    "recorded_from_token": 5,
+    "tokens": [
+      262,
+      3139,
+      286,
+      262,
+      4141,
+      2066,
+      11,
+      290
+    ]
+  },
+  "mechanical": {
+    "ancestry_correct": true,
+    "divergence_from_scratch": {
+      "index": null,
+      "note": "identical"
+    },
+    "rebuild_preserves_output": true,
+    "recorded_mode_matches_plan": true,
+    "reuse_preserves_output": true
+  },
+  "note": "`reuse` is only truthful when a live cache handle exists. The API re-reads every parent from the store, so in the served configuration a REUSE plan is executed as a rebuild and the Reality now records `recomputed` from token 0.",
+  "ok": true,
+  "parent_from_store": {
+    "engine_run_ms": 534.09,
+    "identical_to_scratch": true,
+    "plan": "reuse",
+    "plan_from_token": 17,
+    "reasons": [
+      "no_change"
+    ],
+    "recorded_cache_mode": "recomputed",
+    "recorded_from_token": 0,
+    "tokens": [
+      262,
+      3139,
+      286,
+      262,
+      4141,
+      2066,
+      11,
+      290
+    ]
+  },
+  "timing_note": "single-run wall-clock on a shared CPU; not a benchmark. Compare runs, not milliseconds."
+}

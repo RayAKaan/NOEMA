@@ -1,0 +1,48 @@
+{
+  "model": "gpt2",
+  "alpha": 4.0,
+  "vector": "fixed random unit vector, seed 0",
+  "variants": {
+    "baseline_hf": {
+      "top1": 780,
+      "top1_token": " because"
+    },
+    "baseline_nnsight": {
+      "top1": 780,
+      "top1_token": " because",
+      "max_abs_diff_vs_hf_baseline": 0.0,
+      "interpretation": "should be ~0: same weights, same tokenizer, no intervention"
+    },
+    "nnsight_L6_write_effect": {
+      "max_abs_diff_vs_nnsight_baseline": 0.293968,
+      "write_had_effect": true
+    },
+    "alignment": [
+      {
+        "layer": 5,
+        "same_index_diff": 0.399788,
+        "vs_raw_pre_of_next_layer": 1.219841
+      },
+      {
+        "layer": 6,
+        "same_index_diff": 0.934738,
+        "vs_raw_pre_of_next_layer": 1.395462
+      },
+      {
+        "layer": 7,
+        "same_index_diff": 0.539505,
+        "vs_raw_pre_of_next_layer": 0.547203
+      }
+    ]
+  },
+  "H2_test": {
+    "nnsight_post6_vs_raw_pre7": 0.0,
+    "nnsight_post6_vs_raw_pre6": 0.93473816,
+    "H2_supported": true
+  },
+  "conclusion": {
+    "verdict": "specification ambiguity, not a library bug",
+    "finding": "Same weights give identical baselines (so numerics agree). The apparent adapter disagreement was resid_pre(L) vs resid_post(L): one block apart. Therefore `layer` alone is an insufficient field in an intervention spec. NOEMA specs must carry an explicit stream point: resid_pre(L) | resid_post(L) | attn_out | mlp_out, and adapters must map them explicitly.",
+    "product_consequence": "Without this, a saved Reality replayed on a different runtime silently generates different text under the same recorded configuration \u2014 a provenance violation and an undetectable one, because both outputs are fluent."
+  }
+}

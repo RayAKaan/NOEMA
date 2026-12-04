@@ -1,0 +1,238 @@
+# NOEMA — Slice 0 Technical Design
+
+Modular monolith (ADR-001) + one remote GPU worker. No microservices.
+
+---
+
+## 1. Repository layout
+
+```
+noema/
+├── api/                     FastAPI app: REST + WebSocket, no model code
+│   ├── routes/              chat.py  realities.py  explore.py  fork.py  models.py
+│   ├── ws.py                stream + control protocol
+│   └── deps.py
+├── core/                    pure domain logic, no I/O, fully unit-testable on CPU
+│   ├── compiler/            ★ plan(), invalidation, cost model
+│   ├── registry/            intervention specs, capability registry, control cards
+│   ├── reality/             schema, invariants, provenance assembly
+│   ├── graph/               ancestry, cycles, comparison sets
+│   └── guards/              repetition guardrail, cost estimation
+├── adapters/                runtime adapters (Protocol + implementations)
+│   ├── base.py              RuntimeAdapter protocol
+│   ├── fakemodel.py         deterministic fake adapter for CI (no GPU, no download)
+│   ├── hf_hooks.py          HF + raw hooks (dev / oracle)
+│   └── nnsight_vllm.py      NNsight + vLLM (prod)  [GPU-gated]
+├── workers/
+│   └── gpu_worker.py        process: owns model, executes plans, streams tokens
+├── store/
+│   ├── postgres.py          realities, relations, configs, control cards
+│   └── artifacts.py         checkpoint + capture blobs (object store / local dir)
+├── web/                     React + TS
+│   ├── views/               Chat  Explore  Compare  Reality
+│   ├── graph/               minimal ancestry renderer
+│   └── design/              tokens, primitives (no component library)
+└── tests/                   unit  property  integration  e2e  gpu (nightly)
+```
+
+**The boundary that matters:** `core/` imports nothing from `adapters/`, `api/`, `store/`, or
+`torch`. It is pure Python over data classes. That is what lets the entire correctness-critical
+layer be tested on the developer's GTX-1650-less machine, in CI, in milliseconds, before any GPU
+exists. It is also the enforcement mechanism for "no premature abstraction": if `core` needs a
+tensor, the design is wrong.
+
+---
+
+## 2. Component responsibilities
+
+| Module | Owns | Must not |
+|---|---|---|
+| `api` | HTTP/WS, auth, request validation | know about hooks, tensors, or cache |
+| `core.compiler` | validity, invalidation, cost, composition conflicts | execute anything |
+| `core.registry` | spec schema, capability matrix, control cards | contain model code |
+| `core.reality` | schema, invariants, provenance | talk to a DB directly |
+| `core.graph` | ancestry, acyclicity, comparison sets | layout or render |
+| `core.guards` | repetition guardrail, budget checks | change configs |
+| `adapters` | attach interventions at real points; report measured caps | make policy |
+| `workers.gpu_worker` | model residency, batch, decode loop, checkpoints | validate specs (trusts the compiler) |
+| `store` | persistence, immutability, retention | compute provenance |
+| `web` | rendering, interaction | infer relationships not in the store |
+
+---
+
+## 3. Execution flow: Explore (the signature path)
+
+```
+1  POST /v1/explore {conversation_id, parent_reality_id, variants[]}
+2  api -> core.registry.capabilities(model)            # measured, cached
+3  for v in variants: core.compiler.plan(parent_state, v)   # Reuse|Recompute|Reject
+   -> unsupported variants are DROPPED and reported; the UI shrinks the menu
+4  core.reality.create_pending(...)  -> 4 Reality rows, state=planned, one cycle_id
+5  api -> worker.execute(FanoutJob{reality_ids, plans, checkpoint_id})
+6  worker: load-once, restore checkpoint, 4 KV streams, per-sequence intervention state
+7  worker -> api: TokenFrame{reality_id, index, text, guardrail}  (streamed)
+8  core.guards: rolling repetition window per sequence; trip -> PauseFrame
+9  worker -> api: DoneFrame{reality_id, stop_reason, timings, batch_info}
+10 core.reality.finalize(...)  # derive text from ids, verify, persist provenance
+11 api -> client: 4 RealityViews + one ComparisonView with the mechanical diff
+```
+
+Steps 2–4 happen before any GPU work, so a rejected variant costs nothing.
+
+---
+
+## 4. The compiler's interface (the core IP)
+
+```python
+@dataclass(frozen=True)
+class ParentState:
+    reality_id: str
+    model: ModelIdentity           # id, revision, weight_hash, tokenizer_hash, precision
+    cached_tokens: int             # T
+    active_masks: tuple[ResolvedMask, ...]   # per layer per stream, with token ranges
+    checkpoint_id: str
+    position_ids_digest: str
+    attention_mask_digest: str
+
+@dataclass(frozen=True)
+class Plan:
+    kind: Literal["reuse", "recompute", "reject"]
+    from_token: int | None
+    reason: str | None
+    dirty_layers: tuple[int, ...]
+    estimated_cost_ms: float | None
+    disclosures: tuple[str, ...]   # exactly what the UI must say
+
+def plan(parent: ParentState, requested: Config, caps: Capabilities) -> Plan: ...
+```
+
+`disclosures` exists so the copy shown to users is generated by the component that made the
+decision, not written by a UI developer guessing. That closes the loop between correctness and
+honesty: the compiler cannot decide one thing and the UI say another.
+
+---
+
+## 5. Runtime adapter protocol
+
+```python
+class RuntimeAdapter(Protocol):
+    def capabilities(self) -> Capabilities: ...
+
+    def load(self, model: ModelIdentity) -> ModelHandle: ...
+
+    def prefill(self, h: ModelHandle, tokens: list[int]) -> ExecutionState: ...
+
+    def decode(
+        self,
+        state: ExecutionState,
+        specs: list[ResolvedSpec],
+        max_new_tokens: int,
+        on_token: Callable[[int, int, int], None],   # (index, token_id, top1_margin)
+    ) -> ExecutionState: ...
+
+    def checkpoint(self, s: ExecutionState) -> CheckpointRef: ...
+    def restore(self, ref: CheckpointRef) -> ExecutionState: ...
+    def supports(self, spec_kind: str, stream: str) -> bool: ...
+```
+
+`Capabilities` must include, per model: supported `kind × stream × layer` tuples, validated α
+envelope, `per_sequence_interventions: bool`, `batch_isolated: bool`,
+`kv_reuse_after_edit: {future_only: bool, retroactive: bool}`, measured overhead, and the
+version tuple. **All values come from a validation run, never from a config file** (ADR-009).
+
+### Adapter implementations for Slice 0
+
+| Adapter | Status | Role |
+|---|---|---|
+| `fakemodel` | build first | deterministic, no torch; lets all of `core` + `api` + `web` be tested with zero GPU |
+| `hf_hooks` | shipped (this repo) | dev, CI, and the correctness oracle |
+| `nnsight_vllm` | Phase 1 (T-1.7) | production |
+
+`fakemodel` is not a mock of the *model*; it is a mock of the *runtime contract*. It emits
+deterministic tokens, records every intervention it was asked to apply, and can be told to
+simulate a cache-reuse bug so CN-3/CN-4 can be tested without a GPU. This is how Slice 0 gets
+built on the developer's machine.
+
+---
+
+## 6. Checkpoint and cache management
+
+- Checkpoints written after prefill, every 16 generated tokens, and before any pause.
+- Stored as `{kv_tensors, position_ids, attention_mask_layout, rng_state, compat_tuple}`.
+- Content-addressed (`ck_<sha256>`), reference-counted by Reality rows, LRU-evicted, TTL 24 h
+  (pinned ≤ 7 d).
+- **Restore validates the compat tuple before use**; mismatch ⇒ `Recompute`, never a warning.
+- Eviction never corrupts a Reality: replay recomputes and records `cache: recomputed`.
+
+---
+
+## 7. Fan-out scheduler (Slice 0 = simple and honest)
+
+```
+admit if: batch_has_room AND user_under_concurrency_cap
+group:    all siblings of one cycle_id enter together or are deferred
+order:    within a group, step-lock (all siblings advance one token before any advances two)
+          -> comparable latency, no sibling finishes far ahead of another
+fallback: if adapter.per_sequence_interventions == False -> run siblings sequentially,
+          record `batch.sequential=true`, reduce sibling count to 2
+record:   batch size + sequence index into every Reality (kernel-tiling attribution)
+```
+
+Step-locking is deliberately naive. It costs throughput and buys comparability, which matters more
+in Slice 0 than tokens/second. Real continuous batching is Phase 2 work (T-2.9).
+
+---
+
+## 8. Persistence
+
+Postgres, five tables for Slice 0:
+
+```sql
+realities(id pk, schema_version, conversation_id, turn_index, parent_ids text[],
+          relation_type, fork_at_token, cycle_id, label,
+          model_identity jsonb,           -- includes revision + weight_hash
+          context jsonb, generation jsonb,
+          config jsonb, resolved_fingerprint text,
+          execution jsonb, content jsonb, validation jsonb, cost jsonb, fault jsonb,
+          state text, created_at timestamptz, completed_at timestamptz,
+          config_hash text, reality_fingerprint text);
+
+relations(id pk, child_id fk, parent_id fk, type, fork_at_token, cycle_id);  -- for graph queries
+
+interventions(id pk, spec_hash unique, spec jsonb, vector_blob_ref text, created_at);
+
+control_cards(id pk, intervention_id fk, model_identity jsonb, tier,
+              effect_mean, effect_sd, reliability, reliability_n, selectivity,
+              envelope_min, envelope_max, failure_text, evidence_ref, created_at);
+
+events(id, reality_id, kind, payload jsonb, at);   -- audit log; I-6 checks relation types
+```
+
+`realities` is append-only (I-1 enforced by trigger). Graph queries use `relations` with a
+recursive CTE; no ORM-level graph.
+
+---
+
+## 9. Error handling (typed, never generic)
+
+| Code | When | Client behaviour |
+|---|---|---|
+| `CAPABILITY_UNSUPPORTED` | spec not supported by model/runtime | option was never rendered; if it arrives anyway, show explicit reason |
+| `CACHE_INVALIDATED` | compiler forced recompute | not an error — a disclosure |
+| `CHECKPOINT_EXPIRED` | checkpoint evicted | replay via recompute; label change |
+| `GUARDRAIL_TRIPPED` | repetition detected | pause + banner + continue-at-own-risk |
+| `ADAPTER_UNAVAILABLE` | worker down | queue with ETA, or fail with retry |
+| `BATCH_UNAVAILABLE` | fan-out cannot batch | degrade to sequential, disclose |
+| `MODEL_MISMATCH` | Reality model ≠ requested | block; offer "new Reality on this model" |
+| `BUDGET_EXCEEDED` | quota | stop before spending |
+
+Rule: **an error never silently becomes a different result.** Every degradation changes a
+recorded field.
+
+---
+
+## 10. What Slice 0 deliberately does not build
+
+Tasks/queues beyond a single worker, Redis, a real continuous batcher, a graph database,
+authentication beyond a single dev user, a design-system storybook, i18n, analytics, or a CDN.
+Each is listed in `IMPLEMENTATION_TASK_BREAKDOWN.md` under a later phase with its trigger.

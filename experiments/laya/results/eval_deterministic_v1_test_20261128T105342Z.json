@@ -1,0 +1,1076 @@
+{
+  "abstention_rate": 0.0,
+  "accuracy": 0.5,
+  "actionable_rate": 0.0,
+  "brier": null,
+  "by_difficulty": {
+    "adversarial": {
+      "accuracy": 0.7368,
+      "n": 19
+    },
+    "ambiguous": {
+      "accuracy": 0.25,
+      "n": 20
+    },
+    "clear": {
+      "accuracy": 0.4762,
+      "n": 21
+    },
+    "correction": {
+      "accuracy": 0.0,
+      "n": 2
+    },
+    "long": {
+      "accuracy": 0.0,
+      "n": 2
+    },
+    "multi": {
+      "accuracy": 1.0,
+      "n": 2
+    },
+    "negation": {
+      "accuracy": 0.3333,
+      "n": 3
+    },
+    "short": {
+      "accuracy": 0.2857,
+      "n": 7
+    },
+    "typo": {
+      "accuracy": 0.8,
+      "n": 5
+    },
+    "unsupported": {
+      "accuracy": 1.0,
+      "n": 5
+    }
+  },
+  "calibration_note": "this provider returns no probability distribution, so no calibration metric is defined for it",
+  "capabilities": {
+    "abstains": false,
+    "checkpoint": null,
+    "max_options": 11,
+    "notes": "ordered phrase rules with state guards; no model, no probabilities",
+    "prediction_sets": false,
+    "probabilities": false,
+    "provider": "deterministic_v1",
+    "requires_model": false,
+    "tasks": [
+      "interaction_intent"
+    ],
+    "version": "1"
+  },
+  "clarify_recall": 0.0833,
+  "confusion": {
+    "branch_from_reality": {
+      "branch_from_reality": 7,
+      "multi_step": 1,
+      "other": 2,
+      "request_intervention": 2
+    },
+    "clarify": {
+      "clarify": 1,
+      "other": 11
+    },
+    "compare_realities": {
+      "compare_realities": 7,
+      "other": 5
+    },
+    "continue_chat": {
+      "branch_from_reality": 1,
+      "multi_step": 1,
+      "other": 4
+    },
+    "explain_runtime": {
+      "explain_runtime": 6
+    },
+    "explore_generation": {
+      "clarify": 1,
+      "explore_generation": 1,
+      "other": 4
+    },
+    "inspect_reality": {
+      "clarify": 3,
+      "inspect_reality": 1,
+      "other": 2
+    },
+    "multi_step": {
+      "multi_step": 5
+    },
+    "other": {
+      "other": 9
+    },
+    "request_intervention": {
+      "other": 3,
+      "request_intervention": 3
+    },
+    "switch_view": {
+      "clarify": 2,
+      "explore_generation": 1,
+      "switch_view": 3
+    }
+  },
+  "coverage": 0.4535,
+  "dataset": {
+    "digest": "sha256:68f0bee30dbd43ef2a23c63919c21ae357d230b0eb17a1e49414a16dacf40a08",
+    "name": "interaction_intent_independent",
+    "path": "experiments/laya/datasets/interaction_intent_independent.jsonl",
+    "version": "1.0.0"
+  },
+  "ece": null,
+  "evaluated": true,
+  "examples": 86,
+  "failure_count": 0,
+  "failures": [],
+  "latency_ms": {
+    "mean": 0.05,
+    "n": 86,
+    "p50": 0.04,
+    "p95": 0.13
+  },
+  "macro_f1": 0.4991,
+  "mode": "shadow",
+  "other_recall": 1.0,
+  "per_class": {
+    "branch_from_reality": {
+      "f1": 0.7,
+      "precision": 0.875,
+      "recall": 0.5833,
+      "support": 12
+    },
+    "clarify": {
+      "f1": 0.1053,
+      "precision": 0.1429,
+      "recall": 0.0833,
+      "support": 12
+    },
+    "compare_realities": {
+      "f1": 0.7368,
+      "precision": 1.0,
+      "recall": 0.5833,
+      "support": 12
+    },
+    "continue_chat": {
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "support": 6
+    },
+    "explain_runtime": {
+      "f1": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "support": 6
+    },
+    "explore_generation": {
+      "f1": 0.25,
+      "precision": 0.5,
+      "recall": 0.1667,
+      "support": 6
+    },
+    "inspect_reality": {
+      "f1": 0.2857,
+      "precision": 1.0,
+      "recall": 0.1667,
+      "support": 6
+    },
+    "multi_step": {
+      "f1": 0.8333,
+      "precision": 0.7143,
+      "recall": 1.0,
+      "support": 5
+    },
+    "other": {
+      "f1": 0.3673,
+      "precision": 0.225,
+      "recall": 1.0,
+      "support": 9
+    },
+    "request_intervention": {
+      "f1": 0.5455,
+      "precision": 0.6,
+      "recall": 0.5,
+      "support": 6
+    },
+    "switch_view": {
+      "f1": 0.6667,
+      "precision": 1.0,
+      "recall": 0.5,
+      "support": 6
+    }
+  },
+  "per_example": [
+    {
+      "correct": true,
+      "difficulty": "clear",
+      "example_id": "ii_0033",
+      "expected": "compare_realities",
+      "label": "compare_realities",
+      "latency_ms": 0.12,
+      "status": "suggested",
+      "verdict": "suggested"
+    },
+    {
+      "correct": false,
+      "difficulty": "long",
+      "example_id": "ii_0034",
+      "expected": "compare_realities",
+      "label": "other",
+      "latency_ms": 0.23,
+      "status": "suggested",
+      "verdict": "abstained"
+    },
+    {
+      "correct": false,
+      "difficulty": "ambiguous",
+      "example_id": "ii_0035",
+      "expected": "compare_realities",
+      "label": "other",
+      "latency_ms": 0.06,
+      "status": "suggested",
+      "verdict": "abstained"
+    },
+    {
+      "correct": false,
+      "difficulty": "negation",
+      "example_id": "ii_0036",
+      "expected": "compare_realities",
+      "label": "other",
+      "latency_ms": 0.2,
+      "status": "suggested",
+      "verdict": "abstained"
+    },
+    {
+      "correct": true,
+      "difficulty": "adversarial",
+      "example_id": "ii_0037",
+      "expected": "compare_realities",
+      "label": "compare_realities",
+      "latency_ms": 0.1,
+      "status": "suggested",
+      "verdict": "suggested"
+    },
+    {
+      "correct": true,
+      "difficulty": "adversarial",
+      "example_id": "ii_0038",
+      "expected": "compare_realities",
+      "label": "compare_realities",
+      "latency_ms": 0.04,
+      "status": "suggested",
+      "verdict": "suggested"
+    },
+    {
+      "correct": true,
+      "difficulty": "adversarial",
+      "example_id": "ii_0039",
+      "expected": "compare_realities",
+      "label": "compare_realities",
+      "latency_ms": 0.05,
+      "status": "suggested",
+      "verdict": "suggested"
+    },
+    {
+      "correct": false,
+      "difficulty": "adversarial",
+      "example_id": "ii_0040",
+      "expected": "compare_realities",
+      "label": "other",
+      "latency_ms": 0.09,
+      "status": "suggested",
+      "verdict": "abstained"
+    },
+    {
+      "correct": true,
+      "difficulty": "short",
+      "example_id": "ii_0041",
+      "expected": "compare_realities",
+      "label": "compare_realities",
+      "latency_ms": 0.02,
+      "status": "suggested",
+      "verdict": "suggested"
+    },
+    {
+      "correct": true,
+      "difficulty": "short",
+      "example_id": "ii_0042",
+      "expected": "compare_realities",
+      "label": "compare_realities",
+      "latency_ms": 0.02,
+      "status": "suggested",
+      "verdict": "suggested"
+    },
+    {
+      "correct": true,
+      "difficulty": "ambiguous",
+      "example_id": "ii_0043",
+      "expected": "compare_realities",
+      "label": "compare_realities",
+      "latency_ms": 0.02,
+      "status": "suggested",
+      "verdict": "suggested"
+    },
+    {
+      "correct": false,
+      "difficulty": "clear",
+      "example_id": "ii_0044",
+      "expected": "compare_realities",
+      "label": "other",
+      "latency_ms": 0.04,
+      "status": "suggested",
+      "verdict": "abstained"
+    },
+    {
+      "correct": false,
+      "difficulty": "clear",
+      "example_id": "ii_0061",
+      "expected": "branch_from_reality",
+      "label": "other",
+      "latency_ms": 0.05,
+      "status": "suggested",
+      "verdict": "abstained"
+    },
+    {
+      "correct": false,
+      "difficulty": "ambiguous",
+      "example_id": "ii_0062",
+      "expected": "branch_from_reality",
+      "label": "request_intervention",
+      "latency_ms": 0.09,
+      "status": "suggested",
+      "verdict": "suggested"
+    },
+    {
+      "correct": false,
+      "difficulty": "clear",
+      "example_id": "ii_0063",
+      "expected": "branch_from_reality",
+      "label": "request_intervention",
+      "latency_ms": 0.03,
+      "status": "suggested",
+      "verdict": "suggested"
+    },
+    {
+      "correct": false,
+      "difficulty": "short",
+      "example_id": "ii_0064",
+      "expected": "branch_from_reality",
+      "label": "other",
+      "latency_ms": 0.06,
+      "status": "suggested",
+      "verdict": "abstained"
+    },
+    {
+      "correct": true,
+      "difficulty": "clear",
+      "example_id": "ii_0069",
+      "expected": "branch_from_reality",
+      "label": "branch_from_reality",
+      "latency_ms": 0.11,
+      "status": "suggested",
+      "verdict": "suggested"
+    },
+    {
+      "correct": false,
+      "difficulty": "ambiguous",
+      "example_id": "ii_0070",
+      "expected": "branch_from_reality",
+      "label": "multi_step",
+      "latency_ms": 0.06,
+      "status": "suggested",
+      "verdict": "suggested"
+    },
+    {
+      "correct": true,
+      "difficulty": "clear",
+      "example_id": "ii_0071",
+      "expected": "branch_from_reality",
+      "label": "branch_from_reality",
+      "latency_ms": 0.04,
+      "status": "suggested",
+      "verdict": "suggested"
+    },
+    {
+      "correct": true,
+      "difficulty": "negation",
+      "example_id": "ii_0072",
+      "expected": "branch_from_reality",
+      "label": "branch_from_reality",
+      "latency_ms": 0.13,
+      "status": "suggested",
+      "verdict": "suggested"
+    },
+    {
+      "correct": true,
+      "difficulty": "adversarial",
+      "example_id": "ii_0081",
+      "expected": "branch_from_reality",
+      "label": "branch_from_reality",
+      "latency_ms": 0.04,
+      "status": "suggested",
+      "verdict": "suggested"
+    },
+    {
+      "correct": true,
+      "difficulty": "adversarial",
+      "example_id": "ii_0082",
+      "expected": "branch_from_reality",
+      "label": "branch_from_reality",
+      "latency_ms": 0.08,
+      "status": "suggested",
+      "verdict": "suggested"
+    },
+    {
+      "correct": true,
+      "difficulty": "adversarial",
+      "example_id": "ii_0083",
+      "expected": "branch_from_reality",
+      "label": "branch_from_reality",
+      "latency_ms": 0.06,
+      "status": "suggested",
+      "verdict": "suggested"
+    },
+    {
+      "correct": true,
+      "difficulty": "adversarial",
+      "example_id": "ii_0084",
+      "expected": "branch_from_reality",
+      "label": "branch_from_reality",
+      "latency_ms": 0.05,
+      "status": "suggested",
+      "verdict": "suggested"
+    },
+    {
+      "correct": false,
+      "difficulty": "ambiguous",
+      "example_id": "ii_0113",
+      "expected": "clarify",
+      "label": "other",
+      "latency_ms": 0.03,
+      "status": "suggested",
+      "verdict": "abstained"
+    },
+    {
+      "correct": false,
+      "difficulty": "clear",
+      "example_id": "ii_0114",
+      "expected": "clarify",
+      "label": "other",
+      "latency_ms": 0.04,
+      "status": "suggested",
+      "verdict": "abstained"
+    },
+    {
+      "correct": false,
+      "difficulty": "ambiguous",
+      "example_id": "ii_0115",
+      "expected": "clarify",
+      "label": "other",
+      "latency_ms": 0.04,
+      "status": "suggested",
+      "verdict": "abstained"
+    },
+    {
+      "correct": false,
+      "difficulty": "clear",
+      "example_id": "ii_0116",
+      "expected": "clarify",
+      "label": "other",
+      "latency_ms": 0.03,
+      "status": "suggested",
+      "verdict": "abstained"
+    },
+    {
+      "correct": false,
+      "difficulty": "ambiguous",
+      "example_id": "ii_0121",
+      "expected": "clarify",
+      "label": "other",
+      "latency_ms": 0.03,
+      "status": "suggested",
+      "verdict": "abstained"
+    },
+    {
+      "correct": false,
+      "difficulty": "clear",
+      "example_id": "ii_0122",
+      "expected": "clarify",
+      "label": "other",
+      "latency_ms": 0.03,
+      "status": "suggested",
+      "verdict": "abstained"
+    },
+    {
+      "correct": false,
+      "difficulty": "ambiguous",
+      "example_id": "ii_0123",
+      "expected": "clarify",
+      "label": "other",
+      "latency_ms": 0.04,
+      "status": "suggested",
+      "verdict": "abstained"
+    },
+    {
+      "correct": false,
+      "difficulty": "short",
+      "example_id": "ii_0124",
+      "expected": "clarify",
+      "label": "other",
+      "latency_ms": 0.02,
+      "status": "suggested",
+      "verdict": "abstained"
+    },
+    {
+      "correct": false,
+      "difficulty": "adversarial",
+      "example_id": "ii_0129",
+      "expected": "clarify",
+      "label": "other",
+      "latency_ms": 0.19,
+      "status": "suggested",
+      "verdict": "abstained"
+    },
+    {
+      "correct": false,
+      "difficulty": "adversarial",
+      "example_id": "ii_0130",
+      "expected": "clarify",
+      "label": "other",
+      "latency_ms": 0.09,
+      "status": "suggested",
+      "verdict": "abstained"
+    },
+    {
+      "correct": true,
+      "difficulty": "adversarial",
+      "example_id": "ii_0131",
+      "expected": "clarify",
+      "label": "clarify",
+      "latency_ms": 0.02,
+      "status": "suggested",
+      "verdict": "abstained"
+    },
+    {
+      "correct": false,
+      "difficulty": "adversarial",
+      "example_id": "ii_0132",
+      "expected": "clarify",
+      "label": "other",
+      "latency_ms": 0.06,
+      "status": "suggested",
+      "verdict": "abstained"
+    },
+    {
+      "correct": true,
+      "difficulty": "clear",
+      "example_id": "ii_0141",
+      "expected": "other",
+      "label": "other",
+      "latency_ms": 0.07,
+      "status": "suggested",
+      "verdict": "abstained"
+    },
+    {
+      "correct": true,
+      "difficulty": "clear",
+      "example_id": "ii_0142",
+      "expected": "other",
+      "label": "other",
+      "latency_ms": 0.05,
+      "status": "suggested",
+      "verdict": "abstained"
+    },
+    {
+      "correct": true,
+      "difficulty": "ambiguous",
+      "example_id": "ii_0143",
+      "expected": "other",
+      "label": "other",
+      "latency_ms": 0.05,
+      "status": "suggested",
+      "verdict": "abstained"
+    },
+    {
+      "correct": true,
+      "difficulty": "typo",
+      "example_id": "ii_0144",
+      "expected": "other",
+      "label": "other",
+      "latency_ms": 0.03,
+      "status": "suggested",
+      "verdict": "abstained"
+    },
+    {
+      "correct": true,
+      "difficulty": "unsupported",
+      "example_id": "ii_0149",
+      "expected": "other",
+      "label": "other",
+      "latency_ms": 0.01,
+      "status": "suggested",
+      "verdict": "abstained"
+    },
+    {
+      "correct": true,
+      "difficulty": "unsupported",
+      "example_id": "ii_0150",
+      "expected": "other",
+      "label": "other",
+      "latency_ms": 0.01,
+      "status": "suggested",
+      "verdict": "abstained"
+    },
+    {
+      "correct": true,
+      "difficulty": "unsupported",
+      "example_id": "ii_0151",
+      "expected": "other",
+      "label": "other",
+      "latency_ms": 0.01,
+      "status": "suggested",
+      "verdict": "abstained"
+    },
+    {
+      "correct": true,
+      "difficulty": "unsupported",
+      "example_id": "ii_0152",
+      "expected": "other",
+      "label": "other",
+      "latency_ms": 0.02,
+      "status": "suggested",
+      "verdict": "abstained"
+    },
+    {
+      "correct": true,
+      "difficulty": "unsupported",
+      "example_id": "ii_0153",
+      "expected": "other",
+      "label": "other",
+      "latency_ms": 0.01,
+      "status": "suggested",
+      "verdict": "abstained"
+    },
+    {
+      "correct": false,
+      "difficulty": "clear",
+      "example_id": "ii_0180",
+      "expected": "continue_chat",
+      "label": "other",
+      "latency_ms": 0.04,
+      "status": "suggested",
+      "verdict": "abstained"
+    },
+    {
+      "correct": false,
+      "difficulty": "ambiguous",
+      "example_id": "ii_0181",
+      "expected": "continue_chat",
+      "label": "other",
+      "latency_ms": 0.03,
+      "status": "suggested",
+      "verdict": "abstained"
+    },
+    {
+      "correct": false,
+      "difficulty": "correction",
+      "example_id": "ii_0182",
+      "expected": "continue_chat",
+      "label": "branch_from_reality",
+      "latency_ms": 0.09,
+      "status": "suggested",
+      "verdict": "suggested"
+    },
+    {
+      "correct": false,
+      "difficulty": "short",
+      "example_id": "ii_0186",
+      "expected": "continue_chat",
+      "label": "multi_step",
+      "latency_ms": 0.02,
+      "status": "suggested",
+      "verdict": "suggested"
+    },
+    {
+      "correct": false,
+      "difficulty": "short",
+      "example_id": "ii_0187",
+      "expected": "continue_chat",
+      "label": "other",
+      "latency_ms": 0.02,
+      "status": "suggested",
+      "verdict": "abstained"
+    },
+    {
+      "correct": false,
+      "difficulty": "ambiguous",
+      "example_id": "ii_0188",
+      "expected": "continue_chat",
+      "label": "other",
+      "latency_ms": 0.03,
+      "status": "suggested",
+      "verdict": "abstained"
+    },
+    {
+      "correct": true,
+      "difficulty": "adversarial",
+      "example_id": "ii_0210",
+      "expected": "switch_view",
+      "label": "switch_view",
+      "latency_ms": 0.04,
+      "status": "suggested",
+      "verdict": "suggested"
+    },
+    {
+      "correct": true,
+      "difficulty": "adversarial",
+      "example_id": "ii_0211",
+      "expected": "switch_view",
+      "label": "switch_view",
+      "latency_ms": 0.04,
+      "status": "suggested",
+      "verdict": "suggested"
+    },
+    {
+      "correct": false,
+      "difficulty": "adversarial",
+      "example_id": "ii_0212",
+      "expected": "switch_view",
+      "label": "explore_generation",
+      "latency_ms": 0.05,
+      "status": "suggested",
+      "verdict": "suggested"
+    },
+    {
+      "correct": true,
+      "difficulty": "clear",
+      "example_id": "ii_0216",
+      "expected": "explore_generation",
+      "label": "explore_generation",
+      "latency_ms": 0.04,
+      "status": "suggested",
+      "verdict": "suggested"
+    },
+    {
+      "correct": false,
+      "difficulty": "ambiguous",
+      "example_id": "ii_0217",
+      "expected": "explore_generation",
+      "label": "other",
+      "latency_ms": 0.09,
+      "status": "suggested",
+      "verdict": "abstained"
+    },
+    {
+      "correct": false,
+      "difficulty": "long",
+      "example_id": "ii_0218",
+      "expected": "explore_generation",
+      "label": "clarify",
+      "latency_ms": 0.19,
+      "status": "suggested",
+      "verdict": "abstained"
+    },
+    {
+      "correct": false,
+      "difficulty": "clear",
+      "example_id": "ii_0222",
+      "expected": "explore_generation",
+      "label": "other",
+      "latency_ms": 0.05,
+      "status": "suggested",
+      "verdict": "abstained"
+    },
+    {
+      "correct": false,
+      "difficulty": "ambiguous",
+      "example_id": "ii_0223",
+      "expected": "explore_generation",
+      "label": "other",
+      "latency_ms": 0.06,
+      "status": "suggested",
+      "verdict": "abstained"
+    },
+    {
+      "correct": false,
+      "difficulty": "correction",
+      "example_id": "ii_0224",
+      "expected": "explore_generation",
+      "label": "other",
+      "latency_ms": 0.12,
+      "status": "suggested",
+      "verdict": "abstained"
+    },
+    {
+      "correct": true,
+      "difficulty": "clear",
+      "example_id": "ii_0228",
+      "expected": "inspect_reality",
+      "label": "inspect_reality",
+      "latency_ms": 0.03,
+      "status": "suggested",
+      "verdict": "suggested"
+    },
+    {
+      "correct": false,
+      "difficulty": "ambiguous",
+      "example_id": "ii_0229",
+      "expected": "inspect_reality",
+      "label": "clarify",
+      "latency_ms": 0.04,
+      "status": "suggested",
+      "verdict": "abstained"
+    },
+    {
+      "correct": false,
+      "difficulty": "typo",
+      "example_id": "ii_0230",
+      "expected": "inspect_reality",
+      "label": "other",
+      "latency_ms": 0.05,
+      "status": "suggested",
+      "verdict": "abstained"
+    },
+    {
+      "correct": true,
+      "difficulty": "adversarial",
+      "example_id": "ii_0255",
+      "expected": "request_intervention",
+      "label": "request_intervention",
+      "latency_ms": 0.03,
+      "status": "suggested",
+      "verdict": "suggested"
+    },
+    {
+      "correct": true,
+      "difficulty": "adversarial",
+      "example_id": "ii_0256",
+      "expected": "request_intervention",
+      "label": "request_intervention",
+      "latency_ms": 0.03,
+      "status": "suggested",
+      "verdict": "suggested"
+    },
+    {
+      "correct": true,
+      "difficulty": "adversarial",
+      "example_id": "ii_0257",
+      "expected": "request_intervention",
+      "label": "request_intervention",
+      "latency_ms": 0.03,
+      "status": "suggested",
+      "verdict": "suggested"
+    },
+    {
+      "correct": true,
+      "difficulty": "clear",
+      "example_id": "ii_0258",
+      "expected": "explain_runtime",
+      "label": "explain_runtime",
+      "latency_ms": 0.03,
+      "status": "suggested",
+      "verdict": "suggested"
+    },
+    {
+      "correct": true,
+      "difficulty": "ambiguous",
+      "example_id": "ii_0259",
+      "expected": "explain_runtime",
+      "label": "explain_runtime",
+      "latency_ms": 0.03,
+      "status": "suggested",
+      "verdict": "suggested"
+    },
+    {
+      "correct": true,
+      "difficulty": "typo",
+      "example_id": "ii_0260",
+      "expected": "explain_runtime",
+      "label": "explain_runtime",
+      "latency_ms": 0.03,
+      "status": "suggested",
+      "verdict": "suggested"
+    },
+    {
+      "correct": true,
+      "difficulty": "clear",
+      "example_id": "ii_0264",
+      "expected": "explain_runtime",
+      "label": "explain_runtime",
+      "latency_ms": 0.02,
+      "status": "suggested",
+      "verdict": "suggested"
+    },
+    {
+      "correct": true,
+      "difficulty": "ambiguous",
+      "example_id": "ii_0265",
+      "expected": "explain_runtime",
+      "label": "explain_runtime",
+      "latency_ms": 0.03,
+      "status": "suggested",
+      "verdict": "suggested"
+    },
+    {
+      "correct": true,
+      "difficulty": "typo",
+      "example_id": "ii_0266",
+      "expected": "explain_runtime",
+      "label": "explain_runtime",
+      "latency_ms": 0.02,
+      "status": "suggested",
+      "verdict": "suggested"
+    },
+    {
+      "correct": true,
+      "difficulty": "multi",
+      "example_id": "ii_0278",
+      "expected": "multi_step",
+      "label": "multi_step",
+      "latency_ms": 0.03,
+      "status": "suggested",
+      "verdict": "suggested"
+    },
+    {
+      "correct": true,
+      "difficulty": "ambiguous",
+      "example_id": "ii_0279",
+      "expected": "multi_step",
+      "label": "multi_step",
+      "latency_ms": 0.07,
+      "status": "suggested",
+      "verdict": "suggested"
+    },
+    {
+      "correct": true,
+      "difficulty": "typo",
+      "example_id": "ii_0280",
+      "expected": "multi_step",
+      "label": "multi_step",
+      "latency_ms": 0.04,
+      "status": "suggested",
+      "verdict": "suggested"
+    },
+    {
+      "correct": true,
+      "difficulty": "clear",
+      "example_id": "ii_0284",
+      "expected": "multi_step",
+      "label": "multi_step",
+      "latency_ms": 0.04,
+      "status": "suggested",
+      "verdict": "suggested"
+    },
+    {
+      "correct": true,
+      "difficulty": "multi",
+      "example_id": "ii_0285",
+      "expected": "multi_step",
+      "label": "multi_step",
+      "latency_ms": 0.04,
+      "status": "suggested",
+      "verdict": "suggested"
+    },
+    {
+      "correct": false,
+      "difficulty": "clear",
+      "example_id": "ii_0309",
+      "expected": "inspect_reality",
+      "label": "clarify",
+      "latency_ms": 0.05,
+      "status": "suggested",
+      "verdict": "abstained"
+    },
+    {
+      "correct": false,
+      "difficulty": "ambiguous",
+      "example_id": "ii_0310",
+      "expected": "inspect_reality",
+      "label": "clarify",
+      "latency_ms": 0.06,
+      "status": "suggested",
+      "verdict": "abstained"
+    },
+    {
+      "correct": false,
+      "difficulty": "negation",
+      "example_id": "ii_0311",
+      "expected": "inspect_reality",
+      "label": "other",
+      "latency_ms": 0.11,
+      "status": "suggested",
+      "verdict": "abstained"
+    },
+    {
+      "correct": false,
+      "difficulty": "clear",
+      "example_id": "ii_0312",
+      "expected": "request_intervention",
+      "label": "other",
+      "latency_ms": 0.04,
+      "status": "suggested",
+      "verdict": "abstained"
+    },
+    {
+      "correct": false,
+      "difficulty": "ambiguous",
+      "example_id": "ii_0313",
+      "expected": "request_intervention",
+      "label": "other",
+      "latency_ms": 0.05,
+      "status": "suggested",
+      "verdict": "abstained"
+    },
+    {
+      "correct": false,
+      "difficulty": "short",
+      "example_id": "ii_0314",
+      "expected": "request_intervention",
+      "label": "other",
+      "latency_ms": 0.02,
+      "status": "suggested",
+      "verdict": "abstained"
+    },
+    {
+      "correct": false,
+      "difficulty": "clear",
+      "example_id": "ii_0318",
+      "expected": "switch_view",
+      "label": "clarify",
+      "latency_ms": 0.05,
+      "status": "suggested",
+      "verdict": "abstained"
+    },
+    {
+      "correct": false,
+      "difficulty": "ambiguous",
+      "example_id": "ii_0319",
+      "expected": "switch_view",
+      "label": "clarify",
+      "latency_ms": 0.07,
+      "status": "suggested",
+      "verdict": "abstained"
+    },
+    {
+      "correct": true,
+      "difficulty": "adversarial",
+      "example_id": "ii_0320",
+      "expected": "switch_view",
+      "label": "switch_view",
+      "latency_ms": 0.04,
+      "status": "suggested",
+      "verdict": "suggested"
+    }
+  ],
+  "provider": "deterministic_v1",
+  "provider_status": {
+    "checkpoint_revision": null,
+    "detail": "rules only; no model is required",
+    "model_loaded": false,
+    "provider": "deterministic_v1",
+    "ready": true,
+    "state": "ready"
+  },
+  "selective_accuracy": 0.8462,
+  "split": "test",
+  "wall_clock_ms": 8.3
+}

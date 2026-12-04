@@ -1,0 +1,18 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.hypothesis/
+.venv/
+node_modules/
+/tmp-store/
+*.sqlite3
+events.jsonl
+artifacts/
+
+# Phase 1.6.2 CI artefacts: produced by the gates, never committed.
+.coverage
+coverage.json
+coverage.xml
+reports/
+mypy-report.txt
+installed.txt
