@@ -2,8 +2,13 @@
 
 **From prompting an AI to navigating and shaping its generation.**
 
-This repository currently contains **Phase 0**: a complete restart plan, supported by five
-experiments that were actually run. No product code has been written yet, by design.
+**Current state (2026-12-06):** the product code is in this repository and runs locally with the
+deterministic simulated provider. Start with
+**[docs/LOCAL_RUNBOOK.md](docs/LOCAL_RUNBOOK.md)** to launch, stop, back up and troubleshoot it, and
+**[docs/WINDOWS_BUILD_VERIFICATION_2026-12-06.md](docs/WINDOWS_BUILD_VERIFICATION_2026-12-06.md)**
+for exactly what was verified, what is simulated, and what is still blocked (real-model
+qualification). The Phase 0 material below is the historical plan that led here, not the current
+state.
 
 ---
 
