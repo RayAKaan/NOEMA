@@ -122,7 +122,7 @@ Restore into a destination (it refuses a non-empty store unless `--force`):
 .\.venv\Scripts\python.exe -m pytest tests --ignore=tests/real --ignore=tests/browser -o addopts="" -p no:cacheprovider -q
 
 # Browser suite for the shipped UI (legacy test_ui_browser.py is skipped by design)
-$env:NOEMA_CHROMIUM_EXECUTABLE="C:\Users\Rayyan Khan\AppData\Local\ms-playwright\chromium-1248\chrome-win64\chrome.exe"
+$env:NOEMA_CHROMIUM_EXECUTABLE="$env:LOCALAPPDATA\ms-playwright\chromium-1248\chrome-win64\chrome.exe"
 .\.venv\Scripts\python.exe -m pytest tests/browser/test_ui_current.py -o addopts="" -p no:cacheprovider -q
 
 # Frontend
