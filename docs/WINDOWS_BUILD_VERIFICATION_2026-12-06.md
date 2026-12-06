@@ -144,6 +144,28 @@ Every one is on a line unrelated to this work or in a module this work did not e
 snapshot's baseline is stale rather than the delta being new. The baseline was **not** re-recorded:
 hiding the gap is exactly what `quality_baseline.py` warns against. This is recorded debt.
 
+### 4.3 Windows filesystem and performance (measured)
+
+`tools/bench_store.py` seeds N Realities through the real app into a temporary store and times the
+read surfaces plus backup/verify/restore. Measured on this host:
+
+| N | insert total | per op | graph | conversation | list | compare | backup | verify | restore |
+|---|---|---|---|---|---|---|---|---|---|
+| 200 | 83.2 s | 416 ms | 63 ms (201 nodes) | 59 ms | 5.5 ms | 61 ms | 583 ms (202 files) | 144 ms | 1,865 ms |
+| 500 | 349.6 s | 699 ms | 205 ms (501 nodes) | 158 ms | 6.0 ms | 135 ms | 2,432 ms (502 files) | 390 ms | 3,220 ms |
+
+The 2000 case **did not complete** inside the harness window: per-op cost was still rising when the
+run was stopped. No 2000 number is claimed or extrapolated.
+
+A profile of one insert at N=150 (0.301 s) attributes the cost to durable writes: `fsync` 131 ms,
+SQLite commit 61 ms, `RealityStore.put` 82 ms, and checkpoint persistence 52 ms (which rewrites the
+whole checkpoint index). Read paths scale roughly linearly and stay under 250 ms at 500. The insert
+path is durable-write bound, and the full-index rewrite makes per-op cost grow with N.
+
+Implication: interactive use at hundreds of Realities is fine; thousands will feel slow. A fix
+would batch the index rewrite and/or reduce fsyncs **without weakening durability** — a
+correctness-sensitive change that was not attempted here.
+
 ---
 
 ## 5. Feature matrix
@@ -228,5 +250,6 @@ cd web; npx tsc --noEmit -p .; npm run build:single; cd ..
 2. Reduce the pinned ruff/mypy debt (or re-record with a written reason, after review).
 3. Add browser coverage for Compare, Fan-out and decision preview surfaces (routes are covered at
    the HTTP layer; the UI for these is not).
-4. Windows filesystem/performance pass at 200 / 500 / 2000 nodes.
+4. Performance: 200 and 500 Realities are measured in 4.3; 2000 did not finish. Optimize the
+   durable-write path (checkpoint index rewrite, fsync count) before claiming thousands of nodes.
 5. WebSocket transport, if it remains in scope (`PHASE_0_75_STATUS.md` lists it as not started).
