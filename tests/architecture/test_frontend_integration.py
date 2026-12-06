@@ -23,13 +23,13 @@ IMPORT_RE = re.compile(r'from\s+"(\.{1,2}/[^"]+)"')
 
 # --------------------------------------------------------------- api contract
 def api_routes() -> set[str]:
-    return {path for _, path in ROUTE_RE.findall(API_APP.read_text())}
+    return {path for _, path in ROUTE_RE.findall(API_APP.read_text(encoding='utf-8'))}
 
 
 def client_calls() -> set[str]:
     found: set[str] = set()
     for path in WEB.rglob("*.ts*"):
-        for raw in CALL_RE.findall(path.read_text()):
+        for raw in CALL_RE.findall(path.read_text(encoding='utf-8')):
             # Template literals with interpolation are handled by the callers' literal prefixes.
             found.add(raw.split("${")[0].rstrip("/"))
     return found
@@ -55,7 +55,7 @@ def test_every_api_path_the_client_calls_exists_on_the_server():
 
 
 def test_the_new_endpoints_are_all_wired_in_the_client():
-    text = (WEB / "lib" / "api.ts").read_text()
+    text = (WEB / "lib" / "api.ts").read_text(encoding='utf-8')
     for path in ("/api/steering", "/api/decision/shadow", "/api/fanout/plan", "/api/fanout",
                  "/api/compare", "/api/runs/", "/api/branch/stream", "/api/graph/"):
         assert path in text, f"{path} has no client"
@@ -73,7 +73,7 @@ def reachable() -> set[Path]:
         if current in seen or not current.exists():
             continue
         seen.add(current)
-        for target in IMPORT_RE.findall(current.read_text()):
+        for target in IMPORT_RE.findall(current.read_text(encoding='utf-8')):
             base = (current.parent / target).resolve()
             for suffix in (".tsx", ".ts", "/index.tsx", "/index.ts"):
                 candidate = Path(str(base) + suffix) if not base.suffix else base
@@ -109,7 +109,7 @@ FORBIDDEN = ("more philosophical", "more creative", "smarter", "improves", "impr
 def test_the_interface_never_claims_a_semantic_steering_effect():
     offenders = []
     for path in WEB.rglob("*.ts*"):
-        text = path.read_text().lower()
+        text = path.read_text(encoding='utf-8').lower()
         for phrase in FORBIDDEN:
             if phrase in text:
                 offenders.append(f"{path.name}: {phrase}")
@@ -118,7 +118,7 @@ def test_the_interface_never_claims_a_semantic_steering_effect():
 
 def _code(path: Path) -> str:
     """Comments stripped: a comment that forbids a phrase is not the phrase."""
-    text = path.read_text()
+    text = path.read_text(encoding='utf-8')
     text = re.sub(r"/\*.*?\*/", "", text, flags=re.S)
     return re.sub(r"//[^\n]*", "", text).lower()
 
@@ -146,7 +146,7 @@ def test_shadow_decisions_are_labelled_as_not_applied():
 
 # ----------------------------------------------------------------- six styles
 def test_the_six_idioms_are_exactly_six():
-    text = (WEB / "graph" / "styles.ts").read_text()
+    text = (WEB / "graph" / "styles.ts").read_text(encoding='utf-8')
     ids = re.findall(r'id:\s*"([a-z]+)"', text)
     assert len(ids) == 6, f"expected six styles, found {ids}"
     assert len(set(ids)) == 6

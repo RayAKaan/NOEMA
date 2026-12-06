@@ -18,13 +18,13 @@ def declared_codes() -> dict[str, str]:
     found: dict[str, str] = {}
     for path in list((ROOT / "core").rglob("*.py")) + list((ROOT / "api").rglob("*.py")) + \
             list((ROOT / "store").rglob("*.py")):
-        for name, code in CODE_RE.findall(path.read_text()):
+        for name, code in CODE_RE.findall(path.read_text(encoding='utf-8')):
             found[code] = f"{path.name}:{name}"
     return found
 
 
 def mapped_codes() -> set[str]:
-    text = (ROOT / "api" / "errors.py").read_text()
+    text = (ROOT / "api" / "errors.py").read_text(encoding='utf-8')
     block = text[text.index("STATUS_BY_CODE"):text.index("_DEFAULT_STATUS")]
     return set(re.findall(r'"([A-Z_]+)":\s*\d{3}', block))
 

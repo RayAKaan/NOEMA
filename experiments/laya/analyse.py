@@ -42,7 +42,7 @@ ACTIONABLE_EXEMPT = ("other", "clarify")
 
 def load_rows() -> dict[str, dict[str, Any]]:
     return {row["example_id"]: row for row in
-            (json.loads(line) for line in DATASET.read_text().splitlines() if line.strip())}
+            (json.loads(line) for line in DATASET.read_text(encoding='utf-8').splitlines() if line.strip())}
 
 
 def has_unseen_word(text: str) -> bool:
@@ -57,7 +57,7 @@ def has_unseen_word(text: str) -> bool:
 
 def analyse(path: Path, rows: dict[str, dict[str, Any]]) -> dict[str, Any]:
     path = path.resolve()
-    document = json.loads(path.read_text())
+    document = json.loads(path.read_text(encoding='utf-8'))
     examples = document["per_example"]
     out: dict[str, Any] = {
         "file": str(path.relative_to(ROOT)),

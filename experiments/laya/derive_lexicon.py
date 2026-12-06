@@ -90,7 +90,7 @@ def load_rows(splits: Sequence[str], dataset: str = "interaction_intent") -> lis
             f"refusing to derive cues from {sorted(forbidden)}: it is locked. "
             "Derivation uses train (and val for selection) only.")
     dataset_file, _manifest = dataset_paths.paths(dataset)
-    rows = [json.loads(line) for line in dataset_file.read_text().splitlines() if line.strip()]
+    rows = [json.loads(line) for line in dataset_file.read_text(encoding='utf-8').splitlines() if line.strip()]
     return [row for row in rows if row["split"] in splits]
 
 
@@ -188,7 +188,7 @@ TRAIN_CUES: tuple[tuple[str, str, float], ...] = (
 
 def build(dataset: str = "interaction_intent") -> tuple[str, list[tuple[str, str, float]]]:
     _dataset_file, manifest_file = dataset_paths.paths(dataset)
-    manifest = json.loads(manifest_file.read_text()) if manifest_file.exists() else {}
+    manifest = json.loads(manifest_file.read_text(encoding='utf-8')) if manifest_file.exists() else {}
     rows = load_rows(DERIVATION_SPLITS, dataset)
     cues = derive(rows)
     text = render(cues, rows=len(rows),
@@ -211,7 +211,7 @@ def main(argv: Sequence[str] | None = None) -> int:
 
     text, cues = build(args.dataset)
     if args.check:
-        current = target.read_text() if target.exists() else ""
+        current = target.read_text(encoding='utf-8') if target.exists() else ""
         if current != text:
             print(f"STALE: {target.relative_to(ROOT)} does not match the training split", file=sys.stderr)
             return 1

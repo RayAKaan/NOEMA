@@ -172,7 +172,7 @@ def _memory_windows() -> dict[str, Any]:
 def _memory_linux() -> dict[str, Any]:
     try:
         values: dict[str, int] = {}
-        for line in Path("/proc/meminfo").read_text().splitlines():
+        for line in Path("/proc/meminfo").read_text(encoding='utf-8').splitlines():
             key, _, rest = line.partition(":")
             if key in {"MemTotal", "MemAvailable", "SwapTotal", "SwapFree", "CommitLimit"}:
                 values[key] = int(rest.strip().split()[0]) * 1024

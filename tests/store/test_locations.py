@@ -157,7 +157,7 @@ def test_marker_round_trip(tmp_path):
     payload = marker_payload(origin="fresh", now=1.0)
     write_marker(root, payload)
     assert read_marker(root) == payload
-    assert json.loads((root / MARKER_NAME).read_text())["origin"] == "fresh"
+    assert json.loads((root / MARKER_NAME).read_text(encoding='utf-8'))["origin"] == "fresh"
 
 
 def test_read_marker_returns_none_when_absent(tmp_path):

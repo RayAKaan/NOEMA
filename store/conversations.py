@@ -209,7 +209,7 @@ class ConversationStore:
         if row is None:
             return None, None
         try:
-            payload = json.loads((self.root / row["path"]).read_text())
+            payload = json.loads((self.root / row["path"]).read_text(encoding='utf-8'))
         except (OSError, json.JSONDecodeError):
             return str(row["reality_id"]), None
         ids = (payload.get("content") or {}).get("prompt_token_ids")
@@ -255,7 +255,7 @@ class ConversationStore:
         for row in rows:
             path = self.root / row["path"]
             try:
-                records.append(json.loads(path.read_text()))
+                records.append(json.loads(path.read_text(encoding='utf-8')))
             except (OSError, json.JSONDecodeError):
                 missing.append(str(row["reality_id"]))
         summary = self.get(conversation_id)

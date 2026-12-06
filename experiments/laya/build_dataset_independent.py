@@ -635,7 +635,7 @@ def main(argv: Sequence[str] | None = None) -> int:
         if not DATASET.exists() or not MANIFEST.exists():
             print("missing files: run without --check", file=sys.stderr)
             return 1
-        if DATASET.read_text() != body or MANIFEST.read_text() != manifest_text:
+        if DATASET.read_text(encoding='utf-8') != body or MANIFEST.read_text(encoding='utf-8') != manifest_text:
             print("STALE: rebuild the dataset and manifest", file=sys.stderr)
             return 1
         print(f"ok: {manifest['examples']} examples, {manifest['families']} families, "

@@ -173,7 +173,7 @@ def test_json_record_round_trips_and_carries_the_verdict(tmp_path) -> None:
     record["verdict"] = host_check.evaluate(record)
     path = tmp_path / "host_report.json"
     path.write_text(json.dumps(record, indent=2, sort_keys=True))
-    loaded = json.loads(path.read_text())
+    loaded = json.loads(path.read_text(encoding='utf-8'))
     assert loaded["verdict"]["verdict"] == "PASS"
     assert loaded["memory"]["available"] == record["memory"]["available"]
 
@@ -217,7 +217,7 @@ def test_fail_exits_with_three(tmp_path, monkeypatch, capsys) -> None:
     code = host_check.main(["--json", str(tmp_path / "r.json")])
     assert code == 3
     assert "FAIL" in capsys.readouterr().out
-    assert json.loads((tmp_path / "r.json").read_text())["verdict"]["verdict"] == "FAIL"
+    assert json.loads((tmp_path / "r.json").read_text(encoding='utf-8'))["verdict"]["verdict"] == "FAIL"
 
 
 def test_conditional_and_pass_exit_with_zero(tmp_path, monkeypatch) -> None:

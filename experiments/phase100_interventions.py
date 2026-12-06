@@ -558,7 +558,7 @@ def main(argv: list[str] | None = None) -> int:
 
     if args.render_only:
         directory = Path(args.render_only)
-        artefact = json.loads((directory / "interventions.json").read_text())
+        artefact = json.loads((directory / "interventions.json").read_text(encoding='utf-8'))
         (directory / "interventions.md").write_text(_report_markdown(artefact))
         print(f"re-rendered {directory}/interventions.md")
         return 0

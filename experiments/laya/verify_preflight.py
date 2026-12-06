@@ -92,12 +92,12 @@ def check_datasets(report: Report) -> None:
                 dataset_manifest: Path = dataset_manifest) -> tuple[str, str]:
             if not dataset.exists():
                 return FAIL, f"{dataset} is missing"
-            recorded = json.loads(dataset_manifest.read_text())
+            recorded = json.loads(dataset_manifest.read_text(encoding='utf-8'))
             digest = _sha256(dataset)
             if recorded.get("digest") != digest:
                 return FAIL, (f"digest {digest[:19]}… does not match the manifest's "
                               f"{str(recorded.get('digest'))[:19]}…")
-            rows = [json.loads(line) for line in dataset.read_text().splitlines() if line.strip()]
+            rows = [json.loads(line) for line in dataset.read_text(encoding='utf-8').splitlines() if line.strip()]
             counts: dict[str, int] = {}
             for row in rows:
                 counts[row["split"]] = counts.get(row["split"], 0) + 1
@@ -163,7 +163,7 @@ def check_configs(report: Report) -> None:
         from laya.router import DEFAULT_MODELS
 
     for path in files:
-        config = json.loads(path.read_text())
+        config = json.loads(path.read_text(encoding='utf-8'))
 
         def shape(path: Path = path, config: dict[str, Any] = config) -> tuple[str, str]:
             problems = []
@@ -233,12 +233,12 @@ def check_configs(report: Report) -> None:
                 if not defer_on or unknown:
                     return FAIL, f"defer_on {defer_on} is empty or names unknown labels {unknown}"
                 matching = [p for p in _config_files()
-                            if json.loads(p.read_text()).get("provider") == "laya"
-                            and json.loads(p.read_text()).get("model") == secondary.get("model")]
+                            if json.loads(p.read_text(encoding='utf-8')).get("provider") == "laya"
+                            and json.loads(p.read_text(encoding='utf-8')).get("model") == secondary.get("model")]
                 if not matching:
                     return FAIL, (f"no LAYA config for model {secondary.get('model')!r}, so the "
                                   "secondary arm has no pin to agree with")
-                reference = _laya_provider_block(json.loads(matching[0].read_text()))
+                reference = _laya_provider_block(json.loads(matching[0].read_text(encoding='utf-8')))
                 if _laya_provider_block(secondary) != reference:
                     return FAIL, f"secondary arm differs from {matching[0].name}"
                 return PASS, (f"{primary} first; laya {secondary.get('model')} on {defer_on}; "
@@ -256,7 +256,7 @@ def check_lock(report: Report) -> None:
         return
     from importlib.metadata import PackageNotFoundError, version
 
-    text = LOCK.read_text()
+    text = LOCK.read_text(encoding='utf-8')
     exact = re.findall(r"^([A-Za-z0-9_.\-]+)==([^\s#]+)", text, re.MULTILINE)
     ranges = re.findall(r"^([A-Za-z0-9_.\-]+)>=([^\s#]+)", text, re.MULTILINE)
     if not exact:
@@ -293,7 +293,7 @@ def check_results(report: Report) -> None:
     table = []
     without_name: list[str] = []
     for path in results:
-        document = json.loads(path.read_text())
+        document = json.loads(path.read_text(encoding='utf-8'))
         problems = result_schema.validate(document)
         if problems:
             bad += 1
@@ -321,7 +321,7 @@ def check_service(report: Report, url: str) -> None:
     def one() -> tuple[str, str]:
         from core.decision.providers.laya_http import LayaHTTPDecisionProvider
 
-        config = json.loads((CONFIGS / "laya_english.json").read_text())
+        config = json.loads((CONFIGS / "laya_english.json").read_text(encoding='utf-8'))
         provider = LayaHTTPDecisionProvider(base_url=url, model=config["model"],
                                             expected_checkpoint=config["expected_checkpoint"],
                                             expected_revision=config["expected_revision"])

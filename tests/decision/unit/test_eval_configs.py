@@ -28,7 +28,7 @@ LAYA_CONFIGS = ("laya_english.json", "laya_typed_decisions.json", "laya_multilin
 
 
 def load(name: str) -> dict:
-    return json.loads((CONFIGS / name).read_text())
+    return json.loads((CONFIGS / name).read_text(encoding='utf-8'))
 
 
 def test_the_briefs_four_candidates_have_a_config():

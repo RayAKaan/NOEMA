@@ -396,7 +396,7 @@ def test_a_record_does_not_store_the_request_text_by_default(tmp_path):
     orchestrator = DecisionOrchestrator(mode=Mode.SHADOW, provider=provider, records=store)
     asyncio.run(orchestrator.decide(request))
 
-    line = (tmp_path / "records.jsonl").read_text()
+    line = (tmp_path / "records.jsonl").read_text(encoding='utf-8')
     assert "Ada" not in line
     record = json.loads(line)
     assert record["request_chars"] == len("compare Ada's invoice 12345")
@@ -411,7 +411,7 @@ def test_the_evaluation_path_can_store_text_explicitly(tmp_path):
                                         provider=DeterministicDecisionProvider(),
                                         records=store, store_text=True)
     asyncio.run(orchestrator.decide(request))
-    assert "compare them" in (tmp_path / "records.jsonl").read_text()
+    assert "compare them" in (tmp_path / "records.jsonl").read_text(encoding='utf-8')
 
 
 def test_the_record_carries_the_taxonomy_and_checkpoint_provenance(tmp_path):
@@ -420,7 +420,7 @@ def test_the_record_carries_the_taxonomy_and_checkpoint_provenance(tmp_path):
     orchestrator = DecisionOrchestrator(mode=Mode.SHADOW,
                                         provider=DeterministicDecisionProvider(), records=store)
     asyncio.run(orchestrator.decide(request))
-    record = json.loads((tmp_path / "records.jsonl").read_text())
+    record = json.loads((tmp_path / "records.jsonl").read_text(encoding='utf-8'))
     assert record["taxonomy"]["digest"] == taxonomy_digest()
     assert record["provider"]["name"] == "deterministic"
     assert record["verdict"]["actionable"] is True
@@ -487,7 +487,7 @@ def test_a_provider_crash_falls_back_and_is_recorded(tmp_path):
     assert outcome.result.provider == "deterministic"
     assert "provider bug" in (outcome.provider_error or "")
     assert outcome.actionable is False
-    record = json.loads((tmp_path / "records.jsonl").read_text())
+    record = json.loads((tmp_path / "records.jsonl").read_text(encoding='utf-8'))
     assert record["fallback_used"] is True
     assert record["error"]
 

@@ -31,7 +31,7 @@ def main(argv: list[str]) -> int:
     if not path.exists():
         print(f"missing {path}: run pytest with --cov-report=json:{path}")
         return 1
-    files = json.loads(path.read_text())["files"]
+    files = json.loads(path.read_text(encoding='utf-8'))["files"]
 
     def totals(predicate) -> tuple[int, int]:
         statements = missed = 0

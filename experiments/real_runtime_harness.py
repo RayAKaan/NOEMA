@@ -80,7 +80,7 @@ def model_file_digests(model_id: str, revision: str) -> dict[str, Any]:
         # `main` is a ref; resolve it to the commit actually present.
         ref = root / "refs" / revision
         if ref.exists():
-            snap = root / "snapshots" / ref.read_text().strip()
+            snap = root / "snapshots" / ref.read_text(encoding='utf-8').strip()
     out: dict[str, Any] = {"snapshot_dir": str(snap), "files": {}}
     if not snap.exists():
         out["error"] = f"no cached snapshot at {snap}"
@@ -128,7 +128,7 @@ def environment() -> dict[str, Any]:
 
 def _cpu_model() -> str:
     try:
-        text = Path("/proc/cpuinfo").read_text()
+        text = Path("/proc/cpuinfo").read_text(encoding='utf-8')
         for line in text.splitlines():
             if line.startswith("model name"):
                 return line.split(":", 1)[1].strip()
@@ -139,7 +139,7 @@ def _cpu_model() -> str:
 
 def _mem_total_mb() -> int | None:
     try:
-        for line in Path("/proc/meminfo").read_text().splitlines():
+        for line in Path("/proc/meminfo").read_text(encoding='utf-8').splitlines():
             if line.startswith("MemTotal:"):
                 return int(line.split()[1]) // 1024
     except Exception:  # noqa: BLE001

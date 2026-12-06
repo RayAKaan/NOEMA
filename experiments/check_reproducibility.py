@@ -107,7 +107,7 @@ def compare(dir_a: Path, dir_b: Path) -> dict[str, Any]:
             report["substantive"].append({"artefact": name, "path": "-",
                                           "detail": "present in one run only"})
             continue
-        diffs = walk(json.loads(fa.read_text()), json.loads(fb.read_text()))
+        diffs = walk(json.loads(fa.read_text(encoding='utf-8')), json.loads(fb.read_text(encoding='utf-8')))
         substantive, volatile, provenance = [], [], []
         for path, detail, raw in diffs:
             key = path.rsplit(".", 1)[-1]

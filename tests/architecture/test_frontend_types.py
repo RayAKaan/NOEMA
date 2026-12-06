@@ -34,7 +34,7 @@ def resolve(origin: Path, spec: str) -> Path | None:
 
 
 def exports_of(path: Path) -> set[str]:
-    text = strip(path.read_text())
+    text = strip(path.read_text(encoding='utf-8'))
     names = set(re.findall(
         r"export\s+(?:async\s+)?(?:function|const|class|interface|type|enum)\s+(\w+)", text))
     if re.search(r"export\s+default", text):
@@ -53,7 +53,7 @@ EXPORTS = {path.resolve(): exports_of(path) for path in FILES}
 def test_every_relative_import_resolves():
     unresolved = []
     for path in FILES:
-        for spec in re.findall(r'from\s+"(\.[^"]+)"', strip(path.read_text())):
+        for spec in re.findall(r'from\s+"(\.[^"]+)"', strip(path.read_text(encoding='utf-8'))):
             if resolve(path, spec) is None:
                 unresolved.append(f"{path.relative_to(WEB)} -> {spec}")
     assert not unresolved, unresolved
@@ -64,7 +64,7 @@ def test_every_named_import_is_actually_exported():
     re-exports nothing: api.ts imports it from types/api and does not forward it."""
     missing = []
     for path in FILES:
-        text = strip(path.read_text())
+        text = strip(path.read_text(encoding='utf-8'))
         for clause, spec in re.findall(r'import\s+(?:type\s+)?([^;]+?)\s+from\s+"(\.[^"]+)"',
                                        text, re.S):
             target = resolve(path, spec)
@@ -88,7 +88,7 @@ def test_no_value_use_of_the_react_umd_global():
     never imported React is TS2686."""
     offenders = []
     for path in FILES:
-        text = strip(path.read_text())
+        text = strip(path.read_text(encoding='utf-8'))
         if re.search(r"import\s+(React\b|\*\s+as\s+React)", text):
             continue
         for name in re.findall(r"\bReact\.(\w+)", text):
@@ -98,7 +98,7 @@ def test_no_value_use_of_the_react_umd_global():
 
 
 def _interface(name: str) -> set[str]:
-    text = strip((WEB / "state" / "store.tsx").read_text())
+    text = strip((WEB / "state" / "store.tsx").read_text(encoding='utf-8'))
     match = re.search(rf"export interface {name}\s*\{{(.*?)^\}}", text, re.S | re.M)
     assert match, f"{name} not found in store.tsx"
     return set(re.findall(r"^\s+(\w+)\??:", match.group(1), re.M))
@@ -108,7 +108,7 @@ def test_everything_plucked_from_the_store_exists_on_it():
     value, actions = _interface("StoreValue"), _interface("StoreActions")
     problems = []
     for path in FILES:
-        text = strip(path.read_text())
+        text = strip(path.read_text(encoding='utf-8'))
         for block in re.findall(r"const\s*\{([^}]*)\}\s*=\s*useStore\(\)", text):
             for part in block.split(","):
                 name = part.split(":")[0].strip()
@@ -126,7 +126,7 @@ def test_every_config_field_read_exists_on_ControlConfig():
     members = _interface("ControlConfig")
     problems = []
     for path in FILES:
-        for name in re.findall(r"state\.config\.(\w+)", strip(path.read_text())):
+        for name in re.findall(r"state\.config\.(\w+)", strip(path.read_text(encoding='utf-8'))):
             if name not in members:
                 problems.append(f"{path.relative_to(WEB)}: state.config.{name}")
     assert not problems, problems
@@ -134,9 +134,9 @@ def test_every_config_field_read_exists_on_ControlConfig():
 
 def test_every_graph_style_has_its_own_layout():
     styles = re.findall(r'id:\s*"([a-z]+)"',
-                        strip((WEB / "graph" / "styles.ts").read_text()))
+                        strip((WEB / "graph" / "styles.ts").read_text(encoding='utf-8')))
     layouts = dict(re.findall(r"^\s+(\w+):\s*(\w+Layout),",
-                              strip((WEB / "graph" / "layout.ts").read_text()), re.M))
+                              strip((WEB / "graph" / "layout.ts").read_text(encoding='utf-8')), re.M))
     assert len(styles) == 6, styles
     assert set(styles) == set(layouts), (
         f"styles without a layout: {set(styles) - set(layouts)}")
@@ -148,7 +148,7 @@ def test_no_component_mutates_the_store_outside_the_actions_object():
     this reason, and the deep-link hook's rule (one writer per value) depends on it."""
     offenders = []
     for path in FILES:
-        text = strip(path.read_text())
+        text = strip(path.read_text(encoding='utf-8'))
         if path.name == "store.tsx" or "useStore()" not in text:
             continue   # the provider owns dispatch; nobody else may reach it
         if re.search(r"\bdispatch\(", text):

@@ -63,7 +63,7 @@ def test_the_committed_lexicon_is_what_the_training_split_produces(derive, datas
         pytest.skip("dataset missing")
     expected, cues = derive.build(dataset)
     target = derive.TARGETS[dataset]
-    assert target.read_text() == expected, (
+    assert target.read_text(encoding='utf-8') == expected, (
         f"{target.relative_to(ROOT)} is stale: run experiments/laya/derive_lexicon.py "
         f"--dataset {dataset}")
     if dataset == "interaction_intent":
@@ -73,7 +73,7 @@ def test_the_committed_lexicon_is_what_the_training_split_produces(derive, datas
 
 
 def test_the_provenance_header_names_the_dataset_it_came_from(derive):
-    manifest = json.loads(derive.MANIFEST.read_text())
+    manifest = json.loads(derive.MANIFEST.read_text(encoding='utf-8'))
     assert TRAIN_CUE_PROVENANCE["dataset_version"] == manifest["version"]
     assert TRAIN_CUE_PROVENANCE["dataset_digest"] == manifest["digest"]
 
@@ -130,7 +130,7 @@ def test_every_label_has_hand_written_evidence_in_the_v3_lexicon():
 
 
 def test_the_v3_cues_come_from_the_independent_training_split(derive):
-    manifest = json.loads(derive.dataset_paths.paths("interaction_intent_independent")[1].read_text())
+    manifest = json.loads(derive.dataset_paths.paths("interaction_intent_independent")[1].read_text(encoding='utf-8'))
     assert TRAIN_CUE_PROVENANCE_V3["dataset_version"] == manifest["version"]
     assert TRAIN_CUE_PROVENANCE_V3["dataset_digest"] == manifest["digest"]
     assert TRAIN_CUE_PROVENANCE_V3["dataset_digest"] != TRAIN_CUE_PROVENANCE["dataset_digest"]
@@ -141,7 +141,7 @@ def test_the_two_derivations_read_different_datasets(derive):
     stop tuning on."""
     import json as _json
 
-    v2 = _json.loads(derive.dataset_paths.paths("interaction_intent")[1].read_text())
+    v2 = _json.loads(derive.dataset_paths.paths("interaction_intent")[1].read_text(encoding='utf-8'))
     assert TRAIN_CUE_PROVENANCE["dataset_digest"] == v2["digest"]
     first, _ = derive.build("interaction_intent")
     second, _ = derive.build("interaction_intent_independent")

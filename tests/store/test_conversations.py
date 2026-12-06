@@ -147,7 +147,7 @@ def test_a_record_without_prompt_ids_is_unavailable_never_guessed(rig):
     """Legacy records without ids: the title says so rather than inventing one from `text`."""
     path, _, _, first = rig
     payload_path = next((path / "realities").glob(f"{first.reality_id}.json"))
-    payload = json.loads(payload_path.read_text())
+    payload = json.loads(payload_path.read_text(encoding='utf-8'))
     payload["content"]["prompt_token_ids"] = []
     payload_path.write_text(json.dumps(payload, sort_keys=True, indent=2))
 

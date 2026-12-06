@@ -103,7 +103,7 @@ def test_index_and_document_agree(engine, store):
     r = engine.run(BranchRequest(conversation_id="c1", prompt="x",
                                  config=config(spec()), max_new_tokens=3)).reality
     store.put(r)
-    document = json.loads((store.root / "realities" / f"{r.reality_id}.json").read_text())
+    document = json.loads((store.root / "realities" / f"{r.reality_id}.json").read_text(encoding='utf-8'))
     assert document["reality_id"] == r.reality_id
     assert document["config"]["config_hash"] == r.config_hash
 

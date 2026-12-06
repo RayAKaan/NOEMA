@@ -60,7 +60,7 @@ HOST_HISTORY = ROOT / "services" / "laya" / "environment.json"
 def meminfo() -> dict[str, int]:
     """`/proc/meminfo` in MB, keys lowercased and `_kb` stripped."""
     values: dict[str, int] = {}
-    for line in Path("/proc/meminfo").read_text().splitlines():
+    for line in Path("/proc/meminfo").read_text(encoding='utf-8').splitlines():
         key, _, rest = line.partition(":")
         parts = rest.split()
         if parts and parts[0].isdigit():
@@ -71,7 +71,7 @@ def meminfo() -> dict[str, int]:
 def proc_status(pid: int) -> dict[str, int]:
     """`VmRSS`/`VmHWM` in MB for a pid, or `{}` when it is gone."""
     try:
-        text = Path(f"/proc/{pid}/status").read_text()
+        text = Path(f"/proc/{pid}/status").read_text(encoding='utf-8')
     except OSError:
         return {}
     out: dict[str, int] = {}
@@ -86,7 +86,7 @@ def proc_status(pid: int) -> dict[str, int]:
 
 def children(pid: int) -> list[int]:
     try:
-        raw = Path(f"/proc/{pid}/task/{pid}/children").read_text().split()
+        raw = Path(f"/proc/{pid}/task/{pid}/children").read_text(encoding='utf-8').split()
     except OSError:
         return []
     return [int(value) for value in raw if value.isdigit()]
@@ -148,7 +148,7 @@ async def wait_until_ready(provider, *, timeout_s: float, pid: int | None = None
 
 def load_rows(split: str, limit: int | None) -> list[dict[str, Any]]:
     dataset, _ = dataset_paths.paths(dataset_paths.DEFAULT_DATASET)
-    rows = [json.loads(line) for line in dataset.read_text().splitlines() if line.strip()]
+    rows = [json.loads(line) for line in dataset.read_text(encoding='utf-8').splitlines() if line.strip()]
     rows = [row for row in rows if row["split"] == split]
     return rows[:limit] if limit else rows
 
@@ -312,7 +312,7 @@ async def measure_with_gpt2(provider, requests, *, model_id: str, new_tokens: in
 
 # --------------------------------------------------------------------------- main
 async def run(args) -> dict[str, Any]:
-    config = json.loads(args.config.read_text())
+    config = json.loads(args.config.read_text(encoding='utf-8'))
     url = args.base_url or service_url(config)
     provider = make_provider(config, url)
     document: dict[str, Any] = {
@@ -436,7 +436,7 @@ def print_report(document: dict[str, Any]) -> None:
 
 def dry_run(args) -> int:
     """What would be measured, and this host's arithmetic against it — touching nothing."""
-    config = json.loads(args.config.read_text())
+    config = json.loads(args.config.read_text(encoding='utf-8'))
     service = config.get("service", {})
     # The Hub file is bf16 and the CPU path loads fp32, so resident weights are about twice the
     # download — the same doubling `services/laya/start.sh` preflights against.

@@ -30,7 +30,7 @@ EXPECTED_EVENTS = {
 
 def source() -> str:
     assert SOURCE.exists(), f"{SOURCE} is missing: the deep-link machine is not in the tree"
-    return SOURCE.read_text()
+    return SOURCE.read_text(encoding='utf-8')
 
 
 def declared_states(text: str) -> set[str]:

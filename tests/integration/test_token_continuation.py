@@ -85,7 +85,7 @@ def _rewrite_document(app, reality_id: str, mutate) -> None:
     is the only honest way to: it is what a different process would have written.
     """
     path: Path = app.state.store.root / "realities" / f"{reality_id}.json"
-    payload = json.loads(path.read_text())
+    payload = json.loads(path.read_text(encoding='utf-8'))
     mutate(payload)
     path.write_text(json.dumps(payload, sort_keys=True, indent=2))
 

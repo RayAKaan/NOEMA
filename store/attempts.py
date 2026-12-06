@@ -536,7 +536,7 @@ class AttemptStore:
             if path.stem in indexed:
                 continue
             try:
-                payload = json.loads(path.read_text())
+                payload = json.loads(path.read_text(encoding='utf-8'))
             except (json.JSONDecodeError, OSError):
                 continue
             if payload.get("conversation_id") != record.conversation_id:

@@ -119,6 +119,6 @@ def test_every_stored_result_still_validates():
     """The files that are already committed are evidence; the schema must fit them, not vice versa."""
     results = sorted((ROOT / "experiments" / "laya" / "results").glob("eval_*.json"))
     assert results, "no stored results to check"
-    problems = {path.name: result_schema.validate(json.loads(path.read_text()))
+    problems = {path.name: result_schema.validate(json.loads(path.read_text(encoding='utf-8')))
                 for path in results}
     assert {name: found for name, found in problems.items() if found} == {}

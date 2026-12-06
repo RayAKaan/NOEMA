@@ -160,7 +160,7 @@ def test_css_tokens_agree_with_the_documented_python_module() -> None:
 
     from web.design_tokens import DESIGN_TOKENS
 
-    css = (WEB / "src" / "styles" / "tokens.css").read_text()
+    css = (WEB / "src" / "styles" / "tokens.css").read_text(encoding='utf-8')
     live = {
         name: value.lower().replace(" ", "")
         for name, value in re.findall(r"(--[a-z-]+):\s*(#[0-9a-fA-F]{6}|rgba?\([^)]+\))", css)

@@ -326,7 +326,7 @@ def test_the_frozen_comparator_still_exists_and_still_differs():
 def rows():
     if not DATASET.exists():
         pytest.skip("independent dataset missing")
-    return [json.loads(line) for line in DATASET.read_text().splitlines() if line.strip()]
+    return [json.loads(line) for line in DATASET.read_text(encoding='utf-8').splitlines() if line.strip()]
 
 
 def test_the_independent_dataset_is_family_safe(rows):
@@ -351,8 +351,8 @@ def test_every_label_appears_in_every_split(rows):
 
 def test_the_dataset_manifest_matches_the_file_bytes(rows):
     manifest_path = DATASET.with_suffix(".json").parent.parent / "manifests" / "interaction_intent_independent.json"
-    manifest = json.loads(manifest_path.read_text())
-    body = DATASET.read_text()
+    manifest = json.loads(manifest_path.read_text(encoding='utf-8'))
+    body = DATASET.read_text(encoding='utf-8')
     assert manifest["digest"] == "sha256:" + hashlib.sha256(body.encode()).hexdigest()
     assert manifest["examples"] == len(rows)
     assert sum(manifest["splits"].values()) == len(rows)

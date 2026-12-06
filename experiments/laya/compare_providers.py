@@ -122,13 +122,13 @@ def main(argv: Sequence[str] | None = None) -> int:
     parser.add_argument("--no-write", action="store_true")
     args = parser.parse_args(argv)
 
-    manifest = json.loads(MANIFEST.read_text()) if MANIFEST.exists() else {}
+    manifest = json.loads(MANIFEST.read_text(encoding='utf-8')) if MANIFEST.exists() else {}
     print(f"dataset    {manifest.get('version')}  {manifest.get('examples')} examples  "
           f"{manifest.get('digest')}")
     print(f"taxonomy   {taxonomy_digest()}")
     print(f"split      {args.split}\n")
 
-    laya_config = json.loads(args.laya_config.read_text()) if args.laya_config else None
+    laya_config = json.loads(args.laya_config.read_text(encoding='utf-8')) if args.laya_config else None
     runs: list[dict[str, Any]] = []
     policy = PolicyConfig()
 

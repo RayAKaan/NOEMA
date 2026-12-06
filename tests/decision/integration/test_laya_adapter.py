@@ -295,7 +295,7 @@ def test_in_shadow_mode_the_same_answer_is_recorded_but_not_actionable(tmp_path)
         orchestrator.decide(build_request(user_request="compare the last two branches")))
     assert outcome.result.decision.label == "compare_realities"
     assert outcome.actionable is False
-    record = json.loads((tmp_path / "records.jsonl").read_text())
+    record = json.loads((tmp_path / "records.jsonl").read_text(encoding='utf-8'))
     assert record["execution_mode"] == "shadow"
     assert record["answer"]["label"] == "compare_realities"
     assert record["provider"]["name"] == "laya"

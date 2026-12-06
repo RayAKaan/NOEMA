@@ -77,7 +77,7 @@ def main() -> int:
             continue
         if path.name == "hf_hooks.py":
             continue
-        tree = ast.parse(path.read_text())
+        tree = ast.parse(path.read_text(encoding='utf-8'))
         for node in ast.walk(tree):
             if isinstance(node, ast.Import):
                 for alias in node.names:
@@ -93,7 +93,7 @@ def main() -> int:
     # The reference adapter is allowed torch, but core must never import it.
     core_imports_adapter = []
     for path in (ROOT / "core").rglob("*.py"):
-        tree = ast.parse(path.read_text())
+        tree = ast.parse(path.read_text(encoding='utf-8'))
         for node in ast.walk(tree):
             names: list[str] = []
             if isinstance(node, ast.Import):
@@ -275,11 +275,11 @@ def main() -> int:
         check(f"doc exists: {doc}", f"{path.stat().st_size if path.exists() else 0} bytes",
               path.exists() and path.stat().st_size > 500)
 
-    adrs = len(re.findall(r"^## ADR-", (ROOT / "docs/DECISIONS.md").read_text(), re.M))
+    adrs = len(re.findall(r"^## ADR-", (ROOT / "docs/DECISIONS.md").read_text(encoding='utf-8'), re.M))
     check("ADR count", f"{adrs} ADRs", adrs >= 23)
 
     # ---------------------------------------------------------------- 9. status honesty
-    status = (ROOT / "PHASE_0_75_STATUS.md").read_text()
+    status = (ROOT / "PHASE_0_75_STATUS.md").read_text(encoding='utf-8')
     check("status flags WebSocket as unimplemented",
           "Not started — REST only" in status or "Not started" in status,
           "Not started" in status)

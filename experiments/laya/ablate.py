@@ -54,7 +54,7 @@ CONFIGS: dict[str, tuple[str, Any]] = {
 
 
 def load_rows() -> dict[str, dict[str, Any]]:
-    rows = [json.loads(line) for line in DATASET.read_text().splitlines() if line.strip()]
+    rows = [json.loads(line) for line in DATASET.read_text(encoding='utf-8').splitlines() if line.strip()]
     return {row["example_id"]: row for row in rows}
 
 
@@ -153,7 +153,7 @@ async def main_async(print_only: bool) -> int:
                   f"unseen={numbers['slices']['unseen_vocabulary']['accuracy']} "
                   f"FP={numbers['slices']['false_positives_total']}")
 
-    manifest = json.loads(MANIFEST.read_text())
+    manifest = json.loads(MANIFEST.read_text(encoding='utf-8'))
     document = {
         "generated_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
         "dataset": {"version": manifest.get("version"), "digest": manifest.get("digest")},

@@ -66,7 +66,7 @@ class FileArtifactBackend:
         self._index_path = self.root / "backend-index.json"
         self._index: dict[str, str] = {}
         if self._index_path.exists():
-            self._index = json.loads(self._index_path.read_text())
+            self._index = json.loads(self._index_path.read_text(encoding='utf-8'))
 
     def _flush(self) -> None:
         fd, tmp = tempfile.mkstemp(dir=str(self.root), suffix=".tmp")
@@ -136,7 +136,7 @@ class CheckpointStore:
     def _load_index(self) -> None:
         if not self._index_path.exists():
             return
-        raw = json.loads(self._index_path.read_text())
+        raw = json.loads(self._index_path.read_text(encoding='utf-8'))
         for payload in raw.get("checkpoints", []):
             meta = _meta_from_dict(payload)
             self._meta[meta.checkpoint_id] = meta

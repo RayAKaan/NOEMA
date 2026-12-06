@@ -122,7 +122,7 @@ def newest_result(provider: str, split: str, version: str,
     best: tuple[str, Path] | None = None
     for path in sorted(RESULTS.glob(f"eval_{provider}_{split}_*.json")):
         try:
-            document = json.loads(path.read_text())
+            document = json.loads(path.read_text(encoding='utf-8'))
         except json.JSONDecodeError:
             continue
         capabilities = document.get("capabilities") or {}
@@ -140,7 +140,7 @@ def build(dataset_name: str = "interaction_intent") -> dict[str, Any]:
     profile = PROFILES[dataset_name]
     dataset_file, dataset_manifest = dataset_paths.paths(dataset_name)
     analyser.DATASET = dataset_file
-    dataset = json.loads(dataset_manifest.read_text())
+    dataset = json.loads(dataset_manifest.read_text(encoding='utf-8'))
     rows = analyser.load_rows()
     document: dict[str, Any] = {
         "schema": "noema-baseline-manifest/1",
@@ -192,7 +192,7 @@ def verify(dataset_name: str = "interaction_intent") -> int:
     if not target.exists():
         print("no manifest: run --write first", file=sys.stderr)
         return 1
-    recorded = json.loads(target.read_text())
+    recorded = json.loads(target.read_text(encoding='utf-8'))
     current = build(dataset_name)
     problems: list[str] = []
 

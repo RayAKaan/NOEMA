@@ -67,7 +67,7 @@ def load(split: str) -> list[dict[str, Any]]:
             f"refusing to inspect the {split!r} split: Phase 1.4 locked it. "
             f"Development inspects {', '.join(DEV_SPLITS)} only; the test split is read once, "
             f"by experiments/laya/evaluation.py, after the ruleset is frozen.")
-    rows = [json.loads(line) for line in DATASET.read_text().splitlines() if line.strip()]
+    rows = [json.loads(line) for line in DATASET.read_text(encoding='utf-8').splitlines() if line.strip()]
     return [row for row in rows if row["split"] == split]
 
 

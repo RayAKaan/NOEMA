@@ -110,7 +110,7 @@ def check(only: tuple[str, ...] = TOOLS) -> int:
     if not BASELINE.exists():
         print(f"missing {BASELINE.relative_to(ROOT)}; run `python tools/quality_baseline.py record`")
         return 1
-    expected = json.loads(BASELINE.read_text())
+    expected = json.loads(BASELINE.read_text(encoding='utf-8'))
     current = snapshot()
     failures = 0
     for tool in only:

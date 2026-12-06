@@ -164,8 +164,8 @@ class RowResult:
 def load_dataset(split: str | None) -> tuple[list[dict[str, Any]], dict[str, Any]]:
     if not DATASET.exists():
         raise SystemExit("dataset missing; run experiments/laya/build_dataset.py first")
-    rows = [json.loads(line) for line in DATASET.read_text().splitlines() if line.strip()]
-    manifest = json.loads(MANIFEST.read_text()) if MANIFEST.exists() else {}
+    rows = [json.loads(line) for line in DATASET.read_text(encoding='utf-8').splitlines() if line.strip()]
+    manifest = json.loads(MANIFEST.read_text(encoding='utf-8')) if MANIFEST.exists() else {}
     if split and split != "all":
         rows = [row for row in rows if row["split"] == split]
     return rows, manifest
@@ -425,7 +425,7 @@ def main(argv: Sequence[str] | None = None) -> int:
     global DATASET, MANIFEST
     DATASET, MANIFEST = dataset_paths.paths(args.dataset)
 
-    config = json.loads(args.config.read_text()) if args.config else None
+    config = json.loads(args.config.read_text(encoding='utf-8')) if args.config else None
     if args.provider in ("laya", "hybrid") and config is None:
         raise SystemExit(f"--provider {args.provider} needs --config with the base_url, the "
                          "checkpoint pin and (for hybrid) both arms")

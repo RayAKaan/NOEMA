@@ -257,7 +257,7 @@ def main(argv: Sequence[str] | None = None) -> int:
                         help="answer with the dataset's own label (rehearsal only)")
     args = parser.parse_args(argv)
 
-    rows = [json.loads(line) for line in args.oracle.read_text().splitlines() if line.strip()] \
+    rows = [json.loads(line) for line in args.oracle.read_text(encoding='utf-8').splitlines() if line.strip()] \
         if args.oracle else None
     app = build_app(alias=args.alias, revision=None if args.mode == "empty" else args.revision,
                     mode=args.mode, delay_ms=args.delay_ms, api_key=args.api_key,

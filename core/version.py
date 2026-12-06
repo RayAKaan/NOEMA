@@ -16,7 +16,7 @@ ROOT = pathlib.Path(__file__).resolve().parents[1]
 @functools.lru_cache(maxsize=1)
 def version() -> str:
     pyproject = ROOT / "pyproject.toml"
-    for line in pyproject.read_text().splitlines():
+    for line in pyproject.read_text(encoding='utf-8').splitlines():
         if line.startswith("version ="):
             return line.split("=", 1)[1].strip().strip('"')
     raise RuntimeError("pyproject.toml declares no version")  # pragma: no cover

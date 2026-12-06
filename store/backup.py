@@ -113,7 +113,7 @@ def read_manifest(directory: str | Path) -> dict[str, Any]:
     path = Path(directory) / MANIFEST_NAME
     if not path.exists():
         raise BackupError(f"{directory} is not a NOEMA backup: no {MANIFEST_NAME}")
-    return json.loads(path.read_text())
+    return json.loads(path.read_text(encoding='utf-8'))
 
 
 def verify(directory: str | Path) -> dict[str, Any]:

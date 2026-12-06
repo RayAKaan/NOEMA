@@ -66,7 +66,7 @@ HEADROOM_MIN_MB = 300
 def read_meminfo(path: Path | str = "/proc/meminfo") -> dict[str, int]:
     """`/proc/meminfo` in MB, keys lowercased with `_kb` stripped."""
     values: dict[str, int] = {}
-    for line in Path(path).read_text().splitlines():
+    for line in Path(path).read_text(encoding='utf-8').splitlines():
         key, _, rest = line.partition(":")
         parts = rest.split()
         if parts and parts[0].isdigit():
@@ -83,7 +83,7 @@ def read_cgroup(roots: Sequence[Path | str] = ("/sys/fs/cgroup",)) -> dict[str, 
     """
     out: dict[str, Any] = {"version": None, "limit_mb": None, "used_mb": None, "swap_limit_mb": None}
     try:
-        memberships = Path("/proc/self/cgroup").read_text().splitlines()
+        memberships = Path("/proc/self/cgroup").read_text(encoding='utf-8').splitlines()
     except OSError:
         memberships = []
 
@@ -113,7 +113,7 @@ def read_cgroup(roots: Sequence[Path | str] = ("/sys/fs/cgroup",)) -> dict[str, 
 
 def _as_mb(path: Path) -> int | None:
     try:
-        raw = path.read_text().strip()
+        raw = path.read_text(encoding='utf-8').strip()
     except OSError:
         return None
     if raw in ("max", ""):
@@ -130,7 +130,7 @@ def _as_mb(path: Path) -> int | None:
 
 def cpu_flags() -> set[str]:
     try:
-        for line in Path("/proc/cpuinfo").read_text().splitlines():
+        for line in Path("/proc/cpuinfo").read_text(encoding='utf-8').splitlines():
             if line.startswith("flags"):
                 return set(line.split(":", 1)[1].split())
     except OSError:
@@ -140,7 +140,7 @@ def cpu_flags() -> set[str]:
 
 def cpu_model() -> str:
     try:
-        for line in Path("/proc/cpuinfo").read_text().splitlines():
+        for line in Path("/proc/cpuinfo").read_text(encoding='utf-8').splitlines():
             if line.startswith("model name"):
                 return line.split(":", 1)[1].strip()
     except OSError:
@@ -232,7 +232,7 @@ class Candidate:
 def load_candidate(alias: str) -> dict[str, Any]:
     name = alias.replace("-", "_")
     path = CONFIGS / f"laya_{name}.json"
-    document = json.loads(path.read_text())
+    document = json.loads(path.read_text(encoding='utf-8'))
     service = document["service"]
     return {
         "alias": alias,
@@ -310,7 +310,7 @@ def host_profile(*, reserve_mb: int = 0) -> dict[str, Any]:
         "modules_present": {name: module_present(name) for name in
                             ("laya", "torch", "transformers", "huggingface_hub")},
         "checkpoints": {"cached": cached_checkpoints({alias: (
-                             json.loads((CONFIGS / f"laya_{alias.replace('-', '_')}.json").read_text())
+                             json.loads((CONFIGS / f"laya_{alias.replace('-', '_')}.json").read_text(encoding='utf-8'))
                              ["service"]["served_from"]["subfolder"]) for alias in CANDIDATES})},
         "reserve_mb": reserve_mb,
     }

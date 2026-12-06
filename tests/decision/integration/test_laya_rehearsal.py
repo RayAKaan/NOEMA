@@ -43,7 +43,7 @@ def config(name: str, url: str) -> dict:
     The hybrid keeps its own `secondary` block, so the port has to move there too — a mismatch that
     would otherwise surface as "secondary unreachable" while a service is plainly running.
     """
-    document = json.loads((CONFIGS / name).read_text())
+    document = json.loads((CONFIGS / name).read_text(encoding='utf-8'))
     document["base_url"] = url
     if isinstance(document.get("secondary"), dict):
         document["secondary"]["base_url"] = url
