@@ -203,6 +203,8 @@ class Comparison:
     b_text: str = ""
 
     def as_dict(self) -> dict[str, Any]:
+        config_classes = {"identity", "sampling", "intervention"}
+        config_deltas = [d for d in self.deltas if d.get("class") in config_classes]
         return {
             "a": {"reality_id": self.a_id, "text": self.a_text},
             "b": {"reality_id": self.b_id, "text": self.b_text},
@@ -211,6 +213,8 @@ class Comparison:
             "tokens": self.tokens.as_dict(),
             "text": self.text.as_dict(),
             "deltas": self.deltas,
+            "differing_fields": [str(d.get("field")) for d in config_deltas],
+            "same_config": len(config_deltas) == 0,
             "explanation": self.explanation,
         }
 
