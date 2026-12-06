@@ -72,7 +72,10 @@ def mypy_findings() -> collections.Counter[tuple[str, str]]:
     for line in _run(["mypy"]).splitlines():
         match = MYPY_LINE.match(line)
         if match:
-            counter[(match.group("path"), match.group("code") or "no-code")] += 1
+            # mypy prints native separators ("store\\documents.py" on Windows); the recorded
+            # baseline uses POSIX ones. Normalise so a platform is not reported as a regression.
+            path = pathlib.Path(match.group("path")).as_posix()
+            counter[(path, match.group("code") or "no-code")] += 1
     return counter
 
 
