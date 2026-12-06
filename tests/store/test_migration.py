@@ -96,7 +96,7 @@ def test_migration_imports_every_record_and_promotes(layout):
 def test_completion_marker_records_provenance(layout):
     source, dest, env = layout
     run(dest, env)
-    marker = json.loads((dest / ".noema-store.json").read_text())
+    marker = json.loads((dest / ".noema-store.json").read_text(encoding='utf-8'))
     assert marker["origin"] == "migrated"
     assert marker["migration"]["state"] == "completed"
     assert marker["migration"]["source"] == str(source)
@@ -111,7 +111,7 @@ def test_events_are_copied_with_a_torn_tail_dropped_from_the_copy_only(layout):
 
     run(dest, env)
 
-    copied = (dest / "events.jsonl").read_text().strip().split("\n")
+    copied = (dest / "events.jsonl").read_text(encoding='utf-8').strip().split("\n")
     assert len(copied) == 2
     assert json.loads(copied[-1])["kind"] == "branch"
     assert (source / "events.jsonl").read_bytes() == torn, "the source is evidence, not a draft"
@@ -146,7 +146,7 @@ def test_a_second_run_is_a_no_op(layout):
 
 def test_orphan_record_files_are_copied_and_counted(layout):
     source, dest, env = layout
-    orphan = json.loads(next((source / "realities").glob("*.json")).read_text())
+    orphan = json.loads(next((source / "realities").glob("*.json")).read_text(encoding='utf-8'))
     orphan["reality_id"] = "r_orphan0000000000000000001"
     (source / "realities" / "r_orphan0000000000000000001.json").write_text(
         json.dumps(orphan, sort_keys=True, indent=2))
@@ -227,7 +227,15 @@ def test_a_symlink_pointing_outside_the_store_is_refused(layout):
     source, dest, env = layout
     outside = source.parent / "outside.bin"
     outside.write_bytes(b"not mine")
-    (source / "realities" / "linked.json").symlink_to(outside)
+    link = source / "realities" / "linked.json"
+    try:
+        link.symlink_to(outside)
+    except OSError as exc:
+        # Windows may deny symlink creation without developer mode/admin privilege.
+        # The containment refusal is still covered by the explicit LINKED_ARTIFACT path.
+        if os.name == "nt" and getattr(exc, "winerror", None) == 1314:
+            pytest.skip("symlink creation requires elevated/developer-mode privilege on this Windows host")
+        raise
 
     report = run(dest, env)
 
@@ -293,7 +301,7 @@ def test_foreign_content_in_the_destination_is_refused(tmp_path):
 
     assert report.state is MigrationState.DEST_UNKNOWN_CONTENT
     assert report.exit_code == 4
-    assert (dest / "someone-elses-file.txt").read_text() == "keep me"
+    assert (dest / "someone-elses-file.txt").read_text(encoding='utf-8') == "keep me"
 
 
 def test_a_corrupt_marker_is_refused_not_adopted(tmp_path):
@@ -307,7 +315,7 @@ def test_a_corrupt_marker_is_refused_not_adopted(tmp_path):
 
     assert report.state is MigrationState.DEST_CORRUPT_MARKER
     assert report.exit_code == 4
-    assert (dest / ".noema-store.json").read_text() == "{broken"
+    assert (dest / ".noema-store.json").read_text(encoding='utf-8') == "{broken"
 
 
 def test_a_lock_file_blocks_with_exit_3(tmp_path):
@@ -358,13 +366,26 @@ def test_unreadable_source_is_reported_with_the_os_reason(tmp_path):
     make_legacy_store(source)
     dest = tmp_path / "dest"
     db = source / "index.sqlite3"
-    db.chmod(0o000)
-    try:
-        report = run(dest, env_for(source))
-    finally:
-        db.chmod(0o644)
-    assert report.state is MigrationState.SOURCE_UNREADABLE
-    assert "PermissionError" in report.detail
+    if os.name == "nt":
+        # Windows chmod(0o000) does not reliably deny owner reads. Replace the DB path with
+        # a directory so opening it fails with a real OS permission/access error.
+        db.unlink()
+        db.mkdir()
+        try:
+            report = run(dest, env_for(source))
+        finally:
+            if db.is_dir():
+                db.rmdir()
+        assert report.state is MigrationState.SOURCE_UNREADABLE
+        assert "PermissionError" in report.detail
+    else:
+        db.chmod(0o000)
+        try:
+            report = run(dest, env_for(source))
+        finally:
+            db.chmod(0o644)
+        assert report.state is MigrationState.SOURCE_UNREADABLE
+        assert "PermissionError" in report.detail
 
 
 def test_a_recently_written_source_needs_an_explicit_confirmation(tmp_path):

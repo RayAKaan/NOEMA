@@ -398,5 +398,8 @@ def _rehydrated(reality, engine: Engine):
 
     with tempfile.TemporaryDirectory() as tmp:
         store = RealityStore(tmp)
-        store.put(reality)
-        return store.get(reality.reality_id)
+        try:
+            store.put(reality)
+            return store.get(reality.reality_id)
+        finally:
+            store.close()

@@ -21,18 +21,21 @@ from tests.store.test_migration import make_legacy_store
 
 
 def dest(tmp_path: Path) -> Path:
-    """The default store location when HOME is the temporary directory (§12.1, Linux)."""
-    return tmp_path / ".local" / "share" / "noema"
+    """Resolved default store location for this platform under the redirected test env."""
+    from store.locations import resolve_store_dir
+    return resolve_store_dir(env=env(tmp_path)).path
 
 
 def env(tmp_path: Path, **overrides: str) -> dict[str, str]:
-    """A clean environment: HOME redirected, no store override, quiet window disabled.
+    """A clean environment: HOME/APPDATA redirected, no store override, quiet window disabled.
 
-    `NOEMA_STORE_DIR` is deliberately *absent* — its presence disables migration by design
-    (§11.10 `NOT_REQUIRED_ENV`), which would make every migration test below vacuous.
+    `NOEMA_STORE_DIR` is deliberately *absent* - its presence disables migration by design
+    (A11.10 `NOT_REQUIRED_ENV`), which would make every migration test below vacuous.
     """
     base = {**os.environ,
             "HOME": str(tmp_path),
+            "LOCALAPPDATA": str(tmp_path / "AppData" / "Local"),
+            "APPDATA": str(tmp_path / "AppData" / "Roaming"),
             "NOEMA_LEGACY_STORE_DIR": str(tmp_path / "legacy"),
             "NOEMA_MIGRATION_QUIET_SECONDS": "0"}
     for name in ("NOEMA_STORE_DIR", "NOEMA_START_DEGRADED", "NOEMA_MIGRATION_SKIP",
@@ -92,7 +95,7 @@ def test_foreign_content_creates_nothing(tmp_path):
     decision = resolve_startup(env=env(tmp_path), now=1_700_000_000.0)
 
     assert decision.exit_code == 4
-    assert (target / "keep.txt").read_text() == "mine"
+    assert (target / "keep.txt").read_text(encoding='utf-8') == "mine"
     assert not (target / ".noema-store.json").exists()
 
 

@@ -549,7 +549,7 @@ def run_migration(*, destination: str | Path, env: Mapping[str, str] | None = No
         return _perform(report, source=source, dest=dest, staging=staging, strict=strict,
                         copy_hook=copy_hook)
     finally:
-        _release_lock(lock_path_for(dest))
+        _release_lock(lock_path_for(dest), lock)
 
 
 def _acquire_lock(path: Path) -> int | None:
@@ -557,13 +557,40 @@ def _acquire_lock(path: Path) -> int | None:
         fd = os.open(str(path), os.O_CREAT | os.O_EXCL | os.O_WRONLY, 0o644)
     except FileExistsError:
         return None
-    os.write(fd, f"{os.getpid()}\n".encode())
+    try:
+        os.write(fd, f"{os.getpid()}\n".encode())
+    except OSError:
+        try:
+            os.close(fd)
+        except OSError:
+            pass
+        try:
+            os.unlink(path)
+        except FileNotFoundError:
+            pass
+        raise
     return fd
 
 
-def _release_lock(path: Path) -> None:
+def _release_lock(path: Path, fd: int | None = None) -> None:
+    if fd is not None:
+        try:
+            os.close(fd)
+        except OSError:
+            pass
+    # Only remove a lock file we own (best-effort). Avoid deleting a lock acquired by
+    # another process after we closed our descriptor.
     try:
-        os.unlink(path)
+        if path.exists():
+            try:
+                content = path.read_text(encoding='utf-8').strip()
+            except OSError:
+                content = ''
+            if content == str(os.getpid()):
+                os.unlink(path)
+            elif content == '' and fd is not None:
+                # legacy/empty case: only remove when we held the fd
+                os.unlink(path)
     except FileNotFoundError:
         pass
 
@@ -746,7 +773,7 @@ def _validate(staging: Path, report: MigrationReport, *,
                             f"the index holds {staged_count} rows, the source had {expected_count}")
         try:
             for path in _sample_records(staging):
-                payload = json.loads(path.read_text())
+                payload = json.loads(path.read_text(encoding='utf-8'))
                 # `check_all` raises on a violation and returns the names that ran; a record
                 # that cannot satisfy its own invariants is not importable.
                 check_all(store.get(payload["reality_id"]))
@@ -766,7 +793,7 @@ def _validate(staging: Path, report: MigrationReport, *,
     checkpoint_index = staging / "checkpoints" / "checkpoints.json"
     if checkpoint_index.exists():
         try:
-            payload = json.loads(checkpoint_index.read_text())
+            payload = json.loads(checkpoint_index.read_text(encoding='utf-8'))
             if not isinstance(payload.get("checkpoints"), list):
                 return _failure(report, "CHECKPOINT_INDEX", "checkpoints.json has no list")
             missing = _missing_artifacts(staging, payload)
@@ -804,7 +831,7 @@ def _missing_artifacts(staging: Path, payload: Mapping[str, Any]) -> list[str]:
     mapping: dict[str, str] = {}
     if backend_index.exists():
         try:
-            mapping = json.loads(backend_index.read_text())
+            mapping = json.loads(backend_index.read_text(encoding='utf-8'))
         except json.JSONDecodeError:
             mapping = {}
     for entry in payload.get("checkpoints", []):
