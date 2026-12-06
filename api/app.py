@@ -28,13 +28,10 @@ from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field
 
 from adapters.fakemodel import FakeModel
-from core.selection import classify_reality
-from core import document as doc_model
-from store.documents import DocumentReadOnly, DocumentStore
 from api import services as api_services
-from api.errors import ConversationNotFound, StoreNotReady, payload_for, status_for
+from api.errors import StoreNotReady, payload_for, status_for
+from core import document as doc_model
 from core.checkpoint.store import CheckpointStore
-from core.retry import retry as retry_attempt
 from core.compiler.plan import PlanKind
 from core.compiler.plan import plan as compile_plan
 from core.decision import (
@@ -45,15 +42,21 @@ from core.decision import (
     load_provider,
 )
 from core.decision.records import DecisionRecordStore
+from core.decision.shadow import ModePolicy, ShadowLog
 from core.engine import BranchRequest, Engine
 from core.errors import CapabilityUnsupported, NoemaError
+from core.fanout import execute_fanout, plan_fanout
 from core.reality.graph import RealityGraph
 from core.reality.invariants import check_all
 from core.reality.model import RelationType, RuntimeIdentity
+from core.retry import retry as retry_attempt
 from core.runtime.transparency import runtime_document, verify_reuse
 from core.schema.intervention import Config, InterventionSpec
+from core.selection import classify_reality
+from core.streaming import DuplicateRun, RunRegistry, sse_stream
 from store.attempts import AttemptStore
 from store.conversations import ConversationStore
+from store.documents import DocumentReadOnly, DocumentStore
 from store.reality_store import RealityStore
 from store.startup import apply_decision, resolve_startup
 
@@ -545,7 +548,7 @@ def create_app(store_dir: str | None = None) -> FastAPI:
         return api_services.shadow_payload(app.state.shadow)
 
     @app.post("/api/fanout/plan", response_model=None)
-    def fanout_plan_route(body: "FanoutBody") -> dict[str, Any]:
+    def fanout_plan_route(body: FanoutBody) -> dict[str, Any]:
         """Price a fan-out before anything is generated (roadmap: cost discipline)."""
         parent = _resolve_parent(body.parent_reality_id)
         try:
@@ -556,7 +559,7 @@ def create_app(store_dir: str | None = None) -> FastAPI:
             raise _http(exc) from exc
 
     @app.post("/api/fanout", response_model=None)
-    def fanout_route(body: "FanoutBody") -> dict[str, Any]:
+    def fanout_route(body: FanoutBody) -> dict[str, Any]:
         """Generate N real alternatives from one Reality (Phase 1.10).
 
         Each child continues from the parent's exact stored token sequence, so a fan-out never
@@ -593,7 +596,7 @@ def create_app(store_dir: str | None = None) -> FastAPI:
         return payload
 
     @app.post("/api/branch/stream", response_model=None)
-    def branch_stream(body: "BranchRequestBody") -> Any:
+    def branch_stream(body: BranchRequestBody) -> Any:
         """SSE over the same branch semantics (Phase 1.9).
 
         The engine does not stream tokens: it returns a finished Reality. This route therefore
@@ -812,9 +815,9 @@ def create_app(store_dir: str | None = None) -> FastAPI:
                 document = doc_model.remove_segment(
                     document, str(body.get("segment_id") or ""), now=now)
             elif op == "rename":
-                document = doc_model._copy(document)  # noqa: SLF001 - same module family
+                document = doc_model._copy(document)
                 document["title"] = str(body.get("title") or document.get("title") or "Untitled")
-                document = doc_model._commit(document, op="rename", now=now)  # noqa: SLF001
+                document = doc_model._commit(document, op="rename", now=now)
             else:
                 raise HTTPException(400, detail=f"unknown op {op!r}")
         except doc_model.DocumentError as error:
