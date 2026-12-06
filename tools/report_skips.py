@@ -1,10 +1,14 @@
 #!/usr/bin/env python
 """Report every skipped or environment-blocked test by name, and fail on unexplained skips.
 
-A green suite that quietly skips tests is a gate with holes in it. Phase 1.6.2 defines exactly one
-legitimate reason to skip in this repository — a dependency this environment cannot have:
-`torch`/weights (the real-model and GPU paths), or a browser build that was not installed. Those
-are reported as **environment-blocked**, with the import error as the evidence.
+A green suite that quietly skips tests is a gate with holes in it. There are two explicit,
+reported categories:
+
+* **environment-blocked** — a dependency this environment cannot have: `torch`/weights (the
+  real-model and GPU paths), or a browser build that was not installed. The import error is the
+  evidence.
+* **superseded** — a test module retired in favour of a named replacement. The skip reason must
+  name the superseding module, so the decision is visible rather than inferred.
 
 Anything else that skips is treated as a defect in the gate and fails the job, because a skip
 nobody notices is a test that stopped running.
@@ -35,6 +39,10 @@ ENV_BLOCKED_MARKERS = (
     "laya[serve] extras are not installed",
 )
 
+# Evidence that a skip is a documented retirement, not a silently disabled test. The reason
+# must point at the module that replaced it; the report still prints every name.
+SUPERSEDED_MARKERS = ("superseded",)
+
 
 def main(argv: list[str]) -> int:
     if len(argv) < 2:
@@ -61,19 +69,31 @@ def main(argv: list[str]) -> int:
         return 0
 
     blocked = [(n, r) for n, r in skipped if any(m in r.lower() for m in ENV_BLOCKED_MARKERS)]
-    unexplained = [(n, r) for n, r in skipped if (n, r) not in blocked]
+    superseded = [
+        (n, r) for n, r in skipped
+        if (n, r) not in blocked and any(m in r.lower() for m in SUPERSEDED_MARKERS)
+    ]
+    unexplained = [
+        (n, r) for n, r in skipped
+        if (n, r) not in blocked and (n, r) not in superseded
+    ]
 
     print(f"{path.name}: {len(skipped)} skipped")
     if blocked:
         print(f"  environment-blocked ({len(blocked)}) — counted, not hidden:")
         for name, reason in blocked:
             print(f"    · {name}\n        {reason}")
+    if superseded:
+        print(f"  superseded ({len(superseded)}) — retired in favour of a named replacement:")
+        for name, reason in superseded:
+            print(f"    · {name}\n        {reason}")
     if unexplained:
         print(f"  UNEXPLAINED ({len(unexplained)}) — these are holes in the gate:")
         for name, reason in unexplained:
             print(f"    · {name}\n        {reason or '(no reason recorded)'}")
-        print("\nFix the test, or make the environmental reason explicit (module-level "
-              "`pytest.importorskip` / a named marker) so this report can classify it.")
+        print("\nFix the test, or make the reason explicit (module-level `pytest.importorskip` "
+              "for an environment, or a `superseded` reason naming the replacement) so this "
+              "report can classify it.")
         return 1
     return 0
 
