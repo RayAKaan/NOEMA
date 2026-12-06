@@ -15,6 +15,7 @@ Set NOEMA_CHROMIUM_EXECUTABLE to an installed chrome.exe when the bundled revisi
 """
 from __future__ import annotations
 
+import json
 import os
 import socket
 import subprocess
@@ -112,17 +113,71 @@ def page(browser: Any, servers: dict[str, Any]) -> Iterator[Any]:
 
 def generate(page: Any, prompt: str) -> None:
     before = page.locator(".ms-seg").count()
-    page.fill("#compose-input", prompt)
-    page.wait_for_function(
-        "() => { const b = document.querySelector('button.primary'); return b && !b.disabled; }",
-        timeout=5000)
-    page.click("button.primary")
-    deadline = time.time() + 45
-    while time.time() < deadline:
-        if page.locator(".ms-seg").count() > before:
-            return
-        time.sleep(0.2)
-    raise AssertionError("generation did not append a manuscript segment within 45s")
+    seen: dict[str, list[Any]] = {
+        "console": [], "errors": [], "failed": [], "branch": [], "documents": []}
+
+    def on_console(message: Any) -> None:
+        if message.type in ("error", "warning"):
+            seen["console"].append(f"{message.type}: {message.text}")
+
+    def on_error(exc: Any) -> None:
+        seen["errors"].append(str(exc))
+
+    def on_failed(request: Any) -> None:
+        seen["failed"].append(f"{request.method} {request.url}: {request.failure}")
+
+    def on_response(response: Any) -> None:
+        if "/api/branch" in response.url:
+            seen["branch"].append(
+                {"method": response.request.method, "status": response.status})
+        elif "/api/documents" in response.url:
+            seen["documents"].append({
+                "method": response.request.method,
+                "url": response.url.split("?")[0],
+                "status": response.status,
+            })
+
+    page.on("console", on_console)
+    page.on("pageerror", on_error)
+    page.on("requestfailed", on_failed)
+    page.on("response", on_response)
+    try:
+        page.fill("#compose-input", prompt)
+        page.wait_for_function(
+            "() => { const b = document.querySelector('button.primary'); return b && !b.disabled; }",
+            timeout=5000)
+        page.click("button.primary")
+        deadline = time.time() + 45
+        while time.time() < deadline:
+            if page.locator(".ms-seg").count() > before:
+                return
+            time.sleep(0.2)
+    finally:
+        page.remove_listener("console", on_console)
+        page.remove_listener("pageerror", on_error)
+        page.remove_listener("requestfailed", on_failed)
+        page.remove_listener("response", on_response)
+
+    report: dict[str, Any] = {
+        "url": page.url,
+        "prompt": prompt,
+        "segments_before": before,
+        "network": seen,
+        "page_errors": list(getattr(page, "_noema_errors", [])),
+    }
+    try:
+        report["notices"] = page.locator(".notice").all_inner_texts()
+        report["button"] = page.locator("button.primary").inner_text()
+        report["segments"] = page.locator(".ms-seg").all_inner_texts()
+        screenshot = ROOT / "reports" / "generation-failure.png"
+        screenshot.parent.mkdir(parents=True, exist_ok=True)
+        page.screenshot(path=str(screenshot), full_page=True)
+        report["screenshot"] = str(screenshot)
+    except Exception as exc:  # noqa: BLE001 - the report must survive a closing page
+        report["dom_error"] = str(exc)
+    raise AssertionError(
+        "generation did not append a manuscript segment within 45s\n"
+        + json.dumps(report, indent=2)[:6000])
 
 
 def test_the_shell_renders_and_labels_a_simulated_provider(page: Any) -> None:

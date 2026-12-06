@@ -20,7 +20,7 @@ import json
 import os
 import pathlib
 import time
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from typing import Any
 
 import torch
@@ -91,7 +91,7 @@ def main() -> int:
     first_param = next(model.parameters())
 
     record: dict[str, Any] = {
-        "generated_at": datetime.now(timezone.utc).isoformat(),
+        "generated_at": datetime.now(UTC).isoformat(),
         "model_id": MODEL_ID,
         "revision_requested": REVISION,
         "revision_resolved": getattr(model.config, "_commit_hash", None),
@@ -126,7 +126,7 @@ def main() -> int:
     }
 
     RESULTS.mkdir(parents=True, exist_ok=True)
-    stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
+    stamp = datetime.now(UTC).strftime("%Y%m%dT%H%M%SZ")
     target = RESULTS / f"smoke_qwen25_{stamp}.json"
     target.write_text(json.dumps(record, indent=2) + "\n", encoding="utf-8")
 

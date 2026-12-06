@@ -49,32 +49,48 @@ export function useManuscript(conversationId: string) {
     document: null, status: "idle", error: null, saving: false,
   });
   // One writer at a time: the server returns the whole document, so overlapping saves would
-  // race and the later response would silently win. Ops are queued instead.
+  // race and the later response would silently win. Ops are queued instead, and an op that
+  // arrives before the document has loaded stays queued rather than being dropped: generation
+  // can finish before the initial list/create round-trip does.
   const queue = useRef<DocumentOp[]>([]);
   const running = useRef(false);
+  const documentIdRef = useRef<string | null>(null);
 
-  const drain = useCallback(async (documentId: string) => {
-    if (running.current) return;
+  const drain = useCallback(async () => {
+    const documentId = documentIdRef.current;
+    if (!documentId || running.current) return;
     running.current = true;
     try {
       while (queue.current.length) {
-        const op = queue.current.shift()!;
-        const updated = await patchDocument(documentId, op);
-        setState((current) => ({ ...current, document: updated, saving: queue.current.length > 0 }));
+        const op = queue.current[0];
+        try {
+          const updated = await patchDocument(documentId, op);
+          queue.current.shift();
+          setState((current) => ({
+            ...current, document: updated, saving: queue.current.length > 0,
+          }));
+        } catch (error) {
+          setState((current) => ({
+            ...current,
+            saving: false,
+            error: error instanceof Error ? error.message : "the document could not be saved",
+          }));
+          return;
+        }
       }
-    } catch (error) {
-      setState((current) => ({
-        ...current,
-        saving: false,
-        error: error instanceof Error ? error.message : "the document could not be saved",
-      }));
     } finally {
       running.current = false;
-      setState((current) => ({ ...current, saving: false }));
+      setState((current) => ({ ...current, saving: queue.current.length > 0 }));
     }
   }, []);
 
+  useEffect(() => {
+    queue.current = [];
+    documentIdRef.current = null;
+  }, [conversationId]);
+
   const load = useCallback(async () => {
+    documentIdRef.current = null;
     setState((current) => ({ ...current, status: "loading", error: null }));
     try {
       const listed = await listDocuments(conversationId);
@@ -82,7 +98,9 @@ export function useManuscript(conversationId: string) {
       const document = first
         ? await getDocument(first.document_id)
         : await createDocument(conversationId, "Manuscript");
+      documentIdRef.current = document.document_id;
       setState({ document, status: "ready", error: null, saving: false });
+      void drain();
     } catch (error) {
       setState({
         document: null,
@@ -91,19 +109,17 @@ export function useManuscript(conversationId: string) {
         saving: false,
       });
     }
-  }, [conversationId]);
+  }, [conversationId, drain]);
 
   useEffect(() => {
     void load();
   }, [load]);
 
   const apply = useCallback((op: DocumentOp) => {
-    const documentId = state.document?.document_id;
-    if (!documentId) return;
     queue.current.push(op);
     setState((current) => ({ ...current, saving: true }));
-    void drain(documentId);
-  }, [drain, state.document?.document_id]);
+    void drain();
+  }, [drain]);
 
   const appendUser = useCallback((text: string) => apply({ op: "append", kind: "user", text }), [apply]);
   const appendGenerated = useCallback(
