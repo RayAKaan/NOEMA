@@ -47,8 +47,6 @@ STATUS_BY_CODE: dict[str, int] = {
     "RESTORE_REFUSED": 409,
     # ---- phase 1.10 / 1.9 refusals ------------------------------------------
     "FANOUT_REFUSED": 422,
-    "BUDGET_EXCEEDED": 422,
-    "DUPLICATE_REQUEST": 409,
     "RUN_CANCELLED": 409,
     "STEERING_CLAIM_REFUSED": 422,
     "DECISION_MODE_REFUSED": 422,

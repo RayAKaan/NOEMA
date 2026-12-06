@@ -23,10 +23,11 @@ import pytest
 # Optional-infrastructure guard: a missing optional dependency is a skip with a reason,
 # never a failure.
 # See docs/IMPLEMENTATION_DEFERRED_WORK.md for the corresponding deferred item.
-pytest.importorskip("torch", reason="PyTorch is not installed and must not be; real-model checks are BLOCKED_EXTERNAL (DW-EXTERNAL)")
+pytest.importorskip(
+    "torch",
+    reason="PyTorch is not installed and must not be; real-model checks are BLOCKED_EXTERNAL (DW-EXTERNAL)")
 
 import threading
-
 
 from adapters.hf_hooks import HFHooksAdapter
 from core.schema.intervention import Config, InterventionSpec

@@ -152,7 +152,8 @@ def test_the_committed_candidate_configs_are_what_the_check_reads():
     """The check must not carry its own copy of the memory figures."""
     for alias in verify_host.CANDIDATES:
         spec = verify_host.load_candidate(alias)
-        document = json.loads((verify_host.CONFIGS / f"laya_{alias.replace('-', '_')}.json").read_text(encoding='utf-8'))
+        document = json.loads(
+            (verify_host.CONFIGS / f"laya_{alias.replace('-', '_')}.json").read_text(encoding='utf-8'))
         assert spec["revision"] == document["expected_revision"]
         assert spec["weights_mb"] == document["service"]["resident_fp32_mb"]
         assert spec["repo"] == document["service"]["served_from"]["repo"]

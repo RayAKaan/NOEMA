@@ -68,7 +68,7 @@ def test_compare_payload_raises_the_typed_not_found(two, store):
 
 
 def test_graph_payload_filters_and_reports_a_count(two, store):
-    _, b = two
+    _, _b = two
     payload = graph_payload(store, "c1")
     assert payload["total"] == 2
     assert payload["count_label"] == "all 2"
@@ -90,7 +90,7 @@ def test_graph_payload_refuses_an_unknown_relation(two, store):
 
 
 def test_graph_payload_collapses(two, store):
-    a, b = two
+    a, _b = two
     payload = graph_payload(store, "c1", collapsed=(a.reality_id,))
     assert payload["hidden"] == {a.reality_id: 0}
 

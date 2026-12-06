@@ -14,7 +14,7 @@ from core.schema.intervention import Config
 from store.reality_store import RealityStore
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "tools"))
-import noema_backup  # noqa: E402
+import noema_backup
 
 
 @pytest.fixture()

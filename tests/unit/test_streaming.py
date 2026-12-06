@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import pytest
 
+from core.errors import NoemaError
 from core.streaming import (
     DuplicateRun,
     RunEventType,
@@ -136,7 +137,7 @@ def test_progress_after_finish_is_refused():
     registry = RunRegistry(clock=Clock(), id_factory=lambda: "run_1")
     run = registry.start(request_key="k")
     registry.finish(run.run_id, reality_id="r_1")
-    with pytest.raises(Exception):
+    with pytest.raises(NoemaError):
         registry.progress(run.run_id, step=9)
 
 

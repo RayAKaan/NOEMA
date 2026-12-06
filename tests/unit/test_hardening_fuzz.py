@@ -8,6 +8,7 @@ input into a 500.
 """
 from __future__ import annotations
 
+import contextlib
 import random
 
 import pytest
@@ -53,10 +54,8 @@ def test_the_config_schema_never_crashes_on_random_input():
         payload = {k: _random_value(rng) for k in
                    ["model_id", "model_revision", "tokenizer_hash", "precision",
                     "interventions", "temperature", "top_p", "seed"]}
-        try:
+        with contextlib.suppress(ALLOWED):
             Config.model_validate(payload)
-        except ALLOWED:
-            pass
 
 
 def test_an_alpha_outside_the_envelope_is_refused_not_clamped():
@@ -83,10 +82,8 @@ def test_the_store_survives_random_operation_sequences(tmp_path):
             elif operation == "conversation":
                 store.conversation(rng.choice(["c1", "c2", "", "\x00"]))
             elif operation == "get":
-                try:
+                with contextlib.suppress(KeyError):
                     store.get(rng.choice(ids))
-                except KeyError:
-                    pass
             elif operation == "events":
                 store.events()
             else:

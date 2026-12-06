@@ -77,7 +77,7 @@ def run(dest: Path, env: dict[str, str], **kw):
 
 # -------------------------------------------------------------- happy path
 def test_migration_imports_every_record_and_promotes(layout):
-    source, dest, env = layout
+    _source, dest, env = layout
     report = run(dest, env)
 
     assert report.state is MigrationState.COMPLETED, report.detail
@@ -136,7 +136,7 @@ def test_source_data_is_unchanged_by_the_migration(layout):
 
 
 def test_a_second_run_is_a_no_op(layout):
-    source, dest, env = layout
+    _source, dest, env = layout
     assert run(dest, env).state is MigrationState.COMPLETED
     again = run(dest, env)
     assert again.state is MigrationState.DEST_POPULATED
@@ -245,7 +245,7 @@ def test_a_symlink_pointing_outside_the_store_is_refused(layout):
 
 
 def test_insufficient_space_is_refused_before_the_copy(layout, monkeypatch):
-    source, dest, env = layout
+    _source, dest, env = layout
 
     class Tiny:
         free = 1024
@@ -477,7 +477,7 @@ def test_every_blocked_state_forbids_creating_the_destination():
 
 
 def test_strict_mode_hashes_every_file(layout):
-    source, dest, env = layout
+    _source, dest, env = layout
     report = run(dest, env, strict=True)
     assert report.state is MigrationState.COMPLETED
     assert report.counts["strict_manifest"] is True

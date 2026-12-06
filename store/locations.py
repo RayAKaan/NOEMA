@@ -26,13 +26,13 @@ import json
 import os
 import sys
 import time
+from collections.abc import Mapping
 from dataclasses import dataclass
 from enum import Enum
 from pathlib import Path
-from typing import Any, Mapping
+from typing import Any
 
 from core.errors import NoemaError
-
 
 MARKER_NAME = ".noema-store.json"
 
@@ -101,13 +101,10 @@ def resolve_store_dir(env: Mapping[str, str] | None = None,
     """
     environ = os.environ if env is None else env
     plat = sys.platform if platform is None else platform
-    if home is not None:
-        base = Path(home)
-    else:
-        # `HOME` comes from the same mapping as every other setting: a caller that supplies an
-        # environment expects the resolution to be a pure function of it, and a test that
-        # redirects HOME must not silently write to the real user's home directory.
-        base = Path(environ["HOME"]) if environ.get("HOME") else Path.home()
+    # `HOME` comes from the same mapping as every other setting: a caller that supplies an
+    # environment expects the resolution to be a pure function of it, and a test that
+    # redirects HOME must not silently write to the real user's home directory.
+    base = Path(home) if home is not None else Path(environ.get("HOME") or Path.home())
 
     override = (environ.get("NOEMA_STORE_DIR") or "").strip()
     if override:
@@ -139,7 +136,7 @@ def legacy_source_dir(env: Mapping[str, str] | None = None) -> Path:
     destination of one; conflating the two is exactly the v2 defect.
     """
     environ = os.environ if env is None else env
-    return Path((environ.get("NOEMA_LEGACY_STORE_DIR") or "/tmp/noema-store")).expanduser()
+    return Path(environ.get("NOEMA_LEGACY_STORE_DIR") or "/tmp/noema-store").expanduser()
 
 
 # --------------------------------------------------------------------------- #
@@ -160,7 +157,8 @@ def read_marker(root: str | Path) -> dict[str, Any] | None:
     if not path.exists():
         return None
     with path.open() as handle:
-        return json.load(handle)
+        marker: dict[str, Any] = json.load(handle)
+    return marker
 
 
 def marker_payload(*, origin: str, migration: dict[str, Any] | None = None,

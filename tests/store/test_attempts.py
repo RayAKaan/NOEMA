@@ -8,8 +8,6 @@ file the index does not know about), which is deterministic and needs no second 
 """
 from __future__ import annotations
 
-from pathlib import Path
-
 import pytest
 
 from adapters.fakemodel import FakeModel

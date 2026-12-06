@@ -180,6 +180,10 @@ def resolve(
                 tokenizer_hash=tokenizer_hash, model_id=model_id,
                 model_revision=model_revision))
 
+    if parent is None:  # pragma: no cover - section 1 returns when client_ids is None
+        raise ContinuationRefused(
+            "CONTINUATION_PARENT_REQUIRED", "a continuation needs a stored parent Reality")
+
     # ---- 3. a continuation of a stored Reality ------------------------------
     _check_parent_identity(parent, tokenizer_hash=tokenizer_hash, model_id=model_id,
                            model_revision=model_revision)

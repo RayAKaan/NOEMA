@@ -1,31 +1,5 @@
 {
-  "mypy": {
-    "adapters/hf_hooks.py": {
-      "no-any-return": 2,
-      "no-untyped-call": 21
-    },
-    "api/app.py": {
-      "assignment": 1,
-      "attr-defined": 1
-    },
-    "core/checkpoint/lifecycle.py": {
-      "call-overload": 1
-    },
-    "core/continuation.py": {
-      "union-attr": 9
-    },
-    "core/decision/providers/deterministic_v2.py": {
-      "arg-type": 2,
-      "assignment": 1
-    },
-    "core/decision/providers/laya_http.py": {
-      "union-attr": 2
-    },
-    "core/runtime/transparency.py": {
-      "arg-type": 1,
-      "no-any-return": 1
-    }
-  },
+  "mypy": {},
   "ruff": {
     "experiments/check_reproducibility.py": {
       "B905": 1

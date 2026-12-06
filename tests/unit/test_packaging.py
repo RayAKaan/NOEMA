@@ -25,7 +25,7 @@ from store.backup import (
 from store.reality_store import RealityStore
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "tools"))
-import noema_serve  # noqa: E402
+import noema_serve
 
 
 @pytest.fixture()
@@ -184,7 +184,7 @@ def test_the_formatter_emits_json(caplog):
 
 # -------------------------------------------------------------------- backup
 def test_a_backup_copies_every_reality_and_records_digests(populated, tmp_path):
-    store_dir, store = populated
+    store_dir, _store = populated
     manifest = backup(store_dir, tmp_path / "backup")
     assert manifest["file_count"] == len(manifest["files"])
     assert any(f["path"] == "index.sqlite3" for f in manifest["files"])

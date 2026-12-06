@@ -30,8 +30,9 @@ Design decisions worth knowing:
 from __future__ import annotations
 
 import difflib
+from collections.abc import Callable, Sequence
 from dataclasses import dataclass, field
-from typing import Any, Callable, Sequence
+from typing import Any
 
 from core.reality.model import Reality
 
@@ -63,7 +64,7 @@ class TokenDiff:
 
 def token_diff(a: Sequence[int], b: Sequence[int]) -> TokenDiff:
     shared = 0
-    for x, y in zip(a, b):
+    for x, y in zip(a, b, strict=False):
         if x != y:
             break
         shared += 1

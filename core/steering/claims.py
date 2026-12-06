@@ -22,9 +22,10 @@ is the mechanism that makes the second outcome *enforceable rather than aspirati
 from __future__ import annotations
 
 import re
-from dataclasses import dataclass, field
+from collections.abc import Iterable, Iterator
+from dataclasses import dataclass
 from enum import Enum
-from typing import Any, Iterable
+from typing import Any
 
 from core.errors import NoemaError
 
@@ -107,7 +108,7 @@ class DirectionManifest:
         self.validate()
 
     # -- the rule ---------------------------------------------------------- #
-    def validate(self) -> "DirectionManifest":
+    def validate(self) -> DirectionManifest:
         if not self.vector_digest:
             raise ClaimRefused("a direction without a digest cannot be identified later")
         if self.source is DirectionSource.SYNTHETIC_PLACEHOLDER:
@@ -130,20 +131,20 @@ class DirectionManifest:
                 raise ClaimRefused("a measured claim requires a measurement record")
             if not self.claim:
                 raise ClaimRefused("a measured direction must state its measured claim")
-            if _FORBIDDEN_RE.search(self.claim):
+            forbidden = _FORBIDDEN_RE.search(self.claim)
+            if forbidden:
                 raise ClaimRefused(
-                    f"claim uses forbidden vocabulary: {_FORBIDDEN_RE.search(self.claim).group(0)}"
-                )
+                    f"claim uses forbidden vocabulary: {forbidden.group(0)}")
             if not _EVIDENCE_RE.search(self.claim):
                 raise ClaimRefused(
                     "a claim must name the axis, the prompts or the size of the effect; "
                     "an adjective is not a result"
                 )
         else:
-            if self.claim and _FORBIDDEN_RE.search(self.claim):
+            forbidden = _FORBIDDEN_RE.search(self.claim) if self.claim else None
+            if forbidden:
                 raise ClaimRefused(
-                    f"an unmeasured direction cannot use {_FORBIDDEN_RE.search(self.claim).group(0)}"
-                )
+                    f"an unmeasured direction cannot use {forbidden.group(0)}")
         return self
 
     # -- what the UI shows -------------------------------------------------- #
@@ -206,7 +207,7 @@ class DirectionRegistry:
     def __len__(self) -> int:
         return len(self._by_id)
 
-    def __iter__(self):
+    def __iter__(self) -> Iterator[DirectionManifest]:
         return iter(self._by_id.values())
 
     def measured(self) -> list[DirectionManifest]:

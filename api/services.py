@@ -27,7 +27,6 @@ from store.attempts import AttemptRecord
 from store.conversations import ConversationStore
 from store.reality_store import RealityStore
 
-
 MAX_LIST_LIMIT = 200
 
 
@@ -261,4 +260,4 @@ def fanout_payload(realities: list[Any], failures: list[dict[str, Any]],
 
 def shadow_payload(log: Any) -> dict[str, Any]:
     """Shadow decisions, always labelled as recorded-not-applied."""
-    return log.as_payload()
+    return dict(log.as_payload())

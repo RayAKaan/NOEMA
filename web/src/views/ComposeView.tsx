@@ -36,8 +36,10 @@ export default function ComposeView() {
     setDraft(state.composerSeed.text);
   }, [seedNonce, state.composerSeed]);
 
+  const canGenerate = Boolean(state.capabilities) && !state.busy && Boolean(draft.trim());
+
   const submit = async () => {
-    if (!draft.trim()) return;
+    if (!draft.trim() || !state.capabilities) return;
     const typed = draft;
     setDraft("");
     const parentId = state.pendingParentId ?? state.selectedId ?? lastId;
@@ -78,10 +80,10 @@ export default function ComposeView() {
           <button
             type="button"
             className="primary"
-            disabled={state.busy || !draft.trim()}
+            disabled={!canGenerate}
             onClick={() => void submit()}
           >
-            {state.busy ? "generating…" : "generate"}
+            {state.busy ? "generating…" : state.capabilities ? "generate" : "loading…"}
           </button>
           <button
             type="button"

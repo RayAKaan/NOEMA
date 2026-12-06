@@ -20,7 +20,9 @@ import pytest
 # Optional-infrastructure guard: a missing optional dependency is a skip with a reason,
 # never a failure.
 # See docs/IMPLEMENTATION_DEFERRED_WORK.md for the corresponding deferred item.
-pytest.importorskip("hypothesis", reason="Hypothesis is not installed; property tests are DEFERRED_VERIFICATION (DW-PROPERTY)")
+pytest.importorskip(
+    "hypothesis",
+    reason="Hypothesis is not installed; property tests are DEFERRED_VERIFICATION (DW-PROPERTY)")
 
 from hypothesis import HealthCheck, assume, given, settings
 from hypothesis import strategies as st
@@ -36,7 +38,9 @@ from core.compiler.plan import (
 )
 from core.schema.intervention import Config, InterventionSpec, Stream
 
-pytest.importorskip("hypothesis", reason="Hypothesis is not installed; property tests are recorded as DEFERRED_VERIFICATION (DW-02)")
+pytest.importorskip(
+    "hypothesis",
+    reason="Hypothesis is not installed; property tests are recorded as DEFERRED_VERIFICATION (DW-02)")
 
 
 

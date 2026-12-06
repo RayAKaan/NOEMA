@@ -21,10 +21,10 @@ pytest.importorskip(
 
 pytest.importorskip("fastapi", reason="the API transport needs fastapi")
 
-from fastapi.testclient import TestClient  # noqa: E402
+from fastapi.testclient import TestClient
 
-from adapters.fakemodel import FakeModel  # noqa: E402
-from api.app import create_app  # noqa: E402
+from adapters.fakemodel import FakeModel
+from api.app import create_app
 
 
 @pytest.fixture()

@@ -35,9 +35,8 @@ from __future__ import annotations
 from dataclasses import dataclass
 from typing import Any
 
-from core.continuation import ContinuationRefused
-from core.continuation import resolve as resolve_continuation
 from core.compiler.plan import plan as compile_plan
+from core.continuation import resolve as resolve_continuation
 from core.engine import BranchRequest, EngineResult
 from core.errors import ModelMismatch, NoemaError
 from core.reality.model import RelationType

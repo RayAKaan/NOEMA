@@ -13,7 +13,7 @@ from pathlib import Path
 import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "tools"))
-import load_test  # noqa: E402
+import load_test
 
 
 def test_percentiles_are_nearest_rank_and_reproducible():

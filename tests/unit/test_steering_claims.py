@@ -9,12 +9,12 @@ from __future__ import annotations
 import pytest
 
 from core.steering.claims import (
+    EXPLORATORY_COPY,
     ClaimRefused,
     ClaimStatus,
     DirectionManifest,
     DirectionRegistry,
     DirectionSource,
-    EXPLORATORY_COPY,
     is_semantic_claim,
     placeholder_direction,
 )

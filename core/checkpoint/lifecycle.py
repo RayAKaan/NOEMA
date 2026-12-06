@@ -167,8 +167,8 @@ def persist(store: Any, reality: Reality, adapter: Any, handle: Any, *,
         raise CheckpointError("no_cache_handle",
                               "the run produced no cache handle to persist")
 
-    supported = [CheckpointKind(k) for k in
-                 (getattr(adapter, "capabilities", lambda: {})().get("checkpoint_kinds") or [])]
+    caps: Any = getattr(adapter, "capabilities", lambda: {})()
+    supported = [CheckpointKind(k) for k in (caps.get("checkpoint_kinds") or [])]
     attempts = [k for k in _PREFERENCE if k in supported]
     if not attempts:
         raise CheckpointError(

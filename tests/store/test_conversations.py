@@ -11,7 +11,7 @@ import pytest
 from adapters.fakemodel import FakeModel
 from core.engine import BranchRequest, Engine
 from core.schema.intervention import Config
-from store.conversations import ConversationStore, TITLE_LIMIT
+from store.conversations import TITLE_LIMIT, ConversationStore
 from store.reality_store import RealityStore
 
 
@@ -74,7 +74,7 @@ def test_listing_is_bounded(rig):
 
 # ------------------------------------------------------------------- titles
 def test_title_comes_from_the_prompt_ids_not_the_generated_text(rig):
-    path, store, _, _ = rig
+    path, _store, _, _ = rig
     calls: list[list[int]] = []
 
     def decode(ids):

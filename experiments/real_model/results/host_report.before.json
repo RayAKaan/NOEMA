@@ -1,0 +1,94 @@
+{
+  "cpu": {
+    "logical_cpus": 8,
+    "machine": "AMD64",
+    "model": "AMD64 Family 23 Model 113 Stepping 0, AuthenticAMD"
+  },
+  "disk": {
+    "free": 145912713216,
+    "path": "H:\\noema",
+    "total": 1056679391232,
+    "used": 910766678016
+  },
+  "generated_at": "2026-12-06T14:12:27+00:00",
+  "gpu": {
+    "compute_capability": "7.5",
+    "driver_version": "591.86",
+    "name": "NVIDIA GeForce GTX 1650",
+    "present": true,
+    "vram_free_mib": 2829,
+    "vram_total_mib": 4096,
+    "vram_used_mib": 1267
+  },
+  "hf_cache": {
+    "cache_root": null,
+    "model": "gpt2",
+    "present": false,
+    "searched": [
+      "<home>\\.cache\\huggingface\\hub",
+      "<home>\\AppData\\Local\\huggingface\\hub"
+    ]
+  },
+  "memory": {
+    "available": 598777856,
+    "available_page_file": 1071587328,
+    "known": true,
+    "memory_load_percent": 96,
+    "reserve_mb": 0,
+    "source": "GlobalMemoryStatusEx",
+    "total": 17101787136,
+    "total_page_file": 45019074560,
+    "usable_available": 598777856
+  },
+  "platform": {
+    "is_windows": true,
+    "machine": "AMD64",
+    "python": "3.12.10",
+    "release": "11",
+    "system": "Windows",
+    "version": "10.0.26200",
+    "windows_build": "Windows 10 Pro 25H2 (build 26200)"
+  },
+  "python": {
+    "executable": "H:\\noema\\.venv\\Scripts\\python.exe",
+    "implementation": "CPython",
+    "in_virtualenv": true,
+    "prefix": "H:\\noema\\.venv",
+    "version": "3.12.10"
+  },
+  "tool": "experiments/real_model/verify_windows_host.py",
+  "tool_version": "1.0.0",
+  "torch": {
+    "cuda_available": null,
+    "cuda_build": null,
+    "device_name": null,
+    "present": false,
+    "reason": "torch is not importable in this interpreter",
+    "version": null
+  },
+  "transformers": {
+    "present": false,
+    "version": null
+  },
+  "verdict": {
+    "approvals_required": [
+      "G-2: install a torch build into a new virtual environment (none is importable here)",
+      "G-2: install transformers alongside torch",
+      "G-1: download Qwen/Qwen2.5-1.5B weights (~548 MB) into the Hugging Face cache"
+    ],
+    "available_gib": 0.56,
+    "band": "fail",
+    "download_estimate_mb": 550,
+    "model": "Qwen/Qwen2.5-1.5B",
+    "model_resident_mb": 500,
+    "reasons": [
+      "0.56 GiB available -> fail: below the 4 GiB floor: no model is loaded on this host",
+      "the smallest thing this phase can load is Qwen/Qwen2.5-1.5B: ~500 MB resident weights plus ~250 MB of runtime, i.e. ~0.73 GiB before the OS, the editor and the browser"
+    ],
+    "runtime_resident_mb": 250,
+    "verdict": "FAIL",
+    "warnings": [
+      "GPU reports 2829 MiB free; a 4 GB card is comfortable for a 124M-parameter fp32 model and not for a multi-billion one"
+    ]
+  }
+}

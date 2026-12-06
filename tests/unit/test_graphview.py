@@ -19,7 +19,7 @@ from core.reality.graphview import (
     peak_alpha,
     time_view,
 )
-from core.reality.model import RelationType, RealityState, RuntimeIdentity
+from core.reality.model import RealityState, RelationType, RuntimeIdentity
 from core.schema.intervention import Config
 
 PROMPT = "The quick brown fox jumps over"
@@ -38,10 +38,7 @@ def realities():
         result = engine.run(BranchRequest(conversation_id="c1", prompt=f"{PROMPT} {i}",
                                           config=cfg, max_new_tokens=4, parent=parent,
                                           label=f"turn {i}"))
-        if i == 2:
-            parent = result.reality   # a small tree, not a chain
-        else:
-            parent = None
+        parent = result.reality if i == 2 else None   # a small tree, not a chain
         out.append(result.reality)
     return out
 
