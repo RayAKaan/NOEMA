@@ -108,6 +108,27 @@ def test_an_unfinished_reality_is_refused():
     assert caught.value.code == "DOCUMENT_REALITY_NOT_COMPLETED"
 
 
+def test_a_guardrail_paused_run_is_terminal_and_keeps_its_exact_text():
+    """A guardrail stop is terminal with an exact token history, not an unfinished run.
+
+    The fake provider trips the repetition guard at the UI's default length, so if a paused run
+    could not be kept, the ordinary compose flow would never reach the manuscript.
+    """
+    class Paused:
+        reality_id = "r-p"
+        text = "partial but real"
+        state = type("S", (), {"value": "paused"})()
+        token_history = type("H", (), {"generated_ids": (1, 2, 3)})()
+        prompt_len = 4
+
+    document = append_generated(make_document(), Paused(), now=2.0)
+    segment = document["segments"][0]
+    assert segment["kind"] == KIND_GENERATED
+    assert segment["text"] == "partial but real"
+    assert segment["token_span"] == {"start": 4, "end": 7}
+    assert segment["exact_tokens"] is True
+
+
 # ------------------------------------------------------------------ the authorship rule
 def test_editing_generated_text_drops_its_token_span():
     document = new_document(conversation_id="c1", now=1.0)

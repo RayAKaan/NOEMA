@@ -150,19 +150,24 @@ def append_generated(document: dict[str, Any], reality: Any, *, now: float,
     """Append a Reality's own text, with the exact span it occupies in that Reality's sequence.
 
     The text is taken from the Reality — never from the caller — so a document cannot claim a
-    span that the tokens do not cover. A Reality with no recorded text (a paused or failed run,
-    or one whose decode was never stored) is refused with its own code instead of being shown
-    as an empty paragraph.
+    span that the tokens do not cover. A Reality that is still executing (or was rejected) is
+    refused with its own code instead of being shown as an empty paragraph.
+
+    A guardrail-stopped run is `paused`, which is a *terminal* state with a complete, exact
+    token history (`docs/REALITY_STATE_SPEC.md`: a paused greedy run is continuable). Its
+    partial output is real generated text with real token ids, so it is kept like a completed
+    run. Refusing it used to strand the ordinary case: the fake provider trips the repetition
+    guard, the run pauses, and the manuscript never gains the text the user can see on the card.
     """
     text = getattr(reality, "text", None)
     state = getattr(getattr(reality, "state", None), "value", None)
     reality_id = getattr(reality, "reality_id", None)
     if not reality_id:
         raise DocumentError("DOCUMENT_NO_REALITY", "a generated segment needs a Reality")
-    if state != "completed":
+    if state not in ("completed", "paused"):
         raise DocumentError(
             "DOCUMENT_REALITY_NOT_COMPLETED",
-            f"Reality {reality_id} is {state!r}; only a completed run has text to keep")
+            f"Reality {reality_id} is {state!r}; only a finished run has text to keep")
     if not isinstance(text, str) or not text:
         raise DocumentError(
             "DOCUMENT_REALITY_NO_TEXT",
