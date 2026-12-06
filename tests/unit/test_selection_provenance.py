@@ -14,8 +14,15 @@ from core.engine import BranchRequest, Engine
 from core.reality.model import RuntimeIdentity
 from core.schema.intervention import Config
 from core.selection import (
-    MAX_IDS, OUT_OF_RANGE, TEXT_MISMATCH, UNALIGNED, UNVERIFIABLE, VERIFIED,
-    classify, classify_reality, token_offsets,
+    MAX_IDS,
+    OUT_OF_RANGE,
+    TEXT_MISMATCH,
+    UNALIGNED,
+    UNVERIFIABLE,
+    VERIFIED,
+    classify,
+    classify_reality,
+    token_offsets,
 )
 
 

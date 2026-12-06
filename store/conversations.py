@@ -25,12 +25,14 @@ Design decisions worth knowing:
 """
 from __future__ import annotations
 
+import builtins
 import json
 import sqlite3
 import time
+from collections.abc import Callable, Sequence
 from dataclasses import dataclass, field
 from pathlib import Path
-from typing import Any, Callable, Sequence
+from typing import Any
 
 DB_NAME = "index.sqlite3"
 TITLE_LIMIT = 72
@@ -201,7 +203,7 @@ class ConversationStore:
             last_created_at=last_at, root_reality_id=root_id, states=states, hidden=hidden,
             title=title, title_source=source, warnings=warnings)
 
-    def _root(self, conversation_id: str) -> tuple[str | None, list[int] | None]:
+    def _root(self, conversation_id: str) -> tuple[str | None, builtins.list[int] | None]:
         row = self._db.execute(
             "SELECT reality_id, path FROM realities WHERE conversation_id = ? "
             "AND parent_id IS NULL ORDER BY turn_index, created_at LIMIT 1",
@@ -235,7 +237,7 @@ class ConversationStore:
             return collapsed[:TITLE_LIMIT].rstrip() + "…", "derived", None
         return collapsed, "derived", None
 
-    def missing_files(self, conversation_id: str) -> list[str]:
+    def missing_files(self, conversation_id: str) -> builtins.list[str]:
         """Index rows whose record file is gone. Reported, never a 500 (§13.1)."""
         rows = self._db.execute("SELECT reality_id, path FROM realities WHERE conversation_id = ?",
                                 (conversation_id,)).fetchall()

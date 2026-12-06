@@ -23,20 +23,18 @@ from __future__ import annotations
 
 import os
 import sys
+from collections.abc import Mapping
 from dataclasses import dataclass
 from pathlib import Path
-from typing import Mapping
 
 from store.locations import (
     StoreDirUnavailable,
-    classify_destination,
     ensure_store_dir,
     legacy_source_dir,
     store_dir_warnings,
 )
 from store.migration import MigrationReport, MigrationState
 from store.migration import resolve as resolve_migration
-
 
 #: States in which the product may not open a writable store (§11.10).
 _BLOCKING = frozenset({

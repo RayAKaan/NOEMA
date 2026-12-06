@@ -312,6 +312,8 @@ class Engine:
         decision = plan(parent_state, request.config, caps,
                         requested_context=requested_context)
 
+        runtime_device = str(self.runtime.cuda or self.runtime.engine or "")
+        on_cuda = runtime_device.startswith("cuda")
         reality = Reality(
             reality_id=new_id("r"),
             conversation_id=request.conversation_id,
@@ -333,7 +335,8 @@ class Engine:
             top_p=request.config.top_p,
             seed=request.config.seed,
             max_new_tokens=request.max_new_tokens,
-            device=DeviceInfo(class_name="cpu"),
+            device=DeviceInfo(count=1 if on_cuda else 0,
+                              class_name="cuda" if on_cuda else "cpu"),
             batch=BatchInfo(size=1, sequence_index=0, siblings_in_batch=1, sequential=True),
             token_provenance=provenance,
         )

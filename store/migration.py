@@ -32,16 +32,18 @@ Design decisions worth knowing:
 """
 from __future__ import annotations
 
+import contextlib
 import hashlib
 import json
 import os
 import shutil
 import sqlite3
 import time
+from collections.abc import Callable, Mapping
 from dataclasses import dataclass, field
 from enum import Enum
 from pathlib import Path
-from typing import Any, Callable, Mapping
+from typing import Any
 
 from core.errors import InvariantViolation, SchemaError
 from core.reality.invariants import check_all
@@ -54,7 +56,6 @@ from store.locations import (
     write_marker,
 )
 from store.reality_store import RealityStore
-
 
 STAGING_SUFFIX = ".staging"
 LOCK_SUFFIX = ".lock"
@@ -156,9 +157,7 @@ class MigrationReport:
         """The one question the application factory is allowed to ask (§11.10, D-6)."""
         if self.state in _MAY_NOT_CREATE:
             return False
-        if self.state is MigrationState.FAILED:
-            return False
-        return True
+        return self.state is not MigrationState.FAILED
 
     @property
     def exit_code(self) -> int:
@@ -560,24 +559,18 @@ def _acquire_lock(path: Path) -> int | None:
     try:
         os.write(fd, f"{os.getpid()}\n".encode())
     except OSError:
-        try:
+        with contextlib.suppress(OSError):
             os.close(fd)
-        except OSError:
-            pass
-        try:
+        with contextlib.suppress(FileNotFoundError):
             os.unlink(path)
-        except FileNotFoundError:
-            pass
         raise
     return fd
 
 
 def _release_lock(path: Path, fd: int | None = None) -> None:
     if fd is not None:
-        try:
+        with contextlib.suppress(OSError):
             os.close(fd)
-        except OSError:
-            pass
     # Only remove a lock file we own (best-effort). Avoid deleting a lock acquired by
     # another process after we closed our descriptor.
     try:
@@ -827,13 +820,6 @@ def _orphan_count(store: RealityStore, staging: Path) -> int:
 
 def _missing_artifacts(staging: Path, payload: Mapping[str, Any]) -> list[str]:
     missing: list[str] = []
-    backend_index = staging / "checkpoints" / "backend-index.json"
-    mapping: dict[str, str] = {}
-    if backend_index.exists():
-        try:
-            mapping = json.loads(backend_index.read_text(encoding='utf-8'))
-        except json.JSONDecodeError:
-            mapping = {}
     for entry in payload.get("checkpoints", []):
         digest = str(entry.get("content_digest") or "")
         clean = digest.split(":", 1)[-1]

@@ -21,7 +21,8 @@ import logging
 import re
 import time
 import uuid
-from typing import Any, Mapping
+from collections.abc import Mapping
+from typing import Any
 
 # 8–64 chars of [A-Za-z0-9_-]: long enough to be unique, short enough to read, and free of the
 # characters that make a log line ambiguous to parse.
@@ -86,7 +87,7 @@ def render(payload: Mapping[str, Any]) -> str:
 class JsonFormatter(logging.Formatter):
     """Attaches the record's `extra` dict to a JSON line."""
 
-    def format(self, log_record: logging.LogRecord) -> str:  # noqa: A003 - stdlib name
+    def format(self, log_record: logging.LogRecord) -> str:
         payload = record(
             getattr(log_record, "event", log_record.getMessage()),
             level=log_record.levelname.lower(),

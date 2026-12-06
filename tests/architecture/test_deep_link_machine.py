@@ -71,7 +71,7 @@ def test_every_event_the_hook_can_emit_is_handled():
 
 def test_the_sixteen_documented_events_are_all_present():
     emitted = declared_events(source())
-    assert EXPECTED_EVENTS <= emitted, f"missing: {sorted(EXPECTED_EVENTS - emitted)}"
+    assert emitted >= EXPECTED_EVENTS, f"missing: {sorted(EXPECTED_EVENTS - emitted)}"
 
 
 def test_apply_is_total_and_does_not_throw():

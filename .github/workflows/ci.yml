@@ -93,10 +93,56 @@ jobs:
           cache-dependency-path: requirements-ci.txt
       - name: Install pinned test dependencies
         run: pip install -r requirements-ci.txt
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+      - name: Build the UI bundle the static server serves
+        # The browser suite loads `web/index.html`, which names `dist/noema.js` and
+        # `dist/noema.css` explicitly. Without this build the page is blank and every test
+        # times out waiting for `.shell`; the bundle is therefore a prerequisite of the gate,
+        # not an artefact of another job.
+        working-directory: web
+        run: |
+          npm ci --no-audit --no-fund
+          npm run build:single
+          test -s dist/noema.js  || { echo "dist/noema.js is missing or empty"; exit 1; }
+          test -s dist/noema.css || { echo "dist/noema.css is missing or empty"; exit 1; }
       - name: Install the browser and the system libraries it needs
         run: python -m playwright install --with-deps chromium
       - name: Record the browser build so a failure can be reproduced
         run: python -m playwright --version
+      - name: Preflight the served app before handing it to Playwright
+        # The fixtures start their own servers on free ports; this smoke check proves the same
+        # tree serves a healthy API, the shell and the two bundle files. It fails here, with a
+        # curl error, instead of as an opaque selector timeout inside a test.
+        run: |
+          set -euo pipefail
+          python -m uvicorn api.app:create_app --factory --host 127.0.0.1 --port 8001 &
+          api_pid=$!
+          python web/static_server.py --port 8000 --host 127.0.0.1 \
+            --api http://127.0.0.1:8001 &
+          web_pid=$!
+          cleanup() { kill "$web_pid" "$api_pid" 2>/dev/null || true; }
+          trap cleanup EXIT
+          healthy=0
+          for _ in $(seq 1 60); do
+            if curl -fsS http://127.0.0.1:8000/api/health >/dev/null 2>&1; then
+              healthy=1
+              break
+            fi
+            sleep 1
+          done
+          test "$healthy" = 1 || { echo "the app did not become healthy within 60s"; exit 1; }
+          curl -fsS http://127.0.0.1:8000/api/health
+          curl -fsS http://127.0.0.1:8000/ -o /tmp/noema-index.html
+          grep -q 'noema.js'  /tmp/noema-index.html
+          grep -q 'noema.css' /tmp/noema-index.html
+          curl -fsS http://127.0.0.1:8000/dist/noema.js  -o /tmp/noema.js
+          curl -fsS http://127.0.0.1:8000/dist/noema.css -o /tmp/noema.css
+          test -s /tmp/noema.js
+          test -s /tmp/noema.css
       - name: pytest (browser suite)
         run: |
           python -m pytest tests/browser -o addopts="" -p no:cacheprovider \
@@ -224,8 +270,9 @@ jobs:
           cache-dependency-path: requirements-ci.txt
       - run: pip install -r requirements-ci.txt
       - name: mypy strict over core, adapters and api
-        # 47 errors exist at the Phase 1.6.2 baseline and none of them are silenced with a cast or
-        # a `type: ignore`. mypy therefore reports them; the gate is that the *set* cannot grow.
+        # The baseline is now zero errors and none of them are silenced with a cast or a
+        # `type: ignore`. The report is still captured so a regression shows up in the job
+        # summary, and the gate below fails if the *set* grows again.
         run: mypy --no-error-summary | tee mypy-report.txt || true
       - name: Fail on any new type error
         run: python tools/quality_baseline.py check mypy

@@ -18,7 +18,7 @@ from typing import Any
 
 from core.document import SCHEMA, DocumentError, new_document, summary_of
 
-__all__ = ["DocumentStore", "DocumentReadOnly"]
+__all__ = ["DocumentReadOnly", "DocumentStore"]
 
 
 class DocumentReadOnly(RuntimeError):
@@ -45,7 +45,7 @@ class DocumentStore:
             raw = path.read_text(encoding="utf-8")
         except FileNotFoundError:
             raise KeyError(document_id) from None
-        document = json.loads(raw)
+        document: dict[str, Any] = json.loads(raw)
         if document.get("schema") != SCHEMA:
             raise DocumentError(
                 "DOCUMENT_SCHEMA",

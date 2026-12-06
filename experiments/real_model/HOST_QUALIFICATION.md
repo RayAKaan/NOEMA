@@ -116,24 +116,29 @@ machine. That list is what the next step consumes.
   question and stops until it is answered.
 * verdict `FAIL` → stop. The phase's deliverable becomes this report and the shortfall.
 
-## 7. Results section (filled in after your run — not yet)
+## 7. Results section (measured 2026-12-06)
+
+These are the values from `results/host_report.pre_load.json`, the probe taken immediately
+before the real-model run. They are copied from the record, not estimated.
 
 | Field | Value |
 |---|---|
-| Measured at | *(fill from `host_report.json` → `generated_at`)* |
-| Verdict / band | *(fill)* |
-| Available RAM (GiB) | *(fill)* |
-| Total RAM (GiB) | *(fill)* |
-| Page file / commit (GiB) | *(fill)* |
-| CPU / logical processors | *(fill)* |
-| OS | *(fill)* |
-| GPU / VRAM free / driver / compute capability | *(fill)* |
-| Python / virtualenv | *(fill)* |
-| torch / CUDA available | *(fill)* |
-| transformers | *(fill)* |
-| `gpt2` weights present | *(fill)* |
-| Disk free | *(fill)* |
-| Approvals required | *(fill)* |
+| Measured at | `2026-12-06T16:46:38+00:00` |
+| Verdict / band | `CONDITIONAL` / restricted (4-6 GiB); earlier probes were `FAIL` at 0.56 and 0.23 GiB |
+| Available RAM (GiB) | 5.27 (5,660,585,984 bytes) |
+| Total RAM (GiB) | 15.93 (17,101,787,136 bytes) |
+| Page file / commit (GiB) | 41.93 total / 11.32 free (45,019,074,560 / 12,157,673,472) |
+| CPU / logical processors | AMD64 Family 23 Model 113 Stepping 0, 8 logical |
+| OS | Windows 11 release 11, 10.0.26200; edition string "Windows 10 Pro 25H2 (build 26200)" |
+| GPU / VRAM free / driver / compute capability | GTX 1650 / 3,100 of 4,096 MiB / 591.86 / 7.5 |
+| Python / virtualenv | CPython 3.12.10 in `H:\noema\.venv` (probe); real-model runs in `.venv-gpu` 3.12.10 |
+| torch / CUDA available | probe venv imports no torch (not needed by the probe); `.venv-gpu` has 2.14.1+cu126, `cuda.is_available()` true |
+| transformers | `.venv-gpu` 5.26.0 |
+| `gpt2` weights present | no; tokenizer files only, cached for the structural second-architecture tests |
+| Disk free | 125.8 GiB (135,086,571,520 bytes) on `H:` |
+| Approvals required | none outstanding; torch install, transformers/bitsandbytes install, Qwen2.5-1.5B download, and the real-model run were all granted during the session |
 
-Leaving this table blank is correct until the run happens. A pre-filled table is a fabricated
-measurement.
+The real-model run that followed this probe is recorded in
+`docs/GPU_HOST_QUALIFICATION.md`: raw transformers at ~11.5 tok/s warm, adapter
+zero-intervention output byte-identical to raw, alpha-zero inert, a `resid_pre` steer at
+alpha=2 changing the continuation, and 22/22 structural second-architecture tests passing.

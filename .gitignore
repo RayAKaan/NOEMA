@@ -3,8 +3,10 @@ __pycache__/
 .pytest_cache/
 .hypothesis/
 .venv/
+.venv-gpu/
 node_modules/
 /tmp-store/
+/.tmp/
 /data/
 *.sqlite3
 events.jsonl

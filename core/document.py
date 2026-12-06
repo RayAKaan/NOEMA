@@ -32,9 +32,19 @@ import uuid
 from typing import Any
 
 __all__ = [
-    "SCHEMA", "KIND_USER", "KIND_GENERATED", "KIND_EDITED",
-    "DocumentError", "new_document", "append_user", "append_generated", "edit_segment",
-    "remove_segment", "digest_of", "summary_of", "export_text",
+    "KIND_EDITED",
+    "KIND_GENERATED",
+    "KIND_USER",
+    "SCHEMA",
+    "DocumentError",
+    "append_generated",
+    "append_user",
+    "digest_of",
+    "edit_segment",
+    "export_text",
+    "new_document",
+    "remove_segment",
+    "summary_of",
 ]
 
 SCHEMA = "noema.document/1"
@@ -94,7 +104,7 @@ def new_document(*, document_id: str | None = None, conversation_id: str, title:
 
 
 def _copy(document: dict[str, Any]) -> dict[str, Any]:
-    clone = json.loads(json.dumps(document))
+    clone: dict[str, Any] = json.loads(json.dumps(document))
     clone["segments"] = list(clone.get("segments") or [])
     clone["history"] = list(clone.get("history") or [])
     return clone
@@ -131,8 +141,9 @@ def append_user(document: dict[str, Any], text: str, *, now: float,
     if not isinstance(text, str) or not text.strip():
         raise DocumentError("DOCUMENT_EMPTY_SEGMENT", "refusing to append an empty segment")
     clone = _copy(document)
+    new_id = segment_id or _segment_id()
     segment = {
-        "id": segment_id or _segment_id(),
+        "id": new_id,
         "kind": KIND_USER,
         "text": text,
         "reality_id": None,
@@ -141,8 +152,8 @@ def append_user(document: dict[str, Any], text: str, *, now: float,
         "created_at": float(now),
         "edited_at": None,
     }
-    clone["segments"] = list(clone["segments"]) + [segment]
-    return _commit(clone, op="append_user", now=now, segment_id=segment["id"])
+    clone["segments"] = [*list(clone["segments"]), segment]
+    return _commit(clone, op="append_user", now=now, segment_id=new_id)
 
 
 def append_generated(document: dict[str, Any], reality: Any, *, now: float,
@@ -178,8 +189,9 @@ def append_generated(document: dict[str, Any], reality: Any, *, now: float,
     base = int(getattr(reality, "prompt_len", 0) or 0)
 
     clone = _copy(document)
+    new_id = segment_id or _segment_id()
     segment = {
-        "id": segment_id or _segment_id(),
+        "id": new_id,
         "kind": KIND_GENERATED,
         "text": text,
         "reality_id": reality_id,
@@ -188,8 +200,8 @@ def append_generated(document: dict[str, Any], reality: Any, *, now: float,
         "created_at": float(now),
         "edited_at": None,
     }
-    clone["segments"] = list(clone["segments"]) + [segment]
-    return _commit(clone, op="append_generated", now=now, segment_id=segment["id"])
+    clone["segments"] = [*list(clone["segments"]), segment]
+    return _commit(clone, op="append_generated", now=now, segment_id=new_id)
 
 
 def _find(document: dict[str, Any], segment_id: str) -> int:

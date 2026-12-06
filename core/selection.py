@@ -28,11 +28,19 @@ true only when the selection ends on the last token boundary of the Reality.
 
 from __future__ import annotations
 
-from typing import Any, Callable, Sequence
+from collections.abc import Callable, Sequence
+from typing import Any
 
 __all__ = [
-    "VERIFIED", "UNALIGNED", "TEXT_MISMATCH", "OUT_OF_RANGE", "UNVERIFIABLE",
-    "MAX_IDS", "token_offsets", "classify", "classify_reality",
+    "MAX_IDS",
+    "OUT_OF_RANGE",
+    "TEXT_MISMATCH",
+    "UNALIGNED",
+    "UNVERIFIABLE",
+    "VERIFIED",
+    "classify",
+    "classify_reality",
+    "token_offsets",
 ]
 
 VERIFIED = "verified_span"

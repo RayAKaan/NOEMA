@@ -200,7 +200,8 @@ def _plan_response(p, simulated: bool) -> PlanResponse:  # type: ignore[no-untyp
 # --------------------------------------------------------------------------- #
 def build_adapter(kind: str | None = None, model_id: str | None = None,
                   revision: str | None = None, device: str | None = None,
-                  dtype_name: str | None = None) -> tuple[Any, RuntimeIdentity]:
+                  dtype_name: str | None = None,
+                  load_in_4bit: bool | None = None) -> tuple[Any, RuntimeIdentity]:
     """Choose the execution adapter from the environment, defaulting to the fake one.
 
     Selection is explicit and logged in `/api/health`, because the whole product rests on
@@ -214,8 +215,13 @@ def build_adapter(kind: str | None = None, model_id: str | None = None,
     * `hf` - a real Hugging Face causal LM through `adapters.hf_hooks.HFHooksAdapter`.
       Requires weights already in the local HF cache (`local_files_only=True`); this path
       never reaches the network.
+
+    `NOEMA_LOAD_IN_4BIT=1` loads the `hf` model as NF4 4-bit with double quantisation on
+    CUDA. That is the supported path for Qwen2.5-1.5B on a 4 GB card; without it the model
+    is loaded at `NOEMA_DTYPE` and must fit whole.
     """
     chosen = (kind or os.environ.get("NOEMA_ADAPTER", "fakemodel")).strip().lower()
+    adapter: Any
 
     if chosen in ("", "fakemodel", "fake"):
         adapter = FakeModel()
@@ -224,17 +230,23 @@ def build_adapter(kind: str | None = None, model_id: str | None = None,
     if chosen in ("hf", "hf_hooks", "real"):
         from adapters.hf_hooks import HFHooksAdapter
 
+        quant_flag = os.environ.get("NOEMA_LOAD_IN_4BIT", "0").strip().lower()
+        quant = (load_in_4bit if load_in_4bit is not None
+                 else quant_flag in ("1", "true", "yes", "on"))
         adapter = HFHooksAdapter(
             model_id=model_id or os.environ.get("NOEMA_MODEL_ID", "gpt2"),
             device=device or os.environ.get("NOEMA_DEVICE", "cpu"),
             dtype_name=dtype_name or os.environ.get("NOEMA_DTYPE", "float32"),
             revision=revision or os.environ.get("NOEMA_MODEL_REVISION", "main"),
+            load_in_4bit=quant,
         ).load()
         caps = adapter.capabilities()
+        device_name = str(adapter.device)
         return adapter, RuntimeIdentity(
             adapter="hf_hooks",
             version=str(caps.get("precision", "float32")),
-            engine=str(adapter.device),
+            engine=device_name,
+            cuda=device_name if device_name.startswith("cuda") else None,
         )
 
     raise RuntimeError(

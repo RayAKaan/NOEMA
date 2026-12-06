@@ -29,6 +29,6 @@ def build_info() -> dict[str, str]:
     return {
         "version": version(),
         "name": "noema",
-        "reality_schema": Reality.__dataclass_fields__["schema_version"].default,
+        "reality_schema": str(Reality.__dataclass_fields__["schema_version"].default),
         "phase": "1.18",
     }

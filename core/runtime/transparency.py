@@ -193,10 +193,10 @@ def _model_matches(meta: Any, reality: Any) -> bool:
     model = getattr(reality, "model", None)
     if model is None or meta.model is None:
         return False
-    return (meta.model.id == model.id
-            and meta.model.weight_hash == model.weight_hash
-            and meta.model.tokenizer_hash == model.tokenizer_hash
-            and meta.model.precision == model.precision)
+    return bool(meta.model.id == model.id
+                and meta.model.weight_hash == model.weight_hash
+                and meta.model.tokenizer_hash == model.tokenizer_hash
+                and meta.model.precision == model.precision)
 
 
 # --------------------------------------------------------------------------- #
@@ -365,7 +365,8 @@ def _agreement(plan: dict[str, Any] | None, actual: dict[str, Any]) -> dict[str,
                 "agree": None}
     kind = plan.get("kind")
     observed = actual.get("observed")
-    expected = {"reuse": "reused", "recompute": "recomputed", "reject": "none"}.get(kind)
+    expected = ({"reuse": "reused", "recompute": "recomputed", "reject": "none"}.get(kind)
+                if isinstance(kind, str) else None)
     # A root run plans `recompute` and records `none`, and that is correct: `none` means no
     # cache was involved at all, while `recomputed` means a cache existed and was rebuilt.
     # Reading `none` here as a disagreement would put a red "the runtime disagreed with the

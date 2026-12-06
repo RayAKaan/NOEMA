@@ -45,7 +45,7 @@ _TORCH: Any = None
 _TRANSFORMERS: Any = None
 
 
-def _torch():  # type: ignore[no-untyped-def]
+def _torch() -> Any:
     global _TORCH
     if _TORCH is None:
         import torch
@@ -54,7 +54,7 @@ def _torch():  # type: ignore[no-untyped-def]
     return _TORCH
 
 
-def _transformers():  # type: ignore[no-untyped-def]
+def _transformers() -> Any:
     global _TRANSFORMERS
     if _TRANSFORMERS is None:
         import transformers
@@ -197,6 +197,7 @@ class HFHooksAdapter:
     revision: str = "main"
     max_new_tokens: int = 64
     is_simulated: bool = False
+    load_in_4bit: bool = False
 
     _model: Any = None
     _tokenizer: Any = None
@@ -207,6 +208,7 @@ class HFHooksAdapter:
     _heads: int = 0
     _vocab: int = 0
     _bindings_verified: dict[Stream, bool] = field(default_factory=dict)
+    _architecture_verified: bool = False
 
     # -- loading ------------------------------------------------------------- #
     def load(self) -> HFHooksAdapter:
@@ -220,9 +222,35 @@ class HFHooksAdapter:
 
         self._tokenizer = transformers.AutoTokenizer.from_pretrained(
             self.model_id, revision=self.revision, local_files_only=True)
-        self._model = transformers.AutoModelForCausalLM.from_pretrained(
-            self.model_id, revision=self.revision, local_files_only=True,
-            dtype=dtypes[self.dtype_name]).to(self.device)
+
+        load_kwargs: dict[str, Any] = {
+            "revision": self.revision,
+            "local_files_only": True,
+            # transformers 5 otherwise fetches an attention kernel from the Hub even in
+            # offline mode; NOEMA never reaches the network on the load path.
+            "use_kernels": False,
+            "dtype": dtypes[self.dtype_name],
+        }
+        if self.load_in_4bit:
+            if not str(self.device).startswith("cuda"):
+                raise CapabilityUnsupported(
+                    "4-bit loading needs a CUDA device; set NOEMA_DEVICE=cuda:0",
+                    adapter="hf_hooks")
+            from transformers import BitsAndBytesConfig
+
+            load_kwargs["quantization_config"] = BitsAndBytesConfig(
+                load_in_4bit=True,
+                bnb_4bit_quant_type="nf4",
+                bnb_4bit_use_double_quant=True,
+                bnb_4bit_compute_dtype=dtypes[self.dtype_name],
+            )
+            load_kwargs["device_map"] = {
+                "": self.device if ":" in self.device else f"{self.device}:0"}
+            self._model = transformers.AutoModelForCausalLM.from_pretrained(
+                self.model_id, **load_kwargs)
+        else:
+            self._model = transformers.AutoModelForCausalLM.from_pretrained(
+                self.model_id, **load_kwargs).to(self.device)
         self._model.eval()
 
         cfg = self._model.config
@@ -239,7 +267,7 @@ class HFHooksAdapter:
     @classmethod
     def from_model(cls, model: Any, tokenizer: Any, *, model_id: str | None = None,
                    revision: str = "local", dtype_name: str = "float32",
-                   device: str = "cpu") -> HFHooksAdapter:
+                   device: str = "cpu", load_in_4bit: bool = False) -> HFHooksAdapter:
         """Attach to a model that was constructed in-process instead of loaded from disk.
 
         This exists so a **second architecture** can be exercised without its trained
@@ -254,7 +282,7 @@ class HFHooksAdapter:
         model's wiring rather than of its training.
         """
         adapter = cls(model_id=model_id or "local-model", revision=revision,
-                      dtype_name=dtype_name, device=device)
+                      dtype_name=dtype_name, device=device, load_in_4bit=load_in_4bit)
         adapter._model = model
         adapter._tokenizer = tokenizer
         cfg = model.config
@@ -426,6 +454,14 @@ class HFHooksAdapter:
             verified[Stream.ATTN_SCORES] = False
 
         self._bindings_verified = verified
+        # "Architecture verified" means the residual/attention/MLP layout this adapter
+        # hooks is the one the model actually exposes. `attn_scores` is deliberately not
+        # required: SDPA cannot return weights, and that is reported as its own unsupported
+        # stream rather than making the whole architecture unverified.
+        self._architecture_verified = all(
+            verified.get(stream, False)
+            for stream in (Stream.RESID_PRE, Stream.RESID_POST, Stream.ATTN_OUT,
+                           Stream.MLP_OUT, Stream.LOGITS))
 
     # -- identity ------------------------------------------------------------ #
     @property
@@ -458,6 +494,7 @@ class HFHooksAdapter:
             "family": getattr(self._model.config, "model_type", "unknown"),
             "revision": self.revision,
             "precision": self.dtype_name,
+            "quantization": "nf4_4bit_double" if self.load_in_4bit else "none",
             "tokenizer_revision": self.revision,
             "supported_kinds": ["activation_steer", "activation_ablate", "logit_bias",
                                 "sampling"],
@@ -549,7 +586,7 @@ class HFHooksAdapter:
 
     def decode(self, ids: list[int]) -> str:
         self._require()
-        return self._tokenizer.decode(ids, skip_special_tokens=False)
+        return str(self._tokenizer.decode(ids, skip_special_tokens=False))
 
     # -- the intervention runtime -------------------------------------------- #
     def _install_hooks(
@@ -1021,7 +1058,7 @@ class HFHooksAdapter:
             return self._activations_locked(prompt_ids, config, layers)
 
     def _activations_locked(self, prompt_ids: list[int], config: Config,
-                            layers: Any) -> Any:
+                            layers: Any) -> dict[tuple[int, str], Any]:
         torch = _torch()
         model = self._require()
         blocks = self.blocks()

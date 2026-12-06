@@ -1,0 +1,88 @@
+{
+  "generated_at": "2026-12-06T17:03:13.824727+00:00",
+  "model_id": "Qwen/Qwen2.5-1.5B",
+  "revision": "8faed761d45a263340a0528343f099c05c9a4323",
+  "family": "qwen2",
+  "quantization": "nf4_4bit_double",
+  "architecture_verified": true,
+  "supported_streams": [
+    "attn_out",
+    "logits",
+    "mlp_out",
+    "resid_post",
+    "resid_pre"
+  ],
+  "hidden_size": 1536,
+  "layer_count": 28,
+  "kv_heads": 2,
+  "prompt": "The quick brown fox jumps over",
+  "prompt_ids": [
+    785,
+    3974,
+    13876,
+    38835,
+    34208,
+    916
+  ],
+  "baseline_ids": [
+    279,
+    15678,
+    5562,
+    624,
+    750,
+    1760,
+    2273,
+    363
+  ],
+  "baseline_text": " the lazy dog.\ndef count_vow",
+  "raw_ids": [
+    279,
+    15678,
+    5562,
+    624,
+    750,
+    1760,
+    2273,
+    363
+  ],
+  "raw_text": " the lazy dog.\ndef count_vow",
+  "zero_intervention_equivalent": true,
+  "steer_alpha": 2.0,
+  "steer_ids": [
+    279,
+    279,
+    279,
+    279,
+    198,
+    198,
+    198,
+    198
+  ],
+  "steer_text": " the the the the\n\n\n\n",
+  "steer_changes_output": true,
+  "steer_first_divergence": 1,
+  "alpha_zero_ids": [
+    279,
+    15678,
+    5562,
+    624,
+    750,
+    1760,
+    2273,
+    363
+  ],
+  "alpha_zero_equivalent": true,
+  "cache_position": 14,
+  "timings_seconds": {
+    "baseline": 3.309,
+    "raw": 3.358,
+    "steer": 0.96,
+    "alpha_zero": 0.94
+  },
+  "baseline_tok_per_s": 2.42,
+  "vram": {
+    "free_mb": 2126.8,
+    "allocated_mb": 1108.5,
+    "reserved_mb": 1148.0
+  }
+}

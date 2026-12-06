@@ -22,9 +22,10 @@ comment. So:
 from __future__ import annotations
 
 import time
+from collections.abc import Callable
 from dataclasses import dataclass, field
 from enum import Enum
-from typing import Any, Callable
+from typing import Any
 
 from core.errors import NoemaError
 
@@ -148,7 +149,7 @@ def observe(prompt: str, classify: Classifier | None, *,
         return ShadowDecision(prompt=prompt, intent="unavailable", confidence=0.0,
                               fallback=True, fallback_reason=error.code,
                               latency_ms=(clock() - started) * 1000.0)
-    except Exception as error:  # a shadow must never propagate
+    except Exception as error:  # noqa: BLE001 - a shadow must never propagate
         return ShadowDecision(prompt=prompt, intent="unavailable", confidence=0.0,
                               fallback=True, fallback_reason=type(error).__name__,
                               latency_ms=(clock() - started) * 1000.0)

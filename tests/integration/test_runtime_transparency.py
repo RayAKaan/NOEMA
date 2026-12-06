@@ -327,3 +327,30 @@ class TestDocumentShape:
         # No event may belong to the other reality: they are selected by id, not by order.
         assert all(e.get("reality_id") in (None, second.reality.reality_id)
                    for e in doc["events"])
+
+# --------------------------------------------------------------------------- device metadata
+class TestDeviceMetadata:
+    """The Reality must not call a GPU run a CPU run.
+
+    `execution.device.class` used to be hardcoded to "cpu" while `runtime.engine` said
+    "cuda:0" in the same payload. That is the same class of defect as a hardcoded
+    `simulated: True`: a claim about the run that the run itself contradicts.
+    """
+
+    def test_a_cuda_runtime_is_not_recorded_as_cpu(self):
+        from core.reality.model import RuntimeIdentity
+
+        runtime = RuntimeIdentity(adapter="hf_hooks", version="float16",
+                                  engine="cuda:0", cuda="cuda:0")
+        engine = Engine(FakeModel(), runtime=runtime)
+        result = run(engine, "device metadata")
+        assert result.reality.device.class_name == "cuda"
+        assert result.reality.device.count == 1
+        assert result.reality.runtime.cuda == "cuda:0"
+        assert result.reality.as_dict()["execution"]["device"]["class"] == "cuda"
+
+    def test_the_default_cpu_runtime_stays_cpu(self):
+        engine = make_engine()
+        result = run(engine, "cpu metadata")
+        assert result.reality.device.class_name == "cpu"
+        assert result.reality.device.count == 0

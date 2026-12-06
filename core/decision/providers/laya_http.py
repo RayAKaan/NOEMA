@@ -341,7 +341,8 @@ class LayaHTTPDecisionProvider:
         if route is not None and route not in ("auto", "review"):
             raise InvalidDecisionResponse(f"'route' is {route!r}; expected 'auto' or 'review'")
 
-        usage = payload.get("usage") if isinstance(payload.get("usage"), Mapping) else {}
+        raw_usage = payload.get("usage") if isinstance(payload, Mapping) else None
+        usage: Mapping[Any, Any] = raw_usage if isinstance(raw_usage, Mapping) else {}
         truncated_flag = usage.get("truncated")
         dropped = usage.get("state_tokens_dropped")
         truncated = bool(truncated_flag) or (

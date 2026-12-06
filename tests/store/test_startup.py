@@ -16,7 +16,6 @@ import pytest
 from store.locations import DestinationClass, classify_destination
 from store.migration import MigrationState
 from store.startup import StartupDecision, apply_decision, resolve_startup
-
 from tests.store.test_migration import make_legacy_store
 
 

@@ -1,0 +1,87 @@
+{
+  "generated_at": "2026-12-06T17:49:35.748615+00:00",
+  "health": {
+    "status": "ok",
+    "simulated": false,
+    "adapter": "hf_hooks",
+    "model": "Qwen/Qwen2.5-1.5B",
+    "model_revision": "8faed761d45a263340a0528343f099c05c9a4323",
+    "precision": "float16",
+    "engine": "cuda:0"
+  },
+  "capabilities": {
+    "family": "qwen2",
+    "quantization": "nf4_4bit_double",
+    "architecture_verified": true,
+    "supported_streams": [
+      "attn_out",
+      "logits",
+      "mlp_out",
+      "resid_post",
+      "resid_pre"
+    ],
+    "hidden_size": 1536,
+    "layer_count": 28,
+    "kv_heads": 2,
+    "context_window": 131072
+  },
+  "config": {
+    "model_id": "Qwen/Qwen2.5-1.5B",
+    "model_revision": "8faed761d45a263340a0528343f099c05c9a4323",
+    "tokenizer_hash": "sha256:af3d2fb5e011ceda2f4e2a80b6b844ee",
+    "precision": "float16"
+  },
+  "dry_run_plan_kind": "recompute",
+  "dry_run_digest": "sha256:77898af068a51adc99a318e50161386b1c8fc088410fb2e5083c50cb0dc5563b",
+  "executed_digest": "sha256:77898af068a51adc99a318e50161386b1c8fc088410fb2e5083c50cb0dc5563b",
+  "execution_device": {
+    "gpu": null,
+    "vram_gb": null,
+    "count": 1,
+    "class": "cuda"
+  },
+  "execution_runtime": {
+    "adapter": "hf_hooks",
+    "version": "float16",
+    "engine": "cuda:0",
+    "engine_version": null,
+    "cuda": "cuda:0"
+  },
+  "execute_seconds": 2.21,
+  "simulated": false,
+  "reality_id": "r_179657937351285bf58a916",
+  "generated_ids": [
+    279,
+    15678,
+    5562,
+    624,
+    750,
+    1760,
+    2273,
+    363
+  ],
+  "generated_text": " the lazy dog.\ndef count_vow",
+  "persisted_generated_ids": [
+    279,
+    15678,
+    5562,
+    624,
+    750,
+    1760,
+    2273,
+    363
+  ],
+  "cache_position": 14,
+  "checks": {
+    "health_simulated_false": true,
+    "caps_architecture_verified": true,
+    "eight_tokens": true,
+    "execution_simulated_false": true,
+    "persisted_matches": true,
+    "matches_raw_baseline": true,
+    "dry_run_digest_matches": true,
+    "device_class_is_cuda": true,
+    "runtime_cuda_matches_engine": true
+  },
+  "ok": true
+}

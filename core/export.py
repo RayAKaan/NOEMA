@@ -18,7 +18,8 @@ from __future__ import annotations
 import json
 import re
 import unicodedata
-from typing import Any, Iterable, Sequence
+from collections.abc import Iterable, Sequence
+from typing import Any
 
 _SAFE = re.compile(r"[^A-Za-z0-9._-]+")
 

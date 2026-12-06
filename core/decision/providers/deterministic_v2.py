@@ -166,8 +166,8 @@ class _Lexicon:
             self.phrases.setdefault(words[0], []).append((words, cue.label, cue.weight))
         #: Unigram keys grouped by first character, so the typo search never scans the lexicon.
         self.by_initial: dict[str, list[str]] = {}
-        for key in self.unigrams:
-            self.by_initial.setdefault(key[:1], []).append(key)
+        for unigram in self.unigrams:
+            self.by_initial.setdefault(unigram[:1], []).append(unigram)
         self.size = len(deduped)
         self.phrase_count = sum(len(v) for v in self.phrases.values())
 

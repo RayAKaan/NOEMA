@@ -29,11 +29,12 @@ Design decisions worth knowing:
 from __future__ import annotations
 
 import itertools
+from collections.abc import Callable, Iterable, Sequence
 from dataclasses import dataclass, field
-from typing import Any, Callable, Iterable, Sequence
+from typing import Any
 
 from core.errors import NoemaError
-from core.reality.model import RelationType, Reality, new_id
+from core.reality.model import Reality, RelationType, new_id
 from core.schema.intervention import Config
 
 
@@ -138,7 +139,7 @@ def _axis_grid(alphas: Sequence[float] | None, temperatures: Sequence[float] | N
     if not axes:
         return [{}]
     keys = [k for k, _ in axes]
-    return [dict(zip(keys, combo)) for combo in itertools.product(*[v for _, v in axes])]
+    return [dict(zip(keys, combo, strict=True)) for combo in itertools.product(*[v for _, v in axes])]
 
 
 def plan_fanout(
@@ -156,7 +157,10 @@ def plan_fanout(
     """Turn a request into a priced plan, or refuse with a reason and a number."""
     if max_new_tokens < 1:
         raise FanoutRefused("max_new_tokens must be at least 1")
-    grid = _axis_grid(alphas, temperatures, seeds)
+    grid = _axis_grid(
+        None if alphas is None else list(alphas),
+        None if temperatures is None else list(temperatures),
+        None if seeds is None else list(seeds))
     if n is not None:
         if n < 2:
             raise FanoutRefused("a fan-out needs at least two variants; use a branch for one")

@@ -140,7 +140,36 @@ cd ..
 $env:PATH="H:\noema\.venv\Scripts;$env:PATH"; .\.venv\Scripts\python.exe tools\quality_baseline.py check
 ```
 
-## 9. What "simulated" means
+## 9. Real model on the GPU (opt-in)
+
+The default adapter is still `fakemodel`. Real weights use a separate environment
+(`.venv-gpu`: torch 2.14.1+cu126, transformers 5.26.0, bitsandbytes 0.50.2) and a separate
+cache, and every load runs offline:
+
+```powershell
+$env:NOEMA_ADAPTER = "hf"
+$env:NOEMA_MODEL_ID = "Qwen/Qwen2.5-1.5B"
+$env:NOEMA_MODEL_REVISION = "8faed761d45a263340a0528343f099c05c9a4323"
+$env:NOEMA_DEVICE = "cuda:0"
+$env:NOEMA_DTYPE = "float16"
+$env:NOEMA_LOAD_IN_4BIT = "1"
+$env:HF_HOME = "H:\noema-model-cache"
+$env:HF_HUB_OFFLINE = "1"
+$env:TRANSFORMERS_OFFLINE = "1"
+```
+
+- `NOEMA_ADAPTER=hf` selects `HFHooksAdapter`; `NOEMA_LOAD_IN_4BIT=1` applies NF4 with double
+  quantisation. Remove that flag and the model must fit in fp16 whole.
+- The adapter forces `use_kernels=False`; without it transformers 5.26 tries to fetch a remote
+  rotary kernel and fails offline.
+- This host is CONDITIONAL (4-6 GiB band): one model at a time. Run
+  `.\.venv-gpu\Scripts\python.exe experiments\real_model\verify_windows_host.py --model Qwen/Qwen2.5-1.5B --json <path>`
+  first. Do not load below 4 GiB available, and do not run gpt2 alongside the NOEMA backend.
+- Expect ~46-75 s load, ~8 s for the first call, then ~11.5 tok/s decode, ~1.1 GB VRAM.
+  `attn_scores` is unavailable on Qwen2 under SDPA by design.
+- Full evidence and caveats: `docs/GPU_HOST_QUALIFICATION.md`.
+
+## 10. What "simulated" means
 
 The default adapter is the project's deterministic `fakemodel` (`fake-16`, revision `fake-r1`).
 Generation is a placeholder sequence, labelled `simulated: true` on every payload and by the

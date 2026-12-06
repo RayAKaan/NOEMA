@@ -21,7 +21,6 @@ from core.retry import (
 )
 from core.schema.intervention import Config
 from store.attempts import (
-    AttemptInFlight,
     AttemptStore,
     AttemptUncertain,
     RetryPlanChanged,
@@ -231,7 +230,7 @@ def test_a_missing_parent_is_reported_not_guessed_at(rig):
                                       max_new_tokens=4)).reality
     store.put(parent)
     attempt = record_attempt(engine=engine, attempts=attempts,
-                             ids=list(parent.token_history.all_ids) + [7], text=" more",
+                             ids=[*list(parent.token_history.all_ids), 7], text=" more",
                              parent=parent, continuation=True,
                              parent_token_count=len(parent.token_history.all_ids))
     attempts.mark_running(attempt.attempt_id)
@@ -289,7 +288,7 @@ def test_a_sequence_that_would_change_is_refused(rig):
                                       max_new_tokens=4)).reality
     store.put(parent)
     ids = list(parent.token_history.all_ids) + list(adapter.encode(" second"))
-    tampered = ids[:-1] + [(ids[-1] + 1) % 5000]
+    tampered = [*ids[:-1], (ids[-1] + 1) % 5000]
     attempt = record_attempt(engine=engine, attempts=attempts, ids=tampered, text=" second",
                              parent=parent, continuation=True,
                              parent_token_count=len(parent.token_history.all_ids))

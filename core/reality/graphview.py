@@ -27,10 +27,11 @@ from __future__ import annotations
 
 import time
 import unicodedata
+from collections.abc import Iterable, Sequence
 from dataclasses import dataclass, field
-from typing import Any, Iterable, Sequence
+from typing import Any
 
-from core.reality.model import Reality, RelationType, RealityState
+from core.reality.model import Reality, RealityState, RelationType
 
 # Documented budget for the server-side view build, per graph size. The browser layout budget
 # lives in web/src/graph/layout.ts and is measured separately.

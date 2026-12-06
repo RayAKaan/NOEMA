@@ -7,14 +7,22 @@ continuation from text the model never produced.
 
 from __future__ import annotations
 
-import json
-
 import pytest
 
 from adapters.fakemodel import FakeModel
 from core.document import (
-    KIND_EDITED, KIND_GENERATED, KIND_USER, DocumentError, append_generated, append_user,
-    digest_of, edit_segment, export_text, new_document, remove_segment, summary_of,
+    KIND_EDITED,
+    KIND_GENERATED,
+    KIND_USER,
+    DocumentError,
+    append_generated,
+    append_user,
+    digest_of,
+    edit_segment,
+    export_text,
+    new_document,
+    remove_segment,
+    summary_of,
 )
 from core.engine import BranchRequest, Engine
 from core.reality.model import RuntimeIdentity
