@@ -188,6 +188,25 @@ class Handler(http.server.SimpleHTTPRequestHandler):
             return self._proxy("POST")
         self.send_error(405)
 
+    # The API is not GET/POST only: documents are updated with PATCH (append/edit), and the
+    # proxy is the browser's single origin. Before these existed, `PATCH /api/documents/{id}`
+    # reached `BaseHTTPRequestHandler`, which answers 501 with an HTML error page; the client
+    # then failed to parse it as JSON and the manuscript silently never gained the segment.
+    def do_PATCH(self) -> None:
+        if self.path.startswith("/api/"):
+            return self._proxy("PATCH")
+        self.send_error(405)
+
+    def do_PUT(self) -> None:
+        if self.path.startswith("/api/"):
+            return self._proxy("PUT")
+        self.send_error(405)
+
+    def do_DELETE(self) -> None:
+        if self.path.startswith("/api/"):
+            return self._proxy("DELETE")
+        self.send_error(405)
+
     def end_headers(self) -> None:
         self.send_header("Cache-Control", "no-store")
         super().end_headers()
