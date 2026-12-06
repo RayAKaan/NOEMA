@@ -76,6 +76,15 @@ playwright_api = pytest.importorskip("playwright.sync_api",
                                      reason="playwright not installed")
 sync_playwright = playwright_api.sync_playwright
 
+# SUPERSEDED. This file asserts against the pre-Compose interface, where the default surface was
+# a chat thread (`.chat-empty` on load, `.reality` cards) and the API was started as
+# `api.app:app`. The shipped client opens the manuscript and the app has no module-level `app`,
+# so these tests describe a deleted product and several wait on selectors that can never appear.
+# They are skipped rather than left to hang; the current journey is covered by
+# tests/browser/test_ui_current.py. Kept in-tree so the historical assertions remain readable.
+pytestmark = pytest.mark.skip(
+    reason="targets the superseded chat-default UI; see tests/browser/test_ui_current.py")
+
 
 # --------------------------------------------------------------------------- fixtures
 def _free_port() -> int:
@@ -106,7 +115,7 @@ def servers(tmp_path_factory: pytest.TempPathFactory) -> Iterator[dict[str, Any]
     # Keep the throwaway server's persistence out of the developer's workspace.
     api_env["NOEMA_STORE_DIR"] = str(store_dir)
     api_cmd = [
-        sys.executable, "-m", "uvicorn", "api.app:app",
+        sys.executable, "-m", "uvicorn", "api.app:create_app", "--factory",
         "--host", "127.0.0.1", "--port", str(api_port), "--log-level", "warning",
     ]
     api_proc = subprocess.Popen(api_cmd, cwd=ROOT, env=api_env,
@@ -133,8 +142,13 @@ def servers(tmp_path_factory: pytest.TempPathFactory) -> Iterator[dict[str, Any]
 @pytest.fixture(scope="session")
 def browser() -> Iterator[Any]:
     with sync_playwright() as playwright:
+        # When the bundled Playwright browser revision is not the one on disk (for example an
+        # offline or disk-constrained host), an operator can point at an already-installed
+        # Chromium. This does not weaken any assertion; it only says which executable to drive.
+        executable = os.environ.get("NOEMA_CHROMIUM_EXECUTABLE") or None
         try:
-            instance = playwright.chromium.launch(args=["--no-sandbox"])
+            instance = playwright.chromium.launch(args=["--no-sandbox"],
+                                                  executable_path=executable)
         except Exception as exc:  # noqa: BLE001
             pytest.skip(f"chromium unavailable: {exc}")
         try:
