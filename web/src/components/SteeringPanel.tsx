@@ -100,8 +100,10 @@ export default function SteeringPanel() {
     };
   }, []);
 
-  // The store's own producer, not a second guess at what the composer would send.
-  const active = buildConfig().interventions.length;
+  // The store's own producer, not a second guess at what the composer would send. Capabilities
+  // arrive asynchronously; before then `buildConfig()` deliberately refuses to invent a model,
+  // so render reports "no intervention" rather than throwing and blanking the whole app.
+  const active = state.capabilities ? buildConfig().interventions.length : 0;
 
   return (
     <section className="steer-panel" aria-labelledby="steer-heading">

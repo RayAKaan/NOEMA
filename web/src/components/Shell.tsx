@@ -7,6 +7,7 @@
  */
 
 import { useEffect, useState } from "react";
+import { createPortal } from "react-dom";
 import { hashFor } from "../state/deepLink";
 import type { Mode } from "../state/store";
 import { useStore } from "../state/store";
@@ -83,24 +84,30 @@ export function Rail() {
         </div>
       </div>
     </nav>
-    <div id="conversations-panel">
-      <ConversationsPanel
-        open={panelOpen}
-        activeId={state.conversationId || null}
-        onClose={() => setPanelOpen(false)}
-        onNew={() => {
-          actions.newConversation();
-          setPanelOpen(false);
-        }}
-        onSelect={(id) => {
-          // D-4: the URL is the durable reference. Selecting a conversation writes the hash
-          // and lets the deep-link machine perform the load, so a reload restores the same
-          // view rather than a different one.
-          window.location.hash = hashFor(id);
-          setPanelOpen(false);
-        }}
-      />
-    </div>
+    {/* Portaled to <body>: the panel is a fixed overlay, but as a direct child of `.shell` its
+        wrapper still claimed a grid track and pushed `.shell-main` onto a second row (the graph
+        canvas then measured 0px wide). A portal keeps the shell's three columns intact. */}
+    {createPortal(
+      <div id="conversations-panel">
+        <ConversationsPanel
+          open={panelOpen}
+          activeId={state.conversationId || null}
+          onClose={() => setPanelOpen(false)}
+          onNew={() => {
+            actions.newConversation();
+            setPanelOpen(false);
+          }}
+          onSelect={(id) => {
+            // D-4: the URL is the durable reference. Selecting a conversation writes the hash
+            // and lets the deep-link machine perform the load, so a reload restores the same
+            // view rather than a different one.
+            window.location.hash = hashFor(id);
+            setPanelOpen(false);
+          }}
+        />
+      </div>,
+      document.body,
+    )}
     </>
   );
 }

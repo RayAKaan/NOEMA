@@ -302,6 +302,9 @@ export default function ExploreView() {
  */
 function ExploreFanout({ parentId }: { parentId: string | null }) {
   const { state, actions, buildConfig } = useStore();
+  // Capabilities arrive asynchronously; until they do, `buildConfig()` refuses to invent a
+  // model. Render nothing for that brief window rather than throwing during render.
+  if (!state.capabilities) return null;
   return (
     <FanoutPanel
       conversationId={state.conversationId}
