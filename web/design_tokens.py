@@ -1,8 +1,8 @@
 """Design tokens (Track F, visual half).
 
-Encodes the standing visual direction: near-black ground, vermilion/copper accents, organic
-and spatial, luminous origins, faint unexplored paths. Explicitly *not* generic SaaS, not a
-flowchart, and no blue-purple-teal.
+Encodes the selected visual direction (v3 Direction C, Editorial Research): warm paper ground,
+oxblood/amber/forest marks, editorial serif for prose, and monospace for measured values.
+Explicitly *not* generic SaaS, not a flowchart, and not a dark instrument panel.
 
 Two rules with teeth:
 
@@ -18,44 +18,40 @@ from __future__ import annotations
 
 DESIGN_TOKENS: dict[str, dict[str, str]] = {
     "colour": {
-        # Ground: near-black, warm-shifted so it reads as depth rather than void.
-        "--noema-bg": "#0B0A09",
-        "--noema-bg-raised": "#141210",
-        "--noema-bg-inset": "#070706",
-        "--noema-line": "#2A2521",
-        "--noema-line-strong": "#3D3630",
+        # Ground: warm paper. The selected Direction C identity treats the manuscript as the
+        # object and the interface as its margin, so the base is stock, not a dark void.
+        "--noema-bg": "#F7F2E8",
+        "--noema-bg-raised": "#FBF8F1",
+        "--noema-bg-inset": "#EFE7D9",
+        "--noema-line": "#D8CDBE",
+        "--noema-line-strong": "#B8A995",
 
-        # Accents: vermilion and copper. Chosen because they read as heat/attention, not
-        # as "success" or "brand", and they are not on the blue-purple-teal axis.
-        "--noema-vermilion": "#E8552F",
-        "--noema-vermilion-dim": "#A63A20",
-        "--noema-copper": "#C98B5E",
-        "--noema-copper-dim": "#8A5F3E",
-        "--noema-ember": "#F2A65A",
+        # Accents: oxblood is the primary editorial mark; amber and forest carry state.
+        "--noema-vermilion": "#7A2E2E",
+        "--noema-vermilion-dim": "#8F3939",
+        "--noema-copper": "#8A5A2B",
+        "--noema-copper-dim": "#6E4A24",
+        "--noema-ember": "#805B28",
 
-        # Text.
-        #
-        # Phase 0.9.1 raised the two dimmest steps: measured against --bg, #6E645C was 3.43:1 and
-        # #4A423B was 2.01:1, both below the 4.5:1 AA minimum for normal text, and between them
-        # they carried the rail's own labels, column counts, field keys and graph captions. The
-        # values below are the ones the rendered interface is now audited against.
-        "--noema-text": "#EDE6DE",
-        "--noema-text-muted": "#A69C92",
-        "--noema-text-faint": "#8C867C",     # 5.48:1 on --bg, 5.18:1 on --bg-raised
-        "--noema-text-ghost": "#847E74",     # 4.91:1 on --bg; the dimmest legible step
+        # Text. Measured against the paper ground:
+        #   text 15.38:1 · muted 6.38:1 · faint 5.45:1 · ghost 5.13:1
+        "--noema-text": "#1E1B16",
+        "--noema-text-muted": "#5F574B",
+        "--noema-text-faint": "#6A6154",
+        "--noema-text-ghost": "#6E6558",
 
-        # States. Deliberately low-saturation except for refusal, which must be loud.
-        "--noema-ok": "#7A8B6F",
-        "--noema-warn": "#C98B5E",
-        "--noema-refused": "#CF5B48",        # text-safe; the line value below is for borders
+        # States. Refusal stays loud; simulated uses a restrained violet.
+        "--noema-ok": "#2F5D50",
+        "--noema-warn": "#8A5A2B",
+        "--noema-refused": "#9B2C2C",
         "--noema-refused-line": "#B33A2B",
 
-        # Origin luminescence: the glowing point where a trajectory begins.
-        "--noema-origin-glow": "rgba(232, 85, 47, 0.55)",
-        "--noema-path-unexplored": "rgba(201, 139, 94, 0.22)",
+        # Origin mark: a quiet oxblood tint rather than a glow.
+        "--noema-origin-glow": "rgba(122, 46, 46, 0.22)",
+        "--noema-path-unexplored": "rgba(122, 46, 46, 0.14)",
 
-        # Simulated content: a violet-free caution tint, applied as a border only.
-        "--noema-simulated": "#9D7FB8",      # clears 4.5:1 on --bg-raised as well as --bg
+        # Simulated content: still distinct from real, still legible on paper.
+        "--noema-simulated": "#6F5682",
     },
     "type": {
         # Monospace: technical labels, ids, hashes, alphas, token counts, control surfaces.
@@ -63,7 +59,7 @@ DESIGN_TOKENS: dict[str, dict[str, str]] = {
         # Editorial: prose the model produced, and explanatory copy.
         "--noema-font-body": "'Newsreader', 'Source Serif 4', Georgia, serif",
         "--noema-font-size-mono": "12.5px",
-        "--noema-font-size-body": "16.5px",
+        "--noema-font-size-body": "18.5px",
         "--noema-line-height-body": "1.62",
         "--noema-tracking-mono": "0.02em",
         "--noema-tracking-label": "0.08em",

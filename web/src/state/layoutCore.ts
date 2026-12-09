@@ -20,14 +20,16 @@ export interface PanelLimits {
   fallback: number;
 }
 
-export const RAIL_LIMITS: PanelLimits = { min: 56, max: 220, fallback: 72 };
-export const DOCK_LIMITS: PanelLimits = { min: 248, max: 560, fallback: 306 };
+export const RAIL_LIMITS: PanelLimits = { min: 200, max: 320, fallback: 228 };
+export const DOCK_LIMITS: PanelLimits = { min: 280, max: 560, fallback: 332 };
 
 export interface LayoutState {
   arrangement: Arrangement;
   rail: number;
   /** Narrow screens only: the dock becomes a sheet, and this is whether the sheet is up. */
   dockOpen: boolean;
+  /** Wide screens only: the dock is hidden without changing its remembered width. */
+  dockCollapsed: boolean;
   dock: number;
 }
 
@@ -37,15 +39,15 @@ export const ARRANGEMENTS: Record<
 > = {
   compose: {
     mode: "chat",
-    dock: 320,
+    dock: 348,
     label: "Compose",
-    hint: "writing canvas with steering beside it",
+    hint: "writing canvas with the instrument rail beside it",
   },
   explore: {
     mode: "explore",
-    dock: 300,
+    dock: 320,
     label: "Explore",
-    hint: "alternatives and fan-out across the width",
+    hint: "alternatives, siblings and the Reality field",
   },
   inspect: {
     mode: "graph",
@@ -62,6 +64,7 @@ export function defaultLayout(): LayoutState {
     arrangement: "compose",
     rail: RAIL_LIMITS.fallback,
     dockOpen: true,
+    dockCollapsed: false,
     dock: ARRANGEMENTS.compose.dock,
   };
 }
@@ -88,6 +91,7 @@ export function readLayout(raw: string | null | undefined): LayoutState {
     arrangement,
     rail: clampWidth(Number(value.rail ?? RAIL_LIMITS.fallback), RAIL_LIMITS),
     dockOpen: value.dockOpen !== false,
+    dockCollapsed: value.dockCollapsed === true,
     dock: clampWidth(Number(value.dock ?? ARRANGEMENTS[arrangement].dock), DOCK_LIMITS),
   };
 }
@@ -97,6 +101,7 @@ export function serializeLayout(state: LayoutState): string {
     arrangement: state.arrangement,
     rail: clampWidth(state.rail, RAIL_LIMITS),
     dockOpen: state.dockOpen,
+    dockCollapsed: state.dockCollapsed,
     dock: clampWidth(state.dock, DOCK_LIMITS),
   });
 }

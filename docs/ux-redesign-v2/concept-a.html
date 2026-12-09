@@ -1,0 +1,98 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NOEMA Concept A - Generative Cartography</title>
+<style>
+:root{--bg:#0f0d0b;--paper:#171412;--paper2:#1d1917;--ink:#efe7de;--muted:#a89d90;--faint:#7e756c;--line:#332c27;--copper:#d38a5a;--verm:#e86a4a;--ok:#8ba37a;--mono:ui-monospace,"IBM Plex Mono",monospace;--serif:"Source Serif 4",Georgia,serif;--sans:"Aptos","Segoe UI",system-ui,sans-serif;}
+*{box-sizing:border-box} body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 var(--sans)} 
+.shell{display:grid;grid-template-columns:260px 1fr;min-height:100vh}
+.rail{border-right:1px solid var(--line);padding:28px 20px;background:linear-gradient(180deg,#141110,#0f0d0b)}
+.brand{font:600 28px/1 var(--serif);letter-spacing:.02em;margin-bottom:6px}.brand small{color:var(--verm)}
+.sub{color:var(--muted);font-size:12px;margin-bottom:28px;max-width:180px}
+.nav button{display:flex;width:100%;align-items:center;gap:10px;padding:10px 0;border:0;border-bottom:1px solid #221d1a;background:none;color:var(--muted);font:500 14px var(--sans);text-align:left}
+.nav button.on{color:var(--ink)} .nav .n{font:11px var(--mono);color:var(--faint);width:18px}
+.section{margin-top:28px;font:11px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--faint)}
+.item{padding:12px 0;border-bottom:1px solid #1f1b19}.item strong{display:block;font-size:13px;font-weight:500;color:var(--ink)} .item span{font:11px var(--mono);color:var(--muted)}
+.main{padding:28px 32px}.top{display:flex;justify-content:space-between;align-items:end;border-bottom:1px solid var(--line);padding-bottom:16px;margin-bottom:24px}
+.kicker{font:11px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--copper)} h1{font:500 40px/1.05 var(--serif);margin:6px 0 0;max-width:760px}
+.meta{display:flex;gap:10px;align-items:center;color:var(--muted);font-size:12px}.pill{border:1px solid #4a3a30;color:var(--copper);padding:6px 10px;border-radius:999px;font:11px var(--mono)}
+.grid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(340px,.8fr);gap:24px}
+.paper{background:var(--paper);border:1px solid var(--line);padding:28px}.paper h2{font:11px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--faint);margin:0 0 18px}
+.manuscript{font:20px/1.7 var(--serif);color:#e7ddd1;max-width:760px}
+.seg{margin:0 0 18px}.seg.user{color:#f2ebe2}.seg.gen{padding-left:18px;border-left:2px solid #5a3b2c}
+.tag{display:inline-flex;gap:8px;font:10px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+.composer{margin-top:24px;border-top:1px solid var(--line);padding-top:18px}.composer label{display:block;font-size:13px;color:var(--muted);margin-bottom:10px}
+.box{background:#100e0d;border:1px solid #3a3029;min-height:84px;padding:14px;color:#cfc3b5;font:15px/1.6 var(--sans)}
+.actions{display:flex;gap:10px;margin-top:12px;align-items:center}.primary{background:var(--verm);color:#1a100d;border:0;padding:11px 18px;font:600 13px var(--sans)} .ghost{background:none;border:1px solid #3a3029;color:var(--ink);padding:10px 14px;font:13px var(--sans)}
+.hint{margin-left:auto;color:var(--muted);font-size:12px}
+.side .card{background:var(--paper);border:1px solid var(--line);padding:18px;margin-bottom:16px}
+.row{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid #211d1b;font-size:13px}.row span{color:var(--muted)} .row code{font:11px var(--mono);color:#d7c7b8}
+.map{height:260px;background:radial-gradient(circle at 30% 30%,#2a1f1a,#12100f 60%);border:1px solid #3a2e28;position:relative;overflow:hidden}
+.node{position:absolute;width:12px;height:12px;border-radius:50%;background:var(--copper);box-shadow:0 0 0 6px rgba(211,138,90,.08)} .node.sel{background:var(--verm);width:16px;height:16px;box-shadow:0 0 0 10px rgba(232,106,74,.12)}
+.edge{position:absolute;height:1px;background:#6a4a3a;transform-origin:left center}
+.label{position:absolute;font:10px var(--mono);color:#cdbdad}
+</style></head>
+<body>
+<div class="shell">
+  <aside class="rail">
+    <div class="brand">N<small>o</small>ema</div>
+    <div class="sub">An inference workspace for writing, branching, and inspecting generations.</div>
+    <nav class="nav">
+      <button class="on"><span class="n">1</span>Write</button>
+      <button><span class="n">2</span>Map</button>
+      <button><span class="n">3</span>Inspect</button>
+      <button><span class="n">4</span>Compare</button>
+    </nav>
+    <div class="section">This manuscript</div>
+    <div class="item"><strong>Harbour draft</strong><span>3 generations · selected: "Dawn scene"</span></div>
+    <div class="item"><strong>Previous branch</strong><span>alternative ending · 2 minutes ago</span></div>
+    <div class="section">Workspace</div>
+    <div class="item"><span>Search / Commands  ⌘K</span></div>
+    <div class="item"><span>Settings & model</span></div>
+  </aside>
+  <main class="main">
+    <div class="top">
+      <div><div class="kicker">Write</div><h1>The harbour was quiet before the first ferry.</h1></div>
+      <div class="meta"><span class="pill">Real model · Qwen2.5 1.5B</span><span>Saved</span></div>
+    </div>
+    <div class="grid">
+      <section class="paper">
+        <h2>Manuscript</h2>
+        <div class="manuscript">
+          <p class="seg user"><span class="tag">You wrote</span><br>The harbour was quiet before the first ferry.</p>
+          <p class="seg gen"><span class="tag">Generated continuation · from selected point</span><br>Fog held the masts in place like unfinished sentences, and the water kept returning the same dark answer to every light along the quay.</p>
+        </div>
+        <div class="composer">
+          <label>Continue from the selected generation. Enter generates. Shift+Enter adds a line.</label>
+          <div class="box">Write what should happen next...</div>
+          <div class="actions"><button class="primary">Generate continuation</button><button class="ghost">Branch alternative</button><button class="ghost">Advanced settings</button><span class="hint">24 tokens · greedy · no intervention</span></div>
+        </div>
+      </section>
+      <aside class="side">
+        <div class="card"><h2>Selected generation</h2>
+          <div class="row"><span>Label</span><strong>Dawn scene</strong></div>
+          <div class="row"><span>Origin</span><strong>Generated from your prompt</strong></div>
+          <div class="row"><span>Length</span><strong>24 new tokens</strong></div>
+          <div class="row"><span>Parent</span><strong>Root generation</strong></div>
+          <div class="actions" style="margin-top:14px"><button class="ghost">Inspect details</button><button class="ghost">Compare</button></div>
+        </div>
+        <div class="card"><h2>Map preview</h2>
+          <div class="map">
+            <div class="edge" style="left:60px;top:140px;width:120px;transform:rotate(-25deg)"></div>
+            <div class="edge" style="left:170px;top:92px;width:120px;transform:rotate(18deg)"></div>
+            <div class="edge" style="left:170px;top:92px;width:110px;transform:rotate(55deg)"></div>
+            <div class="node" style="left:54px;top:134px"></div>
+            <div class="node sel" style="left:164px;top:84px"></div>
+            <div class="node" style="left:286px;top:120px"></div>
+            <div class="node" style="left:255px;top:176px;background:#8ba37a"></div>
+            <div class="label" style="left:34px;top:154px">Prompt</div>
+            <div class="label" style="left:148px;top:58px">Dawn scene (selected)</div>
+            <div class="label" style="left:276px;top:138px">Alternative</div>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </main>
+</div>
+</body></html>

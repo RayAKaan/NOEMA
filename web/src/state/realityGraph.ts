@@ -22,6 +22,7 @@ import { getGraph, getReality } from "../lib/api";
 
 
 import type {
+  GraphCluster,
   GraphIndex,
   GraphNode as WireGraphNode,
   PositionMask,
@@ -71,6 +72,8 @@ export interface RealityDetails {
   steps: Reality["execution"]["steps"];
   invariants: string[] | null;
   simulated: boolean;
+  created_at: number | null;
+  completed_at: number | null;
 }
 
 export interface GraphNode {
@@ -83,6 +86,12 @@ export interface GraphNode {
   cache_mode: string;
   gen_tokens: number;
   parent_ids: string[];
+  sibling_ids: string[];
+  cycle_id: string | null;
+  alpha: number;
+  steered: boolean;
+  tokens: number;
+  hidden_children: number;
   simulated: boolean;
   /** null until fetched — the UI must render this as "not loaded", never as empty. */
   details: RealityDetails | null;
@@ -99,6 +108,7 @@ export interface GraphEdge {
 export interface RealityGraph {
   nodes: GraphNode[];
   edges: GraphEdge[];
+  clusters: GraphCluster[];
   simulated: boolean;
 }
 
@@ -118,7 +128,7 @@ export function toRealityGraph(wire: GraphIndex): RealityGraph {
   const relations: RelationType[] = ["root", "continuation", "fork", "fanout", "combine"];
   return {
     nodes: (wire.nodes ?? []).map((n: WireGraphNode): GraphNode => ({
-      id: n.id,
+      id: n.id ?? n.reality_id ?? "",
       label: n.label,
       state: states.includes(n.state as RealityState) ? (n.state as RealityState) : "completed",
       relation: relations.includes(n.relation as RelationType) ? (n.relation as RelationType) : "continuation",
@@ -127,12 +137,19 @@ export function toRealityGraph(wire: GraphIndex): RealityGraph {
       cache_mode: n.cache_mode,
       gen_tokens: n.gen_tokens,
       parent_ids: n.parent_ids ?? [],
+      sibling_ids: n.sibling_ids ?? [],
+      cycle_id: n.cycle_id ?? null,
+      alpha: n.alpha ?? 0,
+      steered: Boolean(n.steered),
+      tokens: n.tokens ?? n.gen_tokens,
+      hidden_children: n.hidden_children ?? 0,
       simulated: Boolean(n.simulated),
       details: null,
       details_status: "idle",
       details_error: null,
     })),
     edges: (wire.edges ?? []).map((e) => ({ from: e.from, to: e.to, kind: e.kind })),
+    clusters: wire.clusters ?? [],
     simulated: (wire.nodes ?? []).every((n: WireGraphNode) => n.simulated),
   };
 }
@@ -239,7 +256,7 @@ type GraphAction =
   | { type: "reset" };
 
 const initialState: GraphState = {
-  graph: { nodes: [], edges: [], simulated: true },
+  graph: { nodes: [], edges: [], clusters: [], simulated: true },
   conversationId: null,
   status: "idle",
   error: null,
@@ -414,5 +431,7 @@ export function normaliseDetails(doc: Reality): RealityDetails {
     steps: doc?.execution?.steps ?? [],
     invariants: doc.invariants ?? null,
     simulated: Boolean(doc.simulated),
+    created_at: doc.created_at ?? null,
+    completed_at: doc.completed_at ?? null,
   };
 }

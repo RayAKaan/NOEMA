@@ -1,4 +1,31 @@
-# NOEMA — OpenCode handoff
+# NOEMA â€” OpenCode handoff
+
+## 2026-12-09 Phase 7 release-readiness update (feature/ux-redesign)
+
+- Assessment: **READY WITH LIMITATIONS** - `docs/ux-redesign-v3/PHASE_7_RELEASE_ASSESSMENT.md`.
+- Graph schema parity/clustering, cluster focus, desktop dock collapse, comparison hardening and
+  Qwen 4-bit real-runtime verification are complete.
+- axe-core covers nine surfaces; legacy browser coverage is migrated and the old module retired
+  (`PHASE_7_LEGACY_BROWSER_MIGRATION.md`).
+- Visual gate: `python tools/visual_regression.py`; nine deterministic scenarios, zero pixel or
+  geometry changes in the final run. Procedure: `tests/visual/README.md`.
+- CSS cleanup removed 139 source lines, 53 rules and 3 `!important` declarations; built CSS is
+  105,970 bytes with no visual change.
+- Shared SQLite access is serialised. The logged runtime 500 is fixed and regression-tested; an
+  unreproduced document PATCH 404 remains a documented residual risk.
+- Final gates: Python 1,117 passed / 28 skipped; Node 68 passed; browser 42 passed; axe 9
+  surfaces passed; visual 9/9; typecheck and `build:single` pass.
+- No commit, push, reset or clean was performed.
+
+## 2026-12-07 UX redesign update (feature/ux-redesign)
+
+- Shell/navigation redesigned: persistent library rail + Compose/Explore/Inspect destinations; Compare is contextual (reachable via command palette/selection flows). Old top-bar arrangement switch and `Alt+1/2/3` arrangement shortcuts removed; destination shortcuts are `1-4`.
+- New UI components: `CommandPalette.tsx` (cmdk), `SettingsPanel.tsx`, `Onboarding.tsx`, `RealityContextMenu.tsx`, `InstrumentDock.tsx`, `ui.tsx`; preferences persisted (`web/src/state/preferences.ts`).
+- Dependencies added in `web/`: `cmdk@1.1.1`, `lucide-react@1.88.0` (see `docs/UX_OPEN_SOURCE_COMPONENT_AUDIT.md`).
+- Comparison text diff now renders two columns from the backend's recorded `difflib` opcodes: shared text stays plain and only changed spans are marked, with the old shared/A-only/B-only blocks retained as a fallback.
+- Verification (latest pass): `npm run typecheck`, `npm run build:single`, 54 bundled Node tests, `tests/browser/test_ui_current.py` (10 passed), and full non-real pytest (no failures). Source files normalized to UTF-8/LF after earlier CRLF drift.
+- Still not fully complete per mission: automated axe-core/CI a11y gate, legacy browser unique-coverage migration, visual regression gate, real-model runtime verification, collapsible desktop margin, genealogy clustering beyond ~50 realities, and full `app.css` consolidation.
+
 
 Written 2026-11-18 in the Arena/LM-Arena sandbox (Linux x86_64, Node 20.20.2, npm 10.8.2,
 Python 3.13). The owner works on Windows. Everything below is stated as either *executed here*
@@ -9,7 +36,7 @@ or *not executed here*; nothing is inferred from a previous report.
 NOEMA is a steerable writing-and-exploration instrument over a transformer's residual stream.
 Every generation is a **Reality**: an immutable record with its own server-owned token history,
 provenance, cache decision, priced plan and executed plan. The interface is a workspace of three
-arrangements (COMPOSE / EXPLORE / INSPECT) over one continuous application — not a chat client.
+arrangements (COMPOSE / EXPLORE / INSPECT) over one continuous application â€” not a chat client.
 
 Baseline this archive continues from: branch `phase-0.85-real-model`, commit `38bbfc4`.
 
@@ -27,9 +54,9 @@ Baseline this archive continues from: branch `phase-0.85-real-model`, commit `38
 | Reality timeline | `state/timeline.ts`, `components/RealityTimeline.tsx`, mounted in graph/explore | IMPLEMENTED + TESTED (7 Node tests) |
 | Temperature control | added last pass; still present and tested | TESTED |
 | Inspector in the field arrangement | graph mode dock renders `Inspector` before `ControlSurface` | IMPLEMENTED |
-| Seven-tab inspector | Overview · Provenance · Generation · Steering · Tokens · Cache · Relations, WAI-ARIA tablist, roving tabindex, tab remembered across arrangements | IMPLEMENTED, render unverified |
+| Seven-tab inspector | Overview Â· Provenance Â· Generation Â· Steering Â· Tokens Â· Cache Â· Relations, WAI-ARIA tablist, roving tabindex, tab remembered across arrangements | IMPLEMENTED, render unverified |
 | Comparison sync scroll | `state/compareScroll.ts` + toggle in `CompareView` | IMPLEMENTED + TESTED (5 tests) |
-| Compact mobile arrangement | 760px block: rail → horizontal strip, dock → sheet with `DockToggle` | IMPLEMENTED, render unverified |
+| Compact mobile arrangement | 760px block: rail â†’ horizontal strip, dock â†’ sheet with `DockToggle` | IMPLEMENTED, render unverified |
 | Keyboard layer + in-app reference | `state/shortcuts.ts`, `components/ShortcutHelp.tsx` (`?`, Escape) | IMPLEMENTED + TESTED (7 tests) |
 
 Full file list: `docs/CHANGE_MANIFEST.md`.
@@ -41,7 +68,7 @@ COMPOSE is now a document, not a thread. The architecture:
 ```
 core/document.py        segments, authorship transitions, revisions, digest, export
 store/documents.py      one JSON file per document, atomic write, read-only mode
-PATCH /api/documents/{id}   append(user|generated) · edit · remove · rename
+PATCH /api/documents/{id}   append(user|generated) Â· edit Â· remove Â· rename
 web/src/state/document.ts   fetch/save queue; server is the authority on attribution
 web/src/components/Manuscript.tsx   the continuous surface
 web/src/views/ComposeView.tsx       manuscript + generation + optional Reality thread
@@ -51,7 +78,7 @@ web/src/views/ComposeView.tsx       manuscript + generation + optional Reality t
 server **drops its `token_span`**. The characters are no longer the model's tokens, so no exact
 continuation may be offered from them. Typing the original characters back restores `generated`
 and the span, because the characters really are the model's again. `append` with
-`kind: "generated"` sends only a Reality id — the server copies that Reality's own text and span,
+`kind: "generated"` sends only a Reality id â€” the server copies that Reality's own text and span,
 so a client cannot paste text and claim the model wrote it. This is enforced in
 `core/document.py` and covered by `tests/unit/test_document_store.py` (23 tests).
 
@@ -73,7 +100,7 @@ handler is asserted, by reading it, to touch no store, engine, attempt log or ch
 ```
 web/src
   App.tsx              shell: rail, resize handles, workspace by mode, timeline, selection bar
-  components/          Shell (rail/topbar/notice/shortcuts), ControlSurface (α + params),
+  components/          Shell (rail/topbar/notice/shortcuts), ControlSurface (Î± + params),
                        SteeringPanel, Inspector, ShadowPanel, FanoutPanel, GraphFilters,
                        ComparisonDetail, RuntimePanel, RealityCard, ConversationsPanel,
                        ResizeHandle, SelectionActions, RealityTimeline, icons
@@ -94,13 +121,13 @@ Selection and context live in the store, so switching cannot lose them.
 
 Build: `npm run build` (hashed assets into `web/dist`) and `npm run build:single` (IIFE
 `dist/noema.js` + `dist/noema.css`, which `web/index.html` loads). There is no `dist/index.html`
-by design — `tools/noema_serve.py::resolve_static_root()` handles both layouts.
+by design â€” `tools/noema_serve.py::resolve_static_root()` handles both layouts.
 
 ## 4. Backend architecture
 
-`api/app.py` (routes) → `api/services.py` (behaviour) → `core/*` (engine, compiler, continuation,
-compare, fanout, runtime, steering, reality, selection) → `store/*` (reality_store, conversations,
-attempts, migration, backup) → adapters (`adapters/fakemodel.py`, `adapters/hf_hooks.py`).
+`api/app.py` (routes) â†’ `api/services.py` (behaviour) â†’ `core/*` (engine, compiler, continuation,
+compare, fanout, runtime, steering, reality, selection) â†’ `store/*` (reality_store, conversations,
+attempts, migration, backup) â†’ adapters (`adapters/fakemodel.py`, `adapters/hf_hooks.py`).
 
 ### Exact-token guarantees (unchanged, and re-checked)
 
@@ -128,7 +155,7 @@ endpoint accepts it as an input. Do not add a mid-sequence fork without implemen
 
 Sent on every branch: `alpha`, `layer`, `stream`, `temperature` (`Config.temperature`,
 `Ge(ge=0.0)`, **no upper bound**; the UI's 2.00 is the control's limit and says so), `guardrail`
-→ `guardrail_threshold`, `maxNewTokens` → `max_new_tokens`.
+â†’ `guardrail_threshold`, `maxNewTokens` â†’ `max_new_tokens`.
 Not exposed: `top_p` (no field in `BranchConfig`), `seed` (fan-out only).
 
 ## 6. Storage
@@ -170,10 +197,10 @@ python3 -m web.static_server --port 8123        # needs the API on :8001 for /ap
 
 | Item | State |
 |---|---|
-| Browser rendering of anything in this pass | **BLOCKED** — no browser in this sandbox |
+| Browser rendering of anything in this pass | **BLOCKED** â€” no browser in this sandbox |
 | The 25 acceptance workflows end-to-end | NOT EXECUTED (needs the API + a browser) |
 | Route-level execution of `POST /api/reality/{id}/selection` | NOT EXECUTED (`fastapi` missing); its logic is unit-tested through `core/selection.py` |
-| Tabbed inspector | IMPLEMENTED (7 tabs) — not rendered here |
+| Tabbed inspector | IMPLEMENTED (7 tabs) â€” not rendered here |
 | Graph pan/zoom/fit/keyboard | PRESENT in `graph/GraphCanvas.tsx`; not verified here. Minimap not built. |
 | Graph perf at 200/500/2000 nodes | UNMEASURED |
 | Comparison synchronized scrolling | NOT VERIFIED |
@@ -183,15 +210,15 @@ python3 -m web.static_server --port 8123        # needs the API on :8001 for /ap
 
 ## 10. Exact remaining actions for OpenCode
 
-1. `pip install fastapi uvicorn httpx` and run `python3 -m pytest tests/api` — the selection and
+1. `pip install fastapi uvicorn httpx` and run `python3 -m pytest tests/api` â€” the selection and
    document routes are the first things to execute for real.
 2. Start the API + `tools/noema_serve.py`, open a browser, and run the 25 workflows in
    `docs/FINAL_ACCEPTANCE_AUDIT.md`. Take the screenshots that do not exist yet.
 3. Verify the two new interactions visually: the selection bar (drag-select inside a Reality
    body) and the resize handles (rail and dock, pointer and keyboard).
 4. The source-level build-out is now done: inspector tabs, comparison sync, compact layout and
-   the keyboard layer all exist. What is left is execution and whatever the browser reveals —
-   see `docs/FINAL_SCOPE_AUDIT.md` and `docs/OWNERSHIP_REPORT.md` §B.
+   the keyboard layer all exist. What is left is execution and whatever the browser reveals â€”
+   see `docs/FINAL_SCOPE_AUDIT.md` and `docs/OWNERSHIP_REPORT.md` Â§B.
 5. Do not "fix" the selection endpoint into a tokenising one. Its refusals are the feature.
 6. Execute the manuscript end to end: create a document, generate, edit a generated segment and
    confirm the marker flips to `edited` and the selection bar stops offering a continuation.

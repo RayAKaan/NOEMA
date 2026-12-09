@@ -212,12 +212,29 @@ def test_api7_compare_unknown_id_is_404(client):
 
 
 # ============================================================ API-8: graph
-def test_api8_graph_returns_nodes_and_edges_only(client):
+def test_api8_graph_returns_nodes_and_edges(client):
     root = client.post("/api/branch", json=body()).json()["reality"]["reality_id"]
     client.post("/api/branch", json=body(parent_reality_id=root, relation="fork"))
     g = client.get("/api/graph/conv1").json()
     assert len(g["nodes"]) == 2
     assert all(e["from"] == root for e in g["edges"])
+
+
+def test_api8_graph_schema_is_the_same_filtered_or_not(client):
+    root = client.post("/api/branch", json=body()).json()["reality"]["reality_id"]
+    client.post("/api/branch", json=body(parent_reality_id=root, relation="fork"))
+    unfiltered = client.get("/api/graph/conv1").json()
+    filtered = client.get("/api/graph/conv1", params={"state": "completed"}).json()
+    required = {"id", "reality_id", "cycle_id", "sibling_ids", "alpha", "steered",
+                "tokens", "hidden_children", "config_hash", "cache_mode", "gen_tokens",
+                "simulated"}
+    for payload in (unfiltered, filtered):
+        assert payload["clusters"]
+        for node in payload["nodes"]:
+            assert required <= set(node)
+    memberships = [nid for cluster in unfiltered["clusters"]
+                   for nid in cluster["node_ids"]]
+    assert sorted(memberships) == sorted(n["id"] for n in unfiltered["nodes"])
 
 
 # ============================================================ API-9: replay honesty

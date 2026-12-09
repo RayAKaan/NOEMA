@@ -66,6 +66,18 @@ export interface Capabilities {
 export type RealityState = "completed" | "paused" | "failed" | "running";
 export type RelationKind = "root" | "continuation" | "fork" | "retry";
 
+export type GraphClusterKind = "cycle" | "parents" | "siblings" | "root";
+
+/** One branch group derived from `cycle_id`, then parent, then recorded siblings. */
+export interface GraphCluster {
+  key: string;
+  kind: GraphClusterKind;
+  cycle_id: string | null;
+  node_ids: string[];
+  representative_id: string;
+  count: number;
+}
+
 /** One node of `GET /api/graph/{conversation_id}`. Index only: no text, no coordinates. */
 export interface GraphNode {
   id: string;
@@ -78,6 +90,14 @@ export interface GraphNode {
   gen_tokens: number;
   parent_ids: string[];
   simulated: boolean;
+  /* ---- graphview parity: present on both filtered and unfiltered responses ---- */
+  reality_id?: string;
+  sibling_ids?: string[];
+  cycle_id?: string | null;
+  alpha?: number;
+  steered?: boolean;
+  tokens?: number;
+  hidden_children?: number;
 }
 
 export interface GraphEdge {
@@ -90,6 +110,7 @@ export interface GraphIndex {
   conversation_id: string;
   nodes: GraphNode[];
   edges: GraphEdge[];
+  clusters?: GraphCluster[];
 }
 
 // --------------------------------------------------------------------- reality

@@ -24,7 +24,10 @@ interface GraphCanvasProps {
   style: string;
   selectedId: string | null;
   onSelect: (id: string) => void;
+  onAddSelect?: (id: string) => void;
+  multiSelected?: string[];
   onOpen?: (id: string) => void;
+  onContextMenu?: (id: string, x: number, y: number) => void;
   height?: string;
 }
 
@@ -42,7 +45,10 @@ export default function GraphCanvas({
   style,
   selectedId,
   onSelect,
+  onAddSelect,
+  multiSelected,
   onOpen,
+  onContextMenu,
   height = "100%",
 }: GraphCanvasProps) {
   const [zoom, setZoom] = useState(1);
@@ -267,8 +273,12 @@ export default function GraphCanvas({
             {nodes.map((node) => {
               const pos = positions.get(node.id);
               if (!pos) return null;
+              const isMulti = Boolean(multiSelected?.includes(node.id));
               const dimmed =
-                Boolean(selectedId) && !ancestry.has(node.id) && node.id !== selectedId;
+                Boolean(selectedId) &&
+                !ancestry.has(node.id) &&
+                node.id !== selectedId &&
+                !isMulti;
               return (
                 <NodeMarker
                   key={node.id}
@@ -277,11 +287,14 @@ export default function GraphCanvas({
                   y={pos.y}
                   style={style}
                   selected={node.id === selectedId}
+                  multiSelected={isMulti}
+                  onAddSelect={onAddSelect}
                   inAncestry={ancestry.has(node.id)}
                   dimmed={dimmed}
                   flipLabel={centreAlone}
                   onSelect={onSelect}
                   onHover={setHoverId}
+                  onContextMenu={onContextMenu}
                   registerRef={(id, el) => {
                     if (el) nodeRefs.current.set(id, el);
                     else nodeRefs.current.delete(id);

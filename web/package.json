@@ -12,6 +12,8 @@
     "build:all": "npm run build:single"
   },
   "dependencies": {
+    "cmdk": "^1.1.1",
+    "lucide-react": "^1.88.0",
     "react": "18.3.1",
     "react-dom": "18.3.1"
   },
@@ -19,6 +21,7 @@
     "@types/react": "18.3.31",
     "@types/react-dom": "18.3.7",
     "@vitejs/plugin-react": "4.7.0",
+    "axe-core": "^4.10.2",
     "esbuild": "0.24.2",
     "typescript": "5.9.3",
     "vite": "5.4.21"

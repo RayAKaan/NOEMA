@@ -9,20 +9,41 @@
  * from §9 in practice.
  */
 
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { useStore } from "../state/store";
 import { isTypingTarget } from "../components/Shell";
 import GraphCanvas from "../graph/GraphCanvas";
 import { GRAPH_STYLES, styleMeta } from "../graph/styles";
 import GraphFilters from "../components/GraphFilters";
+import RealityContextMenu, { type MenuAnchor } from "../components/RealityContextMenu";
 
 export default function GraphView() {
-  const { state, actions, graph, selectedNode } = useStore();
+  const { state, actions, graph, rawGraph } = useStore();
   const meta = styleMeta(state.graphStyle);
   // `null` means unfiltered. The set comes from the server, so the canvas cannot show a
   // different graph from the one the filter strip counted.
   const [visible, setVisible] = useState<Set<string> | null>(null);
-  const shown = visible ? graph.filter((node) => visible.has(node.id)) : graph;
+  const [menu, setMenu] = useState<MenuAnchor | null>(null);
+  const [multi, setMulti] = useState<string[]>([]);
+  const [cluster, setCluster] = useState<string | null>(null);
+  const compareIds = Array.from(new Set([state.selectedId, ...multi].filter(Boolean))) as string[];
+  const clusterIds = useMemo(() => {
+    const group = rawGraph.clusters.find((entry) => entry.key === cluster);
+    return group ? new Set(group.node_ids) : null;
+  }, [rawGraph.clusters, cluster]);
+  const shown = graph.filter(
+    (node) => (!visible || visible.has(node.id)) && (!clusterIds || clusterIds.has(node.id)),
+  );
+
+  useEffect(() => {
+    if (visible) setCluster(null);
+  }, [visible]);
+
+  useEffect(() => {
+    setCluster((current) =>
+      current && !rawGraph.clusters.some((entry) => entry.key === current) ? null : current,
+    );
+  }, [rawGraph.clusters]);
 
   // `Shift`+1..6 selects a style *while Graph is the active mode*. The shell owns the plain
   // digits for workspace switching — including from inside Graph, which it did not before
@@ -53,12 +74,12 @@ export default function GraphView() {
     <div className="graphview">
       <header className="graphview-bar">
         <div className="graphview-intro">
-          <span className="mono">Visual language</span>
+          <span className="mono">Genealogy · visual lens</span>
           <p className="mono-plain graphview-sub">
-            One graph, six interpretations. The data does not change between them.
+            Six ways to read the same lineage. The recorded data does not change.
           </p>
         </div>
-        <div className="style-picker" role="group" aria-label="Graph visual language">
+        <div className="style-picker" role="group" aria-label="Genealogy visual lens">
           {GRAPH_STYLES.map((style, index) => (
             <button
               key={style.id}
@@ -83,13 +104,72 @@ export default function GraphView() {
             onView={setVisible}
             onSelect={actions.select}
           />
+          {!visible && rawGraph.clusters.length > 1 ? (
+            <div className="graph-cluster-bar" role="group" aria-label="Branch groups">
+              <span className="mono">{rawGraph.clusters.length} branches</span>
+              {rawGraph.clusters.map((group, index) => (
+                <button
+                  key={group.key}
+                  type="button"
+                  className={`chip ${cluster === group.key ? "is-on" : ""}`}
+                  aria-pressed={cluster === group.key}
+                  aria-label={`Show branch group ${index + 1}: ${group.kind}, ${group.count} ${
+                    group.count === 1 ? "Reality" : "Realities"
+                  }`}
+                  title={group.cycle_id ? `cycle ${group.cycle_id}` : `${group.kind} group`}
+                  onClick={() => setCluster((current) => (current === group.key ? null : group.key))}
+                >
+                  {index + 1} · {group.count}
+                </button>
+              ))}
+              {cluster ? (
+                <button type="button" className="link" onClick={() => setCluster(null)}>
+                  all branches
+                </button>
+              ) : null}
+            </div>
+          ) : null}
           <GraphCanvas
             nodes={shown}
             style={state.graphStyle}
             selectedId={state.selectedId}
-            onSelect={actions.select}
+            onSelect={(id) => {
+              actions.select(id);
+              setMulti([]);
+            }}
+            onAddSelect={(id) =>
+              setMulti((current) =>
+                current.includes(id) ? current.filter((entry) => entry !== id) : [...current, id],
+              )
+            }
+            multiSelected={multi}
             onOpen={actions.select}
+            onContextMenu={(id, x, y) => {
+              actions.select(id);
+              setMenu({ id, x, y });
+            }}
           />
+          {multi.length ? (
+            <div className="graph-multi-bar" role="status">
+              <span className="mono">{compareIds.length} selected</span>
+              <span className="mono-plain">Shift-click another Reality to change the set.</span>
+              <button
+                type="button"
+                className="ghost"
+                disabled={compareIds.length < 2}
+                onClick={() => {
+                  actions.setCompare("a", compareIds[0]);
+                  actions.setCompare("b", compareIds[1]);
+                  actions.setMode("compare");
+                }}
+              >
+                compare selected
+              </button>
+              <button type="button" className="ghost" onClick={() => setMulti([])}>
+                clear
+              </button>
+            </div>
+          ) : null}
           <footer className="graphview-foot">
             <div>
               <strong className="graphview-style-name">{meta.label}</strong>
@@ -108,87 +188,8 @@ export default function GraphView() {
           </footer>
         </div>
 
-        <aside className="graphview-side">
-          {/* Named so the selection panel is reachable as a landmark, and so it is testable by
-              role rather than by a class name. */}
-          <section className="panel" aria-label="Reality inspector">
-            <header className="panel-head">
-              <span className="mono">Selection</span>
-            </header>
-            {selectedNode ? (
-              <>
-                <p className="mono-plain graphview-sel-id">{selectedNode.id}</p>
-                <p className="graphview-sel-label">{selectedNode.label}</p>
-                <dl className="fields">
-                  <div className="field">
-                    <dt className="mono">state</dt>
-                    <dd className="mono-value">{selectedNode.state}</dd>
-                  </div>
-                  <div className="field">
-                    <dt className="mono">relation</dt>
-                    <dd className="mono-value">{selectedNode.relation}</dd>
-                  </div>
-                  <div className="field">
-                    <dt className="mono">masks</dt>
-                    <dd className="mono-plain">
-                      {selectedNode.details
-                        ? selectedNode.details.masks.length
-                        : "not loaded"}
-                    </dd>
-                  </div>
-                </dl>
-                <div className="insp-actions">
-                  <button
-                    type="button"
-                    className="ghost"
-                    onClick={() => actions.setMode("explore")}
-                  >
-                    open in explorer
-                  </button>
-                  <button
-                    type="button"
-                    className="ghost"
-                    onClick={() => {
-                      actions.setParent(selectedNode.id);
-                      actions.setMode("chat");
-                    }}
-                  >
-                    continue from here
-                  </button>
-                </div>
-              </>
-            ) : (
-              <p className="inspector-note mono-plain">
-                No Reality selected. The graph shows only what the backend recorded.
-              </p>
-            )}
-          </section>
-
-          <section className="panel" aria-label="Graph summary">
-            <header className="panel-head">
-              <span className="mono">Graph</span>
-            </header>
-            <dl className="fields">
-              <div className="field">
-                <dt className="mono">realities</dt>
-                <dd className="mono-value">{graph.length}</dd>
-              </div>
-              <div className="field">
-                <dt className="mono">edges</dt>
-                <dd className="mono-plain">
-                  {graph.reduce((sum, node) => sum + (node.parent_ids?.length || 0), 0)}
-                </dd>
-              </div>
-              <div className="field">
-                <dt className="mono">roots</dt>
-                <dd className="mono-plain">
-                  {graph.filter((node) => !node.parent_ids?.length).length}
-                </dd>
-              </div>
-            </dl>
-          </section>
-        </aside>
       </div>
+      <RealityContextMenu anchor={menu} onClose={() => setMenu(null)} />
     </div>
   );
 }

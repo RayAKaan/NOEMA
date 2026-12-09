@@ -1,0 +1,601 @@
+{
+  "compare": {
+    "boxes": {
+      ".compare-body": {
+        "h": 40,
+        "w": 1205,
+        "x": 234,
+        "y": 965.015625
+      },
+      ".rail": {
+        "h": 900,
+        "w": 228,
+        "x": 0,
+        "y": 0
+      },
+      ".shell-main": {
+        "h": 900,
+        "w": 1206,
+        "x": 234,
+        "y": 0
+      },
+      ".topbar": {
+        "h": 52,
+        "w": 1206,
+        "x": 234,
+        "y": 0
+      },
+      ".workspace": {
+        "h": 771.859375,
+        "w": 1206,
+        "x": 234,
+        "y": 128.140625
+      },
+      ".workspace-main": {
+        "h": 771.859375,
+        "w": 1206,
+        "x": 234,
+        "y": 128.140625
+      }
+    },
+    "masks": [
+      ".topbar-crumb"
+    ],
+    "overflow": {
+      "inner": 1440,
+      "scroll": 1440
+    },
+    "overflow_ok": true,
+    "overlap": [],
+    "screenshot": "H:\\noema\\.tmp\\phase7-visual\\actual\\compare.png",
+    "text": "n o NOEMA Manuscript studio New manuscript SECTIONS Manuscript 1 Genealogy 2 Provenance 3 Comparison 4 THIS MANUSCRIPT 2 fake-16 continuation CONTINUATION PAUSED fake-16 continuation ROOT PAUSED Search \u2318K Settings Help All manuscripts COMPARISON / conv-visual\u2026 \u00b7 fake-16 continuation FAKE-16 \u00b7 FLOAT32 \u00b7 GREEDY SIMULATED MODEL FAKEMODEL REUSE FROM 37 \u00b7 37 TOK DIGEST VISUALID OBSERVED \u00b7 REUSED FROM 37 CHECKPOINT WRITTEN the runtime did what the compiler priced COMPARISON APPENDIX The backend reports only the fields that actually differ, so a difference you see is a difference that is recorded. SWAP CLEAR LEFT \u2014 select a Reality \u2014 fake-16 continuation \u00b7 visualid \u00b7 paused fake-16 continuation \u00b7 visualid \u00b7 paused RIGHT \u2014 select a Reality \u2014 fake-16 continuation \u00b7 visualid \u00b7 paused fake-16 continuation \u00b7 visualid \u00b7 paused OUTPUTS SHARED PREFIX FIRST DIVERGENCE TOKENS TEXT CONFIGURATION RUNTIME PROVENANCE same 8 generated tokens; a different model or runtime produced them, so the difference is not attributable to the controls; interventions differ; cache state differs, which explains a shared prefix but does not make the outputs equal SHARED PREFIX 8 TOKENS FIRST DIVERGENCE NONE \u2014 ONE SEQUENCE IS A PREFIX OF THE OTHER LENGTHS 8 VS 8 IDENTICAL YES Shared text is unmarked. Changed spans are marked; 0 differing regions. A VISUALID cycccccc B VISUALID cycccccc IDENTITY different model or runtime \u2014 a difference here is not attributable to the controls RESOLVED_FINGERPRINT SHA256:A020DD6D608527D54B142217AF00D9DD02D2C27B92BD21EA345D23FF0F1C79D8 SHA256:F462FDEA642BFD344E5702906E6E4D0BAD2800C59A92CDE3F49CA0E080FED54A INTERVENTION interventions differ INTERVENTIONS [{\"INTERVENTION_ID\":\"SHA256:FF990EF546A8CD036D9030C2215306A52980D40AAA194CA51831DE4D958391B3\",\"LAYER\":1,\"STREAM\":\"RESID_PRE\",\"ALPHA\":0.6,\"APPLIES_AT\":\"EVERY_STEP\",\"TOKEN_RANGE\":[29,37]}] [{\"INTERVENTION_ID\":\"SHA256:FF990EF546A8CD036D9030C2215306A52980D40AAA194CA51831DE4D958391B3\",\"LAYER\":1,\"STREAM\":\"RESID_PRE\",\"ALPHA\":0.6,\"APPLIES_AT\":\"EVERY_STEP\",\"TOKEN_RANGE\":[74,82]}] CACHE cache state differs \u2014 this explains a shared prefix, it does not make the outputs equal CACHE {\"MODE\":\"NONE\",\"FROM_TOKEN\":NULL} {\"MODE\":\"REUSED\",\"FROM_TOKEN\":37} LINEAGE different place in the graph RELATION_TYPE ROOT CONTINUATION PARENT_IDS [] [\"R_VISUAL\"] INSPECT A INSPECT B CONTINUE FROM A CONTINUE FROM B LEFT fake-16 continuation r_visual RIGHT fake-16 continuation r_visual SAME CONFIG: FALSE DIVERGENCE @ \u2014 2 DIFFERING FIELDS SYNC SCROLL: ON LEFT fake-16 continuation R_VISUAL ROOT PAUSED 8 TOK [101\u2026101] cycccccc RIGHT fake-16 continuation R_VISUAL CONTINUATION PAUSED 8 TOK [101\u2026101] cycccccc FIELD LEFT RIGHT resolved_fingerprint \u2014 \u2014 interventions \u2014 \u2014",
+    "wide": []
+  },
+  "compose-empty": {
+    "boxes": {
+      "#workspace-dock": {
+        "h": 753.859375,
+        "w": 348,
+        "x": 1092,
+        "y": 146.140625
+      },
+      ".compose-prompt": {
+        "h": 305.640625,
+        "w": 771,
+        "x": 274,
+        "y": 594.359375
+      },
+      ".ms-body": {
+        "h": 245.96875,
+        "w": 851,
+        "x": 234,
+        "y": 316.390625
+      },
+      ".rail": {
+        "h": 900,
+        "w": 228,
+        "x": 0,
+        "y": 0
+      },
+      ".shell-main": {
+        "h": 900,
+        "w": 1206,
+        "x": 234,
+        "y": 0
+      },
+      ".topbar": {
+        "h": 52,
+        "w": 1206,
+        "x": 234,
+        "y": 0
+      },
+      ".workspace": {
+        "h": 753.859375,
+        "w": 1206,
+        "x": 234,
+        "y": 146.140625
+      },
+      ".workspace-main": {
+        "h": 753.859375,
+        "w": 852,
+        "x": 234,
+        "y": 146.140625
+      }
+    },
+    "masks": [
+      ".topbar-crumb"
+    ],
+    "overflow": {
+      "inner": 1440,
+      "scroll": 1440
+    },
+    "overflow_ok": true,
+    "overlap": [],
+    "screenshot": "H:\\noema\\.tmp\\phase7-visual\\actual\\compose-empty.png",
+    "text": "n o NOEMA Manuscript studio New manuscript SECTIONS Manuscript 1 Genealogy 2 Provenance 3 THIS MANUSCRIPT 0 No generations yet. Your first generation will appear here. Search \u2318K Settings Help All manuscripts MANUSCRIPT / conv-visual\u2026 HIDE PANELS FAKE-16 \u00b7 FLOAT32 \u00b7 GREEDY SIMULATED MODEL FAKEMODEL GETTING STARTED Six ideas, about a minute. A short tour of the manuscript, generations, Genealogy, Comparison and Provenance. DISMISS Start the tour MANUSCRIPT A working manuscript. Generated continuations remain exact until you edit them. Revision 0 \u00b7 Saved EXPORT START WRITING This manuscript is where generations land. Write an opening passage below and generate. The result appears here as a recorded continuation. Text you add is marked as yours, and edited generated text is marked as edited because it is no longer the exact generated token sequence. GENERATED TEXT REMAINS EXACT UNTIL EDITED. 0 SEGMENTS \u00b7 REVISION 0 BEGIN THIS MANUSCRIPT Write an opening passage. The first generation becomes the root of this manuscript's genealogy. Ready GENERATE ADD AS TEXT BRANCH ALTERNATIVE REALITY THREAD OPEN GENEALOGY ADVANCED SETTINGS Enter generates. Shift+Enter adds a line. Generated text is recorded from the model/runtime; your text is marked as yours. SELECTED GENERATION NONE No generation selected yet. Generate to create the first one, or pick one from This manuscript. ADVANCED SETTINGS MODEL / SAMPLING / INTERVENTION STEERING EVIDENCE DIRECTION REGISTRY SHADOW DIAGNOSTICS RECORDED, NOT APPLIED",
+    "wide": [
+      {
+        "cls": "steer-badge",
+        "right": 1441,
+        "tag": "SPAN",
+        "width": 96
+      }
+    ]
+  },
+  "compose-populated": {
+    "boxes": {
+      "#workspace-dock": {
+        "h": 677.71875,
+        "w": 348,
+        "x": 1092,
+        "y": 222.28125
+      },
+      ".compose-prompt": {
+        "h": 305.640625,
+        "w": 771,
+        "x": 274,
+        "y": 594.359375
+      },
+      ".ms-body": {
+        "h": 169.828125,
+        "w": 851,
+        "x": 234,
+        "y": 392.53125
+      },
+      ".rail": {
+        "h": 900,
+        "w": 228,
+        "x": 0,
+        "y": 0
+      },
+      ".shell-main": {
+        "h": 900,
+        "w": 1206,
+        "x": 234,
+        "y": 0
+      },
+      ".topbar": {
+        "h": 52,
+        "w": 1206,
+        "x": 234,
+        "y": 0
+      },
+      ".workspace": {
+        "h": 677.71875,
+        "w": 1206,
+        "x": 234,
+        "y": 222.28125
+      },
+      ".workspace-main": {
+        "h": 677.71875,
+        "w": 852,
+        "x": 234,
+        "y": 222.28125
+      }
+    },
+    "masks": [
+      ".topbar-crumb"
+    ],
+    "overflow": {
+      "inner": 1440,
+      "scroll": 1440
+    },
+    "overflow_ok": true,
+    "overlap": [],
+    "screenshot": "H:\\noema\\.tmp\\phase7-visual\\actual\\compose-populated.png",
+    "text": "n o NOEMA Manuscript studio New manuscript SECTIONS Manuscript 1 Genealogy 2 Provenance 3 THIS MANUSCRIPT 2 fake-16 continuation CONTINUATION PAUSED fake-16 continuation ROOT PAUSED Search \u2318K Settings Help All manuscripts MANUSCRIPT / conv-visual\u2026 \u00b7 fake-16 continuation HIDE PANELS FAKE-16 \u00b7 FLOAT32 \u00b7 GREEDY SIMULATED MODEL FAKEMODEL REUSE FROM 37 \u00b7 37 TOK DIGEST VISUALID OBSERVED \u00b7 REUSED FROM 37 CHECKPOINT WRITTEN the runtime did what the compiler priced GETTING STARTED Six ideas, about a minute. A short tour of the manuscript, generations, Genealogy, Comparison and Provenance. DISMISS Start the tour MANUSCRIPT A working manuscript. Generated continuations remain exact until you edit them. Revision 2 \u00b7 Saved EXPORT cycccccc GENERATED CONTINUATION from r_visual tokens 29-37 REMOVE cycccccc GENERATED CONTINUATION from r_visual tokens 74-82 REMOVE GENERATED TEXT REMAINS EXACT UNTIL EDITED. 2 SEGMENTS \u00b7 REVISION 2 CONTINUE FROM THIS PASSAGE The next generation will continue from the selected passage (visualid). Generation complete GENERATE CONTINUATION ADD AS TEXT BRANCH ALTERNATIVE REALITY THREAD OPEN GENEALOGY ADVANCED SETTINGS Enter generates. Shift+Enter adds a line. Generated text is recorded from the model/runtime; your text is marked as yours. SELECTED GENERATION PAUSED fake-16 continuation root \u00b7 8 generated tokens PROVENANCE GENEALOGY ADVANCED SETTINGS MODEL / SAMPLING / INTERVENTION STEERING EVIDENCE DIRECTION REGISTRY SHADOW DIAGNOSTICS RECORDED, NOT APPLIED",
+    "wide": [
+      {
+        "cls": "steer-badge",
+        "right": 1441,
+        "tag": "SPAN",
+        "width": 96
+      }
+    ]
+  },
+  "error-1440": {
+    "boxes": {
+      "#workspace-dock": {
+        "h": 711.71875,
+        "w": 348,
+        "x": 1092,
+        "y": 188.28125
+      },
+      ".compose-prompt": {
+        "h": 305.640625,
+        "w": 771,
+        "x": 274,
+        "y": 594.359375
+      },
+      ".ms-body": {
+        "h": 203.828125,
+        "w": 851,
+        "x": 234,
+        "y": 358.53125
+      },
+      ".rail": {
+        "h": 900,
+        "w": 228,
+        "x": 0,
+        "y": 0
+      },
+      ".shell-main": {
+        "h": 900,
+        "w": 1206,
+        "x": 234,
+        "y": 0
+      },
+      ".topbar": {
+        "h": 52,
+        "w": 1206,
+        "x": 234,
+        "y": 0
+      },
+      ".workspace": {
+        "h": 711.71875,
+        "w": 1206,
+        "x": 234,
+        "y": 188.28125
+      },
+      ".workspace-main": {
+        "h": 711.71875,
+        "w": 852,
+        "x": 234,
+        "y": 188.28125
+      }
+    },
+    "masks": [
+      ".topbar-crumb"
+    ],
+    "overflow": {
+      "inner": 1440,
+      "scroll": 1440
+    },
+    "overflow_ok": true,
+    "overlap": [],
+    "screenshot": "H:\\noema\\.tmp\\phase7-visual\\actual\\error-1440.png",
+    "text": "n o NOEMA Manuscript studio New manuscript SECTIONS Manuscript 1 Genealogy 2 Provenance 3 Comparison 4 THIS MANUSCRIPT 2 fake-16 continuation CONTINUATION PAUSED fake-16 continuation ROOT PAUSED Search \u2318K Settings Help All manuscripts MANUSCRIPT / conv-visual\u2026 \u00b7 fake-16 continuation HIDE PANELS FAKE-16 \u00b7 FLOAT32 \u00b7 GREEDY SIMULATED MODEL FAKEMODEL REQUEST FAILED \u00d7 visual regression forced failure GETTING STARTED Six ideas, about a minute. A short tour of the manuscript, generations, Genealogy, Comparison and Provenance. DISMISS Start the tour MANUSCRIPT A working manuscript. Generated continuations remain exact until you edit them. Revision 2 \u00b7 Saved EXPORT cycccccc GENERATED CONTINUATION from r_visual tokens 29-37 REMOVE cycccccc GENERATED CONTINUATION from r_visual tokens 74-82 REMOVE GENERATED TEXT REMAINS EXACT UNTIL EDITED. 2 SEGMENTS \u00b7 REVISION 2 CONTINUE FROM THIS PASSAGE The next generation will continue from the selected passage (visualid). Ready GENERATE CONTINUATION ADD AS TEXT BRANCH ALTERNATIVE REALITY THREAD OPEN GENEALOGY ADVANCED SETTINGS Enter generates. Shift+Enter adds a line. Generated text is recorded from the model/runtime; your text is marked as yours. SELECTED GENERATION PAUSED fake-16 continuation root \u00b7 8 generated tokens PROVENANCE GENEALOGY ADVANCED SETTINGS MODEL / SAMPLING / INTERVENTION STEERING EVIDENCE DIRECTION REGISTRY SHADOW DIAGNOSTICS RECORDED, NOT APPLIED",
+    "wide": [
+      {
+        "cls": "steer-badge",
+        "right": 1441,
+        "tag": "SPAN",
+        "width": 96
+      }
+    ]
+  },
+  "explore": {
+    "boxes": {
+      ".graph-canvas": {
+        "h": 611.671875,
+        "w": 738.8125,
+        "x": 686.171875,
+        "y": 193.140625
+      },
+      ".rail": {
+        "h": 900,
+        "w": 228,
+        "x": 0,
+        "y": 0
+      },
+      ".shell-main": {
+        "h": 900,
+        "w": 1206,
+        "x": 234,
+        "y": 0
+      },
+      ".topbar": {
+        "h": 52,
+        "w": 1206,
+        "x": 234,
+        "y": 0
+      },
+      ".workspace": {
+        "h": 733.859375,
+        "w": 1206,
+        "x": 234,
+        "y": 128.140625
+      },
+      ".workspace-main": {
+        "h": 733.859375,
+        "w": 1206,
+        "x": 234,
+        "y": 128.140625
+      }
+    },
+    "masks": [
+      ".topbar-crumb"
+    ],
+    "overflow": {
+      "inner": 1440,
+      "scroll": 1440
+    },
+    "overflow_ok": true,
+    "overlap": [],
+    "screenshot": "H:\\noema\\.tmp\\phase7-visual\\actual\\explore.png",
+    "text": "n o NOEMA Manuscript studio New manuscript SECTIONS Manuscript 1 Genealogy 2 Provenance 3 THIS MANUSCRIPT 2 fake-16 continuation CONTINUATION PAUSED fake-16 continuation ROOT PAUSED Search \u2318K Settings Help All manuscripts GENEALOGY / conv-visual\u2026 \u00b7 fake-16 continuation FAKE-16 \u00b7 FLOAT32 \u00b7 GREEDY SIMULATED MODEL FAKEMODEL REUSE FROM 37 \u00b7 37 TOK DIGEST VISUALID OBSERVED \u00b7 REUSED FROM 37 CHECKPOINT WRITTEN the runtime did what the compiler priced ALTERNATIVES 000000 EXPLORE DIRECTIONS 3 TEMPERATURE ALPHA SEED sampling randomness: 0 is greedy, so the same request gives the same text TEMPERATURE 0 TEMPERATURE 0.4 TEMPERATURE 0.8 TEMPERATURE 1.2 TOKEN BUDGET PRICE IT GENERATE 3 NO ALTERNATIVES YET An alternative exists when two generations share the same parent. Branch 000000 and this pane will show the alternatives that actually exist \u2014 it never fills itself with invented ones. BRANCH THIS GENERATION GENEALOGY \u2301 Organic \u25c9 Orbital \u25ce Topographical \u2733 Constellation \u229e Architectural \u2248 Fluid ORIGIN \u0391 0.60 \u00b7 8 TOK PAUSED CONTINUATION \u0391 0.60 \u00b7 8 TOK PAUSED 2 REALITIES 1 EDGES 100% + \u2212 \u2922 \u25ce Branches curve out of shared origins with the origin at the crown. The active path is drawn thicker and warmer than its siblings. ANCESTRY 00 R_VISUAL\u2026 ROOT PAUSED",
+    "wide": []
+  },
+  "graph": {
+    "boxes": {
+      "#workspace-dock": {
+        "h": 733.859375,
+        "w": 348,
+        "x": 1092,
+        "y": 128.140625
+      },
+      ".graph-canvas": {
+        "h": 401.0625,
+        "w": 850,
+        "x": 234,
+        "y": 375.1875
+      },
+      ".inspector": {
+        "h": 561.5,
+        "w": 348,
+        "x": 1092,
+        "y": 128.140625
+      },
+      ".rail": {
+        "h": 900,
+        "w": 228,
+        "x": 0,
+        "y": 0
+      },
+      ".shell-main": {
+        "h": 900,
+        "w": 1206,
+        "x": 234,
+        "y": 0
+      },
+      ".topbar": {
+        "h": 52,
+        "w": 1206,
+        "x": 234,
+        "y": 0
+      },
+      ".workspace": {
+        "h": 733.859375,
+        "w": 1206,
+        "x": 234,
+        "y": 128.140625
+      },
+      ".workspace-main": {
+        "h": 733.859375,
+        "w": 852,
+        "x": 234,
+        "y": 128.140625
+      }
+    },
+    "masks": [
+      ".topbar-crumb"
+    ],
+    "overflow": {
+      "inner": 1440,
+      "scroll": 1440
+    },
+    "overflow_ok": true,
+    "overlap": [],
+    "screenshot": "H:\\noema\\.tmp\\phase7-visual\\actual\\graph.png",
+    "text": "n o NOEMA Manuscript studio New manuscript SECTIONS Manuscript 1 Genealogy 2 Provenance 3 THIS MANUSCRIPT 2 fake-16 continuation CONTINUATION PAUSED fake-16 continuation ROOT PAUSED Search \u2318K Settings Help All manuscripts PROVENANCE / conv-visual\u2026 \u00b7 fake-16 continuation HIDE PANELS FAKE-16 \u00b7 FLOAT32 \u00b7 GREEDY SIMULATED MODEL FAKEMODEL REUSE FROM 37 \u00b7 37 TOK DIGEST VISUALID OBSERVED \u00b7 REUSED FROM 37 CHECKPOINT WRITTEN the runtime did what the compiler priced GENEALOGY \u00b7 VISUAL LENS Six ways to read the same lineage. The recorded data does not change. \u2301 ORGANIC \u21e71 \u25c9 ORBITAL \u21e72 \u25ce TOPOGRAPHICAL \u21e73 \u2733 CONSTELLATION \u21e74 \u229e ARCHITECTURAL \u21e75 \u2248 FLUID \u21e76 ROOT CONTINUATION FORK FANOUT COMBINE COMPLETED FAILED PAUSED REJECTED UNFILTERED 2 BRANCHES 1 \u00b7 1 2 \u00b7 1 ORIGIN \u0391 0.60 \u00b7 8 TOK PAUSED CONTINUATION \u0391 0.60 \u00b7 8 TOK PAUSED 2 REALITIES 1 EDGES 100% + \u2212 \u2922 \u25ce Organic encodes ancestry as branching growth Branches curve out of shared origins with the origin at the crown. The active path is drawn thicker and warmer than its siblings. \u2191\u2193\u2190\u2192 SELECT +/\u2212 ZOOM 0 FIT F CENTRE ENTER OPEN SHIFT+1\u20136 STYLE 1\u20134 WORKSPACE PROVENANCE SIMULATED OVERVIEW PROVENANCE GENERATION STEERING TOKENS CACHE RELATIONS SHADOW IDENTITY reality r_visual parent not provided root Reality: no parent relation root state paused stop reason guardrail created <time> completed not provided children / siblings 1 children / 0 siblings tokens 29 prompt + 8 generated runtime fakemodel / cpu fault not provided no fault recorded MODEL id fake-16 family fake revision fake-r1 precision float32 weights fake:37229aa632ec23cc tokenizer faketok:a30f4ef42176d28f tok revision tok-r1 CONTROL SURFACE SIMULATED INTERVENTION I\u0391 0.60 \u00b7 L1 \u00b7 RESID_PRE SAMPLING & LIMITS T 0.00 \u00b7 24 TOK REPETITION GUARD 0.40 token-id repetition only. Not a quality check and not evidence a control worked. TEMPERATURE 0.00 0 = greedy: the same prompt and settings produce the same sequence. The schema sets no upper bound; 2.00 is this control\u2019s limit, not the backend\u2019s. MAX NEW TOKENS 24 CAPABILITY STATES WHAT WILL BE SENT ANCESTRY 00 R_VISUAL\u2026 ROOT PAUSED",
+    "wide": [
+      {
+        "cls": "insp-tab mono ",
+        "right": 1453,
+        "tag": "BUTTON",
+        "width": 42
+      },
+      {
+        "cls": "insp-tab mono ",
+        "right": 1518,
+        "tag": "BUTTON",
+        "width": 64
+      },
+      {
+        "cls": "insp-tab mono ",
+        "right": 1566,
+        "tag": "BUTTON",
+        "width": 48
+      }
+    ]
+  },
+  "inspect": {
+    "boxes": {
+      "#workspace-dock": {
+        "h": 733.859375,
+        "w": 348,
+        "x": 1092,
+        "y": 128.140625
+      },
+      ".graph-canvas": {
+        "h": 401.0625,
+        "w": 850,
+        "x": 234,
+        "y": 375.1875
+      },
+      ".inspector": {
+        "h": 561.5,
+        "w": 348,
+        "x": 1092,
+        "y": 128.140625
+      },
+      ".rail": {
+        "h": 900,
+        "w": 228,
+        "x": 0,
+        "y": 0
+      },
+      ".shell-main": {
+        "h": 900,
+        "w": 1206,
+        "x": 234,
+        "y": 0
+      },
+      ".topbar": {
+        "h": 52,
+        "w": 1206,
+        "x": 234,
+        "y": 0
+      },
+      ".workspace": {
+        "h": 733.859375,
+        "w": 1206,
+        "x": 234,
+        "y": 128.140625
+      },
+      ".workspace-main": {
+        "h": 733.859375,
+        "w": 852,
+        "x": 234,
+        "y": 128.140625
+      }
+    },
+    "masks": [
+      ".topbar-crumb"
+    ],
+    "overflow": {
+      "inner": 1440,
+      "scroll": 1440
+    },
+    "overflow_ok": true,
+    "overlap": [],
+    "screenshot": "H:\\noema\\.tmp\\phase7-visual\\actual\\inspect.png",
+    "text": "n o NOEMA Manuscript studio New manuscript SECTIONS Manuscript 1 Genealogy 2 Provenance 3 THIS MANUSCRIPT 2 fake-16 continuation CONTINUATION PAUSED fake-16 continuation ROOT PAUSED Search \u2318K Settings Help All manuscripts PROVENANCE / conv-visual\u2026 \u00b7 fake-16 continuation HIDE PANELS FAKE-16 \u00b7 FLOAT32 \u00b7 GREEDY SIMULATED MODEL FAKEMODEL REUSE FROM 37 \u00b7 37 TOK DIGEST VISUALID OBSERVED \u00b7 REUSED FROM 37 CHECKPOINT WRITTEN the runtime did what the compiler priced GENEALOGY \u00b7 VISUAL LENS Six ways to read the same lineage. The recorded data does not change. \u2301 ORGANIC \u21e71 \u25c9 ORBITAL \u21e72 \u25ce TOPOGRAPHICAL \u21e73 \u2733 CONSTELLATION \u21e74 \u229e ARCHITECTURAL \u21e75 \u2248 FLUID \u21e76 ROOT CONTINUATION FORK FANOUT COMBINE COMPLETED FAILED PAUSED REJECTED UNFILTERED 2 BRANCHES 1 \u00b7 1 2 \u00b7 1 ORIGIN \u0391 0.60 \u00b7 8 TOK PAUSED CONTINUATION \u0391 0.60 \u00b7 8 TOK PAUSED 2 REALITIES 1 EDGES 100% + \u2212 \u2922 \u25ce Organic encodes ancestry as branching growth Branches curve out of shared origins with the origin at the crown. The active path is drawn thicker and warmer than its siblings. \u2191\u2193\u2190\u2192 SELECT +/\u2212 ZOOM 0 FIT F CENTRE ENTER OPEN SHIFT+1\u20136 STYLE 1\u20134 WORKSPACE PROVENANCE SIMULATED OVERVIEW PROVENANCE GENERATION STEERING TOKENS CACHE RELATIONS SHADOW IDENTITY reality r_visual parent not provided root Reality: no parent relation root state paused stop reason guardrail created <time> completed not provided children / siblings 1 children / 0 siblings tokens 29 prompt + 8 generated runtime fakemodel / cpu fault not provided no fault recorded MODEL id fake-16 family fake revision fake-r1 precision float32 weights fake:37229aa632ec23cc tokenizer faketok:a30f4ef42176d28f tok revision tok-r1 CONTROL SURFACE SIMULATED INTERVENTION I\u0391 0.60 \u00b7 L1 \u00b7 RESID_PRE SAMPLING & LIMITS T 0.00 \u00b7 24 TOK REPETITION GUARD 0.40 token-id repetition only. Not a quality check and not evidence a control worked. TEMPERATURE 0.00 0 = greedy: the same prompt and settings produce the same sequence. The schema sets no upper bound; 2.00 is this control\u2019s limit, not the backend\u2019s. MAX NEW TOKENS 24 CAPABILITY STATES WHAT WILL BE SENT ANCESTRY 00 R_VISUAL\u2026 ROOT PAUSED",
+    "wide": [
+      {
+        "cls": "insp-tab mono ",
+        "right": 1453,
+        "tag": "BUTTON",
+        "width": 42
+      },
+      {
+        "cls": "insp-tab mono ",
+        "right": 1518,
+        "tag": "BUTTON",
+        "width": 64
+      },
+      {
+        "cls": "insp-tab mono ",
+        "right": 1566,
+        "tag": "BUTTON",
+        "width": 48
+      }
+    ]
+  },
+  "mobile-390": {
+    "boxes": {
+      ".compose-prompt": {
+        "h": 344,
+        "w": 389,
+        "x": 0,
+        "y": 688.390625
+      },
+      ".ms-body": {
+        "h": 209.0625,
+        "w": 389,
+        "x": 0,
+        "y": 437.328125
+      },
+      ".rail": {
+        "h": 58,
+        "w": 390,
+        "x": 0,
+        "y": 786
+      },
+      ".shell-main": {
+        "h": 786,
+        "w": 390,
+        "x": 0,
+        "y": 0
+      },
+      ".topbar": {
+        "h": 52,
+        "w": 390,
+        "x": 0,
+        "y": 0
+      },
+      ".workspace": {
+        "h": 528.859375,
+        "w": 390,
+        "x": 0,
+        "y": 257.140625
+      },
+      ".workspace-main": {
+        "h": 528.859375,
+        "w": 390,
+        "x": 0,
+        "y": 257.140625
+      }
+    },
+    "masks": [
+      ".topbar-crumb"
+    ],
+    "overflow": {
+      "inner": 390,
+      "scroll": 390
+    },
+    "overflow_ok": true,
+    "overlap": [],
+    "screenshot": "H:\\noema\\.tmp\\phase7-visual\\actual\\mobile-390.png",
+    "text": "Manuscript Genealogy Provenance Comparison MANUSCRIPT SHOW PANELS REUSE FROM 37 \u00b7 37 TOK DIGEST VISUALID OBSERVED \u00b7 REUSED FROM 37 CHECKPOINT WRITTEN the runtime did what the compiler priced GETTING STARTED Six ideas, about a minute. DISMISS Start the tour MANUSCRIPT A working manuscript. Generated continuations remain exact until you edit them. Revision 2 \u00b7 Saved EXPORT cycccccc GENERATED CONTINUATION from r_visual tokens 29-37 REMOVE cycccccc GENERATED CONTINUATION from r_visual tokens 74-82 REMOVE GENERATED TEXT REMAINS EXACT UNTIL EDITED. 2 SEGMENTS \u00b7 REVISION 2 CONTINUE FROM THIS PASSAGE The next generation will continue from the selected passage (visualid). Generation complete GENERATE CONTINUATION ADD AS TEXT BRANCH ALTERNATIVE REALITY THREAD OPEN GENEALOGY ADVANCED SETTINGS",
+    "wide": []
+  },
+  "settings": {
+    "boxes": {
+      ".compare-body": {
+        "h": 40,
+        "w": 1205,
+        "x": 234,
+        "y": 965.015625
+      },
+      ".rail": {
+        "h": 900,
+        "w": 228,
+        "x": 0,
+        "y": 0
+      },
+      ".settings-modal": {
+        "h": 541,
+        "w": 1040,
+        "x": 200,
+        "y": 179.5
+      },
+      ".shell-main": {
+        "h": 900,
+        "w": 1206,
+        "x": 234,
+        "y": 0
+      },
+      ".topbar": {
+        "h": 52,
+        "w": 1206,
+        "x": 234,
+        "y": 0
+      },
+      ".workspace": {
+        "h": 771.859375,
+        "w": 1206,
+        "x": 234,
+        "y": 128.140625
+      },
+      ".workspace-main": {
+        "h": 771.859375,
+        "w": 1206,
+        "x": 234,
+        "y": 128.140625
+      }
+    },
+    "masks": [
+      ".topbar-crumb"
+    ],
+    "overflow": {
+      "inner": 1440,
+      "scroll": 1440
+    },
+    "overflow_ok": true,
+    "overlap": [],
+    "screenshot": "H:\\noema\\.tmp\\phase7-visual\\actual\\settings.png",
+    "text": "n o NOEMA Manuscript studio New manuscript SECTIONS Manuscript 1 Genealogy 2 Provenance 3 Comparison 4 THIS MANUSCRIPT 2 fake-16 continuation CONTINUATION PAUSED fake-16 continuation ROOT PAUSED Search \u2318K Settings Help All manuscripts COMPARISON / conv-visual\u2026 \u00b7 fake-16 continuation FAKE-16 \u00b7 FLOAT32 \u00b7 GREEDY SIMULATED MODEL FAKEMODEL REUSE FROM 37 \u00b7 37 TOK DIGEST VISUALID OBSERVED \u00b7 REUSED FROM 37 CHECKPOINT WRITTEN the runtime did what the compiler priced COMPARISON APPENDIX The backend reports only the fields that actually differ, so a difference you see is a difference that is recorded. SWAP CLEAR LEFT \u2014 select a Reality \u2014 fake-16 continuation \u00b7 visualid \u00b7 paused fake-16 continuation \u00b7 visualid \u00b7 paused RIGHT \u2014 select a Reality \u2014 fake-16 continuation \u00b7 visualid \u00b7 paused fake-16 continuation \u00b7 visualid \u00b7 paused OUTPUTS SHARED PREFIX FIRST DIVERGENCE TOKENS TEXT CONFIGURATION RUNTIME PROVENANCE same 8 generated tokens; a different model or runtime produced them, so the difference is not attributable to the controls; interventions differ; cache state differs, which explains a shared prefix but does not make the outputs equal SHARED PREFIX 8 TOKENS FIRST DIVERGENCE NONE \u2014 ONE SEQUENCE IS A PREFIX OF THE OTHER LENGTHS 8 VS 8 IDENTICAL YES Shared text is unmarked. Changed spans are marked; 0 differing regions. A VISUALID cycccccc B VISUALID cycccccc IDENTITY different model or runtime \u2014 a difference here is not attributable to the controls RESOLVED_FINGERPRINT SHA256:A020DD6D608527D54B142217AF00D9DD02D2C27B92BD21EA345D23FF0F1C79D8 SHA256:F462FDEA642BFD344E5702906E6E4D0BAD2800C59A92CDE3F49CA0E080FED54A INTERVENTION interventions differ INTERVENTIONS [{\"INTERVENTION_ID\":\"SHA256:FF990EF546A8CD036D9030C2215306A52980D40AAA194CA51831DE4D958391B3\",\"LAYER\":1,\"STREAM\":\"RESID_PRE\",\"ALPHA\":0.6,\"APPLIES_AT\":\"EVERY_STEP\",\"TOKEN_RANGE\":[29,37]}] [{\"INTERVENTION_ID\":\"SHA256:FF990EF546A8CD036D9030C2215306A52980D40AAA194CA51831DE4D958391B3\",\"LAYER\":1,\"STREAM\":\"RESID_PRE\",\"ALPHA\":0.6,\"APPLIES_AT\":\"EVERY_STEP\",\"TOKEN_RANGE\":[74,82]}] CACHE cache state differs \u2014 this explains a shared prefix, it does not make the outputs equal CACHE {\"MODE\":\"NONE\",\"FROM_TOKEN\":NULL} {\"MODE\":\"REUSED\",\"FROM_TOKEN\":37} LINEAGE different place in the graph RELATION_TYPE ROOT CONTINUATION PARENT_IDS [] [\"R_VISUAL\"] INSPECT A INSPECT B CONTINUE FROM A CONTINUE FROM B LEFT fake-16 continuation r_visual RIGHT fake-16 continuation r_visual SAME CONFIG: FALSE DIVERGENCE @ \u2014 2 DIFFERING FIELDS SYNC SCROLL: ON LEFT fake-16 continuation R_VISUAL ROOT PAUSED 8 TOK [101\u2026101] cycccccc RIGHT fake-16 continuation R_VISUAL CONTINUATION PAUSED 8 TOK [101\u2026101] cycccccc FIELD LEFT RIGHT resolved_fingerprint \u2014 \u2014 interventions \u2014 \u2014 NOEMA Settings Appearance Workspace Keyboard Model & runtime Persistence Diagnostics About Appearance Interface density Compact tightens chrome and list spacing; the reading measure does not change. Comfortable Compact Motion Reduced turns off panel and selection transitions. The operating-system preference is always respected. Follow system Reduced Theme The warm charcoal and copper theme is the only shipped theme. NOEMA DARK Getting started Reopen the short tour at any time. Open the tour",
+    "wide": []
+  }
+}

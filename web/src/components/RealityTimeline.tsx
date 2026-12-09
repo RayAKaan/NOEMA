@@ -18,9 +18,114 @@ function shortId(id: string): string {
   return id.length > 10 ? `${id.slice(0, 9)}…` : id;
 }
 
+interface ActivityEvent {
+  key: string;
+  kind: string;
+  time: number | null;
+  detail: string;
+  realityId?: string;
+}
+
+function eventTime(event: Record<string, unknown>): number | null {
+  for (const key of ["at", "timestamp", "ts", "time", "created_at"]) {
+    const value = event[key];
+    if (typeof value === "number" && Number.isFinite(value)) return value;
+  }
+  return null;
+}
+
+function eventDetail(event: Record<string, unknown>): string {
+  const skip = new Set(["kind", "reality_id", "conversation_id", "at", "timestamp", "ts", "time", "created_at"]);
+  const parts: string[] = [];
+  for (const [key, value] of Object.entries(event)) {
+    if (skip.has(key) || value === null || value === undefined) continue;
+    const text = typeof value === "object" ? JSON.stringify(value) : String(value);
+    parts.push(`${key} ${text.length > 60 ? `${text.slice(0, 58)}\u2026` : text}`);
+    if (parts.length === 4) break;
+  }
+  return parts.join(" \u00b7 ");
+}
+
+function clock(value: number | null): string {
+  if (value === null) return "time not recorded";
+  const date = new Date(value * 1000);
+  return Number.isNaN(date.getTime()) ? String(value) : date.toLocaleTimeString();
+}
+
 export default function RealityTimeline() {
   const { state, actions, graph } = useStore();
   const timeline = useMemo(() => ancestryPath(graph, state.selectedId), [graph, state.selectedId]);
+  const node = graph.find((entry) => entry.id === state.selectedId) ?? null;
+  const details = node?.details ?? null;
+  const runtime = state.selectedId ? state.runtime[state.selectedId] ?? null : null;
+
+  const events = useMemo<ActivityEvent[]>(() => {
+    const rows: ActivityEvent[] = [];
+    if (node) {
+      rows.push({
+        key: "created",
+        kind: "Reality recorded",
+        time: details?.created_at ?? null,
+        detail: `${node.relation} \u00b7 ${node.state} \u00b7 ${node.gen_tokens} generated tokens`,
+        realityId: node.id,
+      });
+    }
+    for (const [index, mask] of (details?.masks ?? []).entries()) {
+      rows.push({
+        key: `mask-${index}`,
+        kind: "Intervention applied",
+        time: null,
+        detail: `\u03b1 ${mask.alpha_raw.toFixed(2)} \u00b7 L${mask.layer} \u00b7 ${mask.stream} \u00b7 ${mask.applies_at}`,
+        realityId: node?.id,
+      });
+    }
+    if (details?.cache_mode) {
+      rows.push({
+        key: "cache",
+        kind: "Cache decision observed",
+        time: null,
+        detail: `${details.cache_mode}${details.cache_from_token !== null ? ` from token ${details.cache_from_token}` : ""}`,
+        realityId: node?.id,
+      });
+    }
+    for (const [index, event] of (runtime?.events ?? []).entries()) {
+      rows.push({
+        key: `runtime-${index}`,
+        kind: event.kind,
+        time: eventTime(event),
+        detail: eventDetail(event),
+        realityId: typeof event.reality_id === "string" ? event.reality_id : node?.id,
+      });
+    }
+    if (runtime?.checkpoint?.created_at) {
+      rows.push({
+        key: "checkpoint",
+        kind: "Checkpoint written",
+        time: runtime.checkpoint.created_at,
+        detail: runtime.checkpoint.state_detail,
+        realityId: node?.id,
+      });
+    }
+    if (runtime?.verification) {
+      rows.push({
+        key: "verification",
+        kind: runtime.verification.verified ? "Reuse verification agreed" : "Reuse verification disagreed",
+        time: runtime.verification.created_at,
+        detail: `${runtime.verification.method} \u00b7 shared prefix ${runtime.verification.shared_prefix_tokens} \u00b7 first divergence ${runtime.verification.first_divergence ?? "none"}`,
+        realityId: node?.id,
+      });
+    }
+    if (details?.completed_at) {
+      rows.push({
+        key: "completed",
+        kind: "Reality completed",
+        time: details.completed_at,
+        detail: details.stop_reason ?? "stop reason not provided",
+        realityId: node?.id,
+      });
+    }
+    return rows;
+  }, [node, details, runtime]);
 
   return (
     <section className="timeline" aria-label="Reality timeline">

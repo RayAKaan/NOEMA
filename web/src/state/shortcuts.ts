@@ -1,10 +1,9 @@
 /**
  * The global keyboard layer, and the single place that decides who owns which key.
  *
- * Ownership is split three ways on purpose, so no key can be handled twice:
+ * Ownership is split two ways on purpose, so no key can be handled twice:
  *
- *   `useModeShortcuts` (Shell.tsx)   1 2 3 4          primary surface
- *   `useLayout` (state/layout.ts)    Alt+1/2/3        arrangement (COMPOSE / EXPLORE / INSPECT)
+ *   `useModeShortcuts` (Shell.tsx)   1 2 3 4          destination (Write / Map / Inspect / Compare)
  *   this module                      ?  Escape        help, dismiss
  *
  * Handling digits here as well would mean two listeners racing to set the same state, which is
@@ -43,14 +42,13 @@ export function resolveShortcut(event: KeyEventLike): ShortcutCommand | null {
 
 /** The documented map. Rendered by `ShortcutHelp` and by the handoff document. */
 export const SHORTCUTS: { keys: string; action: string; owner: string }[] = [
-  { keys: "1 · 2 · 3 · 4", action: "Compose · Explore · Field · Compare surface", owner: "Shell" },
-  { keys: "Alt + 1 · 2 · 3", action: "Arrangement: COMPOSE · EXPLORE · INSPECT", owner: "layout" },
+  { keys: "1 → 2 → 3 → 4", action: "Write → Map → Inspect → Compare", owner: "Shell" },
   { keys: "?", action: "This reference", owner: "shortcuts" },
   { keys: "Esc", action: "Close the reference or the selection bar", owner: "shortcuts" },
   { keys: "← → Home End", action: "Move between inspector tabs", owner: "Inspector" },
-  { keys: "← → ↑ ↓", action: "Pan the Reality field", owner: "GraphCanvas" },
+  { keys: "← → ↑ ↓", action: "Pan the map", owner: "GraphCanvas" },
   { keys: "+ − 0", action: "Zoom in, zoom out, fit to viewport", owner: "GraphCanvas" },
   { keys: "← → (handle)", action: "Resize the rail or the dock; Shift for 32px", owner: "ResizeHandle" },
   { keys: "Home End Enter", action: "On a resize handle: minimum, maximum, reset", owner: "ResizeHandle" },
-  { keys: "Enter / Shift+Enter", action: "Send a prompt / newline in the composer", owner: "ChatView" },
+  { keys: "Enter / Shift+Enter", action: "Send from the composer / add a newline", owner: "ComposeView" },
 ];

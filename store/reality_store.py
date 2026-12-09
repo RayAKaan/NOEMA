@@ -20,6 +20,7 @@ import json
 import os
 import sqlite3
 import tempfile
+import threading
 from pathlib import Path
 from typing import Any
 
@@ -69,6 +70,11 @@ class RealityStore:
         self.root = Path(root)
         self.read_only = bool(read_only)
         self.db_path = self.root / "index.sqlite3"
+        # One SQLite connection is shared by FastAPI's worker threads. `check_same_thread=False`
+        # permits that, but SQLite still requires calls on one connection to be serialised:
+        # concurrent execute/commit raised `InterfaceError: bad parameter or other API misuse`
+        # under ordinary parallel graph/runtime reads. The lock is the serialisation.
+        self._lock = threading.RLock()
         if self.read_only:
             if not self.db_path.exists():
                 raise StoreReadOnly(
@@ -92,8 +98,9 @@ class RealityStore:
 
     def _init_schema(self) -> None:
         self._refuse_write("create the schema")
-        self._db.executescript("""
-            CREATE TABLE IF NOT EXISTS realities (
+        with self._lock:
+            self._db.executescript("""
+                CREATE TABLE IF NOT EXISTS realities (
                 reality_id TEXT PRIMARY KEY,
                 conversation_id TEXT NOT NULL,
                 parent_id TEXT,
@@ -116,47 +123,48 @@ class RealityStore:
             CREATE INDEX IF NOT EXISTS idx_parent ON realities(parent_id);
             CREATE INDEX IF NOT EXISTS idx_cycle ON realities(cycle_id);
             CREATE INDEX IF NOT EXISTS idx_config ON realities(config_hash);
-        """)
-        self._db.commit()
+            """)
+            self._db.commit()
 
     # -- write --------------------------------------------------------------- #
     def put(self, reality: Reality) -> None:
         """Persist exactly once. Re-putting the same id is a conflict, not an update."""
         self._refuse_write("store a Reality")
-        existing = self._db.execute(
-            "SELECT reality_id FROM realities WHERE reality_id = ?",
-            (reality.reality_id,)).fetchone()
-        if existing:
-            raise InvalidTransition(
-                f"Reality {reality.reality_id} is already stored; records are immutable")
+        with self._lock:
+            existing = self._db.execute(
+                "SELECT reality_id FROM realities WHERE reality_id = ?",
+                (reality.reality_id,)).fetchone()
+            if existing:
+                raise InvalidTransition(
+                    f"Reality {reality.reality_id} is already stored; records are immutable")
 
-        payload = reality.as_dict()
-        text = json.dumps(payload, sort_keys=True, indent=2)
-        target = self.root / "realities" / f"{reality.reality_id}.json"
+            payload = reality.as_dict()
+            text = json.dumps(payload, sort_keys=True, indent=2)
+            target = self.root / "realities" / f"{reality.reality_id}.json"
 
-        fd, tmp_name = tempfile.mkstemp(dir=str(self.root / "realities"), suffix=".tmp")
-        try:
-            with os.fdopen(fd, "w") as handle:
-                handle.write(text)
-                handle.flush()
-                os.fsync(handle.fileno())
-            os.replace(tmp_name, target)
-        except BaseException:
-            Path(tmp_name).unlink(missing_ok=True)
-            raise
+            fd, tmp_name = tempfile.mkstemp(dir=str(self.root / "realities"), suffix=".tmp")
+            try:
+                with os.fdopen(fd, "w") as handle:
+                    handle.write(text)
+                    handle.flush()
+                    os.fsync(handle.fileno())
+                os.replace(tmp_name, target)
+            except BaseException:
+                Path(tmp_name).unlink(missing_ok=True)
+                raise
 
-        self._db.execute(
-            "INSERT INTO realities VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
-            (reality.reality_id, reality.conversation_id,
-             reality.parent_ids[0] if reality.parent_ids else None,
-             reality.cycle_id, reality.turn_index, reality.label, reality.state.value,
-             reality.relation_type.value, reality.config_hash, reality.prompt_len,
-             reality.gen_tokens, reality.cache_mode.value,
-             reality.stop_reason.value if reality.stop_reason else None,
-             reality.fault.kind.value if reality.fault else None,
-             reality.created_at, reality.completed_at,
-             str(target.relative_to(self.root))))
-        self._db.commit()
+            self._db.execute(
+                "INSERT INTO realities VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
+                (reality.reality_id, reality.conversation_id,
+                 reality.parent_ids[0] if reality.parent_ids else None,
+                 reality.cycle_id, reality.turn_index, reality.label, reality.state.value,
+                 reality.relation_type.value, reality.config_hash, reality.prompt_len,
+                 reality.gen_tokens, reality.cache_mode.value,
+                 reality.stop_reason.value if reality.stop_reason else None,
+                 reality.fault.kind.value if reality.fault else None,
+                 reality.created_at, reality.completed_at,
+                 str(target.relative_to(self.root))))
+            self._db.commit()
 
     def append_event(self, event: dict[str, Any]) -> None:
         """Audit events are a plain JSONL append. Fan-out analysis reads this."""
@@ -175,9 +183,17 @@ class RealityStore:
             return [json.loads(line) for line in handle if line.strip()]
 
     # -- read ---------------------------------------------------------------- #
+    def _row(self, sql: str, params: tuple[Any, ...] = ()) -> sqlite3.Row | None:
+        with self._lock:
+            return self._db.execute(sql, params).fetchone()
+
+    def _rows(self, sql: str, params: tuple[Any, ...] = ()) -> list[sqlite3.Row]:
+        with self._lock:
+            return self._db.execute(sql, params).fetchall()
+
     def get(self, reality_id: str) -> Reality:
-        row = self._db.execute(
-            "SELECT path FROM realities WHERE reality_id = ?", (reality_id,)).fetchone()
+        row = self._row(
+            "SELECT path FROM realities WHERE reality_id = ?", (reality_id,))
         if row is None:
             raise KeyError(reality_id)
         return self._load(self.root / row["path"])
@@ -187,31 +203,34 @@ class RealityStore:
             return reconstruct(json.load(handle))
 
     def conversation(self, conversation_id: str) -> tuple[Reality, ...]:
-        rows = self._db.execute(
+        rows = self._rows(
             "SELECT path FROM realities WHERE conversation_id = ? ORDER BY turn_index, created_at",
-            (conversation_id,)).fetchall()
+            (conversation_id,))
         return tuple(self._load(self.root / r["path"]) for r in rows)
 
     def children(self, reality_id: str) -> tuple[Reality, ...]:
-        rows = self._db.execute(
+        rows = self._rows(
             "SELECT path FROM realities WHERE parent_id = ? ORDER BY created_at",
-            (reality_id,)).fetchall()
+            (reality_id,))
         return tuple(self._load(self.root / r["path"]) for r in rows)
 
     def by_config(self, config_hash: str) -> tuple[Reality, ...]:
-        rows = self._db.execute(
-            "SELECT path FROM realities WHERE config_hash = ?", (config_hash,)).fetchall()
+        rows = self._rows(
+            "SELECT path FROM realities WHERE config_hash = ?", (config_hash,))
         return tuple(self._load(self.root / r["path"]) for r in rows)
 
     def all(self) -> tuple[Reality, ...]:
-        rows = self._db.execute("SELECT path FROM realities ORDER BY created_at").fetchall()
+        rows = self._rows("SELECT path FROM realities ORDER BY created_at")
         return tuple(self._load(self.root / r["path"]) for r in rows)
 
     def count(self) -> int:
-        return int(self._db.execute("SELECT COUNT(*) FROM realities").fetchone()[0])
+        row = self._row("SELECT COUNT(*) FROM realities")
+        assert row is not None
+        return int(row[0])
 
     def close(self) -> None:
-        self._db.close()
+        with self._lock:
+            self._db.close()
 
 
 # --------------------------------------------------------------------------- #

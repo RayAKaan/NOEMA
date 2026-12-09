@@ -111,6 +111,61 @@ def test_edges_only_join_visible_nodes(realities):
         assert edge["from"] in visible and edge["to"] in visible
 
 
+def test_nodes_carry_the_legacy_index_fields_as_well_as_the_graphview_fields(realities):
+    node = build_view(realities).nodes[0]
+    for key in ("id", "reality_id", "config_hash", "cache_mode", "gen_tokens", "simulated",
+                "cycle_id", "sibling_ids", "alpha", "steered", "tokens", "hidden_children"):
+        assert key in node
+
+
+def test_every_visible_node_belongs_to_exactly_one_cluster(realities):
+    view = build_view(realities)
+    memberships = [nid for cluster in view.clusters for nid in cluster["node_ids"]]
+    assert sorted(memberships) == sorted(n["reality_id"] for n in view.nodes)
+    assert len(memberships) == len(set(memberships))
+
+
+def test_a_recorded_cycle_id_takes_precedence_over_parent_fallback(realities):
+    members = []
+    for i in range(3):
+        clone = copy.copy(realities[0])
+        clone.reality_id = f"cycle-node-{i}"
+        clone.label = f"cycle {i}"
+        clone.turn_index = i
+        clone.cycle_id = "cycle-42"
+        clone.parent_ids = ("shared-parent",)
+        members.append(clone)
+    view = build_view(members)
+    cycles = [c for c in view.clusters if c["kind"] == "cycle"]
+    assert len(cycles) == 1
+    assert cycles[0]["cycle_id"] == "cycle-42"
+    assert cycles[0]["node_ids"] == ["cycle-node-0", "cycle-node-1", "cycle-node-2"]
+
+
+def test_parent_fallback_clusters_nodes_that_share_a_recorded_parent(realities):
+    parent = copy.copy(realities[0])
+    parent.reality_id = "shared-parent"
+    parent.label = "shared parent"
+    parent.turn_index = 0
+    parent.cycle_id = None
+    parent.parent_ids = ()
+    parent.sibling_ids = ()
+    members = [parent]
+    for reality_id in ("sibling-a", "sibling-b"):
+        clone = copy.copy(realities[0])
+        clone.reality_id = reality_id
+        clone.label = reality_id
+        clone.turn_index = 1
+        clone.cycle_id = None
+        clone.parent_ids = ("shared-parent",)
+        clone.sibling_ids = ("sibling-a", "sibling-b")
+        members.append(clone)
+    clusters = build_view(members).clusters
+    siblings = [c for c in clusters if c["kind"] == "parents"]
+    assert len(siblings) == 1
+    assert siblings[0]["node_ids"] == ["sibling-a", "sibling-b"]
+
+
 def test_fanout_siblings_are_visible_in_the_node_payload():
     engine = Engine(FakeModel(), runtime=RuntimeIdentity(adapter="fakemodel", version="0.1.0",
                                                          engine="cpu"))
@@ -127,6 +182,10 @@ def test_fanout_siblings_are_visible_in_the_node_payload():
     siblings = [n for n in view.nodes if n["sibling_ids"]]
     assert len(siblings) == 2
     assert all(len(n["sibling_ids"]) == 1 for n in siblings)
+    sibling_ids = sorted(n["reality_id"] for n in siblings)
+    sibling_clusters = [c for c in view.clusters if c["node_ids"] == sibling_ids]
+    assert len(sibling_clusters) == 1
+    assert sibling_clusters[0]["kind"] in {"cycle", "parents", "siblings"}
 
 
 def test_the_view_is_json_ready(realities):

@@ -4,65 +4,52 @@
  * is asserted in tests, so this file must stay in agreement with it. It is duplicated here
  * because the browser cannot import Python; `verify_implementation.py` checks the two agree.
  *
- * Standing direction: near-black warm ground, vermilion/copper accents, monospace for
- * measured data, editorial serif for prose. Explicitly not blue/purple/teal as a dominant.
+ * Selected direction: v3 C, Editorial Research. Warm paper ground, oxblood as the editorial
+ * mark, monospace for measured data, serif for prose. Explicitly not a dark instrument panel.
  */
 :root {
-  color-scheme: dark;
+  color-scheme: light;
 
   /* ground */
-  --bg: #0b0a09;
-  --bg-raised: #141210;
-  --bg-inset: #070706;
-  --surface: #12100e;
-  --line: #2a2521;
-  --line-soft: #1d1a17;
-  --line-strong: #3d3630;
+  --bg: #f7f2e8;
+  --bg-raised: #fbf8f1;
+  --bg-inset: #efe7d9;
+  --surface: #f2ecdf;
+  --line: #d8cdbe;
+  --line-soft: #e5dccf;
+  --line-strong: #b8a995;
 
   /* accents */
-  --vermilion: #e8552f;
-  --vermilion-dim: #a63a20;
-  --vermilion-glow: rgba(232, 85, 47, 0.55);
-  --copper: #c98b5e;
-  --copper-dim: #8a5f3e;
-  --ember: #f2a65a;
-  --path-unexplored: rgba(201, 139, 94, 0.22);
+  --vermilion: #7a2e2e;
+  --vermilion-dim: #8f3939;
+  --vermilion-glow: rgba(122, 46, 46, 0.22);
+  --copper: #8a5a2b;
+  --copper-dim: #6e4a24;
+  --ember: #805b28;
+  --path-unexplored: rgba(122, 46, 46, 0.14);
 
   /*
-   * Text, measured rather than chosen by eye.
+   * Text, measured against the paper ground rather than chosen by eye. All four steps clear
+   * 4.5:1 on --bg and on --bg-raised; ghost also clears 4.5:1 on the inset composer ground.
    *
-   * The four steps are now all >= 4.5:1 against every ground they are used on (--bg, --bg-raised
-   * and the canvas --bg-inset), which is the WCAG 2.2 AA minimum for normal-size text. They were
-   * not: `--text-ghost` measured 2.01:1 and `--text-faint` 3.43:1, and between them they carried
-   * ~160 rendered labels — the rail's own labels, column counts, field keys, graph captions,
-   * inspector hints. `--ghost` was *only* ever used as a text colour (never as a border or a
-   * stroke), so promoting it was safe; `--faint` is used for strokes as well, so it is split into
-   * a text value and a line value below.
-   *
-   *   --text        15.99:1  prose, values
-   *   --text-muted   7.34:1  secondary values, metadata
-   *   --text-faint   5.48:1  tertiary labels, hints (was 3.43:1)
-   *   --text-ghost   4.91:1  uppercase chrome, the dimmest legible step (was 2.01:1)
-   *
-   * Zero uses of the old values remain; the scripted audit in tests/browser/test_ui_browser.py
-   * recomputes every rendered text node against its composited background and fails on a
-   * regression, because "it looks fine" is not a measurement.
+   *   --text        15.38:1  prose, values
+   *   --text-muted   6.38:1  secondary values, metadata
+   *   --text-faint   5.45:1  tertiary labels, hints
+   *   --text-ghost   5.13:1  uppercase chrome, the dimmest legible step
    */
-  --text: #ede6de;
-  --text-muted: #a69c92;
-  --text-faint: #8c867c;
-  --text-ghost: #847e74;
+  --text: #1e1b16;
+  --text-muted: #5f574b;
+  --text-faint: #6a6154;
+  --text-ghost: #6e6558;
   /* Non-text counterpart of --text-faint, for hairlines and marks that must stay quiet. */
-  --line-quiet: #4a423b;
+  --line-quiet: #c9bdac;
 
-  /* states. Each is >= 3:1 against the ground so it remains legible as text (AA) and as a
-     non-text indicator (1.4.11). --simulated measured 4.51:1 on --bg but 4.26:1 on --bg-raised,
-     so it is lifted slightly to clear the raised ground too. */
-  --ok: #7a8b6f;
-  --warn: #c98b5e;
-  --refused: #cf5b48;
+  /* states. Each is legible as text on paper and as a non-text indicator. */
+  --ok: #2f5d50;
+  --warn: #8a5a2b;
+  --refused: #9b2c2c;
   --refused-line: #b33a2b;
-  --simulated: #9d7fb8;
+  --simulated: #6f5682;
 
   /* type */
   --mono: "IBM Plex Mono", "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
@@ -95,7 +82,7 @@
   --fs-data: 10.5px;   /* .mono-value: ids, hashes, alphas */
   --fs-data-lg: 12px;  /* inspector values that need to be read, not scanned */
   --fs-ui: 13px;       /* .mono-plain: interface prose in the sans face */
-  --fs-body: 16.5px;   /* .prose: model output, in the serif face */
+  --fs-body: 18.5px;   /* .prose: model output, in the serif face */
   --fs-read: 14.5px;   /* card prose: model output when it is being scanned, not read */
   --fs-lead: 15.5px;   /* panel and card headings */
   --fs-title: 22px;    /* the brand mark */
@@ -113,6 +100,36 @@
   --s7: 48px;
   --radius: 3px;
   --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+
+  /* Redesign primitives. These extend the measured palette rather than replacing it: the
+     original values above remain the source the contrast tests know about. */
+  --surface-elevated: #fffdf8;
+  --surface-higher: #f4ede1;
+  --surface-hover: rgba(30, 27, 22, 0.055);
+  --line-subtle: #e7dfd2;
+  --surface-1: var(--bg-raised);
+  --surface-2: var(--bg-inset);
+  --border-subtle: var(--line);
+  --danger: var(--refused);
+  --status-running: var(--copper);
+  --status-pending: var(--text-faint);
+  --status-unavailable: #7a7164;
+  --status-experimental: var(--simulated);
+  --radius-xs: 3px;
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 8px;
+  --radius-xl: 12px;
+  --control-sm: 28px;
+  --control-md: 36px;
+  --control-lg: 40px;
+  --control-xl: 44px;
+  --dur-fast: 140ms;
+  --dur: 220ms;
+  --dur-slow: 420ms;
+  --z-dock: 20;
+  --z-scrim: 60;
+  --z-command: 70;
 }
 
 * { box-sizing: border-box; }
@@ -139,7 +156,7 @@ button:disabled { cursor: default; }
   outline-offset: 2px;
 }
 
-::selection { background: rgba(232, 85, 47, 0.3); }
+::selection { background: rgba(122, 46, 46, 0.18); }
 
 /* --- shared primitives ------------------------------------------------- */
 
@@ -181,8 +198,6 @@ button:disabled { cursor: default; }
   overflow-wrap: anywhere;
 }
 
-.hairline { border-bottom: 1px solid var(--line-soft); }
-
 .chip {
   font-family: var(--mono);
   font-size: var(--fs-label);
@@ -202,8 +217,8 @@ button:disabled { cursor: default; }
 .scroll { overflow-y: auto; overscroll-behavior: contain; }
 .scroll::-webkit-scrollbar { width: 9px; height: 9px; }
 .scroll::-webkit-scrollbar-track { background: transparent; }
-.scroll::-webkit-scrollbar-thumb { background: #2b2622; border-radius: 9px; }
-.scroll::-webkit-scrollbar-thumb:hover { background: #3b342e; }
+.scroll::-webkit-scrollbar-thumb { background: #c9bdac; border-radius: 9px; }
+.scroll::-webkit-scrollbar-thumb:hover { background: #b3a591; }
 
 /* Motion is decorative only; prefer-reduced-motion turns it off wholesale. */
 @media (prefers-reduced-motion: reduce) {

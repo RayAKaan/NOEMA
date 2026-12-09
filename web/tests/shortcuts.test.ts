@@ -23,7 +23,7 @@ test("escape dismisses, even from a text field", () => {
   assert.equal(resolveShortcut(key("Escape", { target: { tagName: "TEXTAREA" } })), "dismiss");
 });
 
-test("digits belong to the surface and arrangement layers, not here", () => {
+test("digits belong to the destination layer, not here", () => {
   for (const digit of ["1", "2", "3", "4"]) {
     assert.equal(resolveShortcut(key(digit)), null);
   }

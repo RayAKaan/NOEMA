@@ -1,0 +1,52 @@
+{
+  "generated_at": "2026-12-08T20:41:32.096924+00:00",
+  "model_id": "Qwen/Qwen2.5-1.5B",
+  "revision_requested": "8faed761d45a263340a0528343f099c05c9a4323",
+  "revision_resolved": null,
+  "torch": "2.14.1+cu126",
+  "cuda_build": "12.6",
+  "device": "NVIDIA GeForce GTX 1650",
+  "capability": [
+    7,
+    5
+  ],
+  "dtype": "torch.float16",
+  "param_dtype": "torch.float16",
+  "quantization": {
+    "load_in_4bit": true,
+    "quant_type": "nf4",
+    "double_quant": true,
+    "compute_dtype": "float16"
+  },
+  "prompt": "The quick brown fox jumps over",
+  "max_new_tokens": 16,
+  "prompt_tokens": 6,
+  "generated_tokens": 16,
+  "generated_text": " the lazy dog.\ndef count_vowels(sentence):\n    vowels = ['a",
+  "load_seconds": 55.444,
+  "generate_seconds": 17.105,
+  "tokens_per_second": 0.935,
+  "vram_before": {
+    "free_mb": 3294.8,
+    "total_mb": 4095.6,
+    "allocated_mb": 0.0,
+    "reserved_mb": 0.0
+  },
+  "vram_after_load": {
+    "free_mb": 2140.8,
+    "total_mb": 4095.6,
+    "allocated_mb": 1100.0,
+    "reserved_mb": 1146.0
+  },
+  "vram_after_generate": {
+    "free_mb": 2126.8,
+    "total_mb": 4095.6,
+    "allocated_mb": 1108.1,
+    "reserved_mb": 1148.0
+  },
+  "offline": {
+    "HF_HUB_OFFLINE": "1",
+    "TRANSFORMERS_OFFLINE": "1",
+    "local_files_only": true
+  }
+}

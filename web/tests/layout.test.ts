@@ -21,6 +21,7 @@ test("the default desk is compose at the documented widths", () => {
   assert.equal(layout.arrangement, "compose");
   assert.equal(layout.rail, RAIL_LIMITS.fallback);
   assert.equal(layout.dock, ARRANGEMENTS.compose.dock);
+  assert.equal(layout.dockCollapsed, false);
 });
 
 test("widths clamp to their limits rather than trusting the caller", () => {
@@ -40,7 +41,7 @@ test("a missing or corrupt entry falls back instead of failing to start", () => 
 test("an unknown arrangement name is refused, not rendered", () => {
   const layout = readLayout(JSON.stringify({ arrangement: "zen", rail: 80, dock: 300 }));
   assert.equal(layout.arrangement, "compose");
-  assert.equal(layout.rail, 80);
+  assert.equal(layout.rail, RAIL_LIMITS.min);
 });
 
 test("a stored dock width outside the limits is clamped on read", () => {
@@ -59,7 +60,9 @@ test("each arrangement implies a surface and a dock width", () => {
 });
 
 test("a round trip through storage keeps the desk", () => {
-  const layout = { arrangement: "inspect" as const, rail: 96, dockOpen: false, dock: 440 };
+  const layout = {
+    arrangement: "inspect" as const, rail: 240, dockOpen: false, dockCollapsed: true, dock: 440,
+  };
   assert.deepEqual(readLayout(serializeLayout(layout)), layout);
 });
 
@@ -69,8 +72,17 @@ test("the dock sheet is open unless storage says otherwise", () => {
   assert.equal(readLayout(JSON.stringify({ dockOpen: "no" })).dockOpen, true);
 });
 
+test("desktop dock collapse is opt-in and survives legacy storage", () => {
+  assert.equal(defaultLayout().dockCollapsed, false);
+  assert.equal(readLayout(JSON.stringify({ dock: 348 })).dockCollapsed, false);
+  assert.equal(readLayout(JSON.stringify({ dockCollapsed: true })).dockCollapsed, true);
+  assert.equal(readLayout(JSON.stringify({ dockCollapsed: "true" })).dockCollapsed, false);
+});
+
 test("serialisation clamps before writing", () => {
-  const raw = serializeLayout({ arrangement: "compose", rail: 4000, dockOpen: true, dock: 1 });
+  const raw = serializeLayout({
+    arrangement: "compose", rail: 4000, dockOpen: true, dockCollapsed: false, dock: 1,
+  });
   const back = readLayout(raw);
   assert.equal(back.rail, RAIL_LIMITS.max);
   assert.equal(back.dock, DOCK_LIMITS.min);

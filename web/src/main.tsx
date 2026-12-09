@@ -3,6 +3,7 @@ import App from "./App";
 import "./styles/fonts.css";
 import "./styles/tokens.css";
 import "./styles/app.css";
+import "./styles/editorial.css";
 
 /**
  * Entry point. Order matters: fonts first (so `@font-face` is known before any paint), then

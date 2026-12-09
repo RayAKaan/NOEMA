@@ -894,21 +894,14 @@ def create_app(store_dir: str | None = None) -> FastAPI:
         Phase 1.11: `q`, `relation`, `state` and `collapse` (comma-separated ids) filter the
         node set server-side, so the count shown and the nodes drawn come from one set.
         """
-        if q or relation or state or collapse:
-            return api_services.graph_payload(
-                store, conversation_id, query=q,
-                relations=tuple(v for v in relation.split(",") if v),
-                states=tuple(v for v in state.split(",") if v),
-                collapsed=tuple(v for v in collapse.split(",") if v))
-        turns = store.conversation(conversation_id)
-        nodes = [{"id": t.reality_id, "label": t.label, "state": t.state.value,
-                  "turn_index": t.turn_index, "relation": t.relation_type.value,
-                  "config_hash": t.config_hash, "cache_mode": t.cache_mode.value,
-                  "gen_tokens": t.gen_tokens, "parent_ids": list(t.parent_ids),
-                  "simulated": t.model.family == "fake"} for t in turns]
-        edges = [{"from": p, "to": t.reality_id, "kind": t.relation_type.value}
-                 for t in turns for p in t.parent_ids]
-        return {"conversation_id": conversation_id, "nodes": nodes, "edges": edges}
+        # One schema on both paths. The legacy `id` alias and the legacy top-level edges are
+        # kept by the payload builder, so an older client still works while a new one gets the
+        # same cluster/cycle/sibling fields whether or not a filter is active.
+        return api_services.graph_payload(
+            store, conversation_id, query=q,
+            relations=tuple(v for v in relation.split(",") if v),
+            states=tuple(v for v in state.split(",") if v),
+            collapsed=tuple(v for v in collapse.split(",") if v))
 
     @app.get("/api/conversation/{conversation_id}/replay/{reality_id}")
     def replay(conversation_id: str, reality_id: str) -> dict[str, Any]:

@@ -572,6 +572,19 @@ export interface ComparisonDelta {
   class: "identity" | "sampling" | "intervention" | "cache" | "lineage";
 }
 
+/**
+ * One `difflib.SequenceMatcher` opcode: `[tag, a_start, a_end, b_start, b_end]`.
+ * Character offsets index the full recorded text of each side, so a renderer can mark
+ * only the spans that actually changed instead of re-diffing in the browser.
+ */
+export type TextOpcode = [
+  tag: "equal" | "replace" | "delete" | "insert",
+  a_start: number,
+  a_end: number,
+  b_start: number,
+  b_end: number,
+];
+
 export interface ComparisonResponse {
   a: { reality_id: string; text: string };
   b: { reality_id: string; text: string };
@@ -586,7 +599,7 @@ export interface ComparisonResponse {
     a_suffix: number[];
     b_suffix: number[];
   };
-  text: { shared: string; a_only: string; b_only: string; opcodes: unknown[][] };
+  text: { shared: string; a_only: string; b_only: string; opcodes: TextOpcode[] };
   deltas: ComparisonDelta[];
   explanation: string;
   /** Present when the graph could still join the two records. */

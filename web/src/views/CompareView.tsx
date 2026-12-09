@@ -178,7 +178,7 @@ export default function CompareView() {
     <div className="compare">
       <header className="compare-head">
         <div>
-          <span className="mono">Compare</span>
+          <span className="mono">Comparison appendix</span>
           <p className="mono-plain compare-sub">
             The backend reports only the fields that actually differ, so a difference you see is
             a difference that is recorded.
@@ -226,6 +226,8 @@ export default function CompareView() {
       {/* Phase 1.14: the content comparison, from `/api/compare`'s token-level payload. It
           sits above the field table because "where did they part company" is the question a
           reader arrives with; the table answers a follow-up. */}
+      <CompareJumpBar enabled={Boolean(a && b)} />
+
       <ComparisonDetail
         a={state.compare.a}
         b={state.compare.b}
@@ -289,7 +291,7 @@ export default function CompareView() {
                 table below is the audit trail behind it. Nothing here explains *why* the two
                 differ — text difference alone carries no cause, and the backend's
                 `divergence_token` is a position, not a reason. */}
-            <section className="compare-outputs" aria-label="Generated outputs">
+            <section className="compare-outputs" id="cmp-outputs" aria-label="Generated outputs">
               <div className="compare-sync">
                 <button
                   type="button"
@@ -384,6 +386,36 @@ export default function CompareView() {
         )}
       </div>
     </div>
+  );
+}
+
+function CompareJumpBar({ enabled }: { enabled: boolean }) {
+  const jump = (id: string) => {
+    const target = document.getElementById(id);
+    target?.scrollIntoView({ block: "start", behavior: "smooth" });
+    if (target instanceof HTMLElement) {
+      target.setAttribute("tabindex", "-1");
+      target.focus({ preventScroll: true });
+    }
+  };
+  const entries = [
+    ["Outputs", "cmp-outputs"],
+    ["Shared prefix", "cmp-shared-prefix"],
+    ["First divergence", "cmp-first-divergence"],
+    ["Tokens", "cmp-tokens"],
+    ["Text", "cmp-text"],
+    ["Configuration", "cmp-delta-sampling"],
+    ["Runtime", "cmp-delta-cache"],
+    ["Provenance", "cmp-delta-lineage"],
+  ] as const;
+  return (
+    <nav className="compare-jump mono" aria-label="Comparison sections">
+      {entries.map(([label, id]) => (
+        <button key={id} type="button" disabled={!enabled} onClick={() => jump(id)}>
+          {label}
+        </button>
+      ))}
+    </nav>
   );
 }
 

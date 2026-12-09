@@ -21,18 +21,27 @@
  * The arithmetic lives in `layoutCore.ts` so it can be executed under `node --test`.
  */
 
-import { useCallback, useEffect, useSyncExternalStore } from "react";
+import { useCallback, useEffect, useState, useSyncExternalStore } from "react";
 import {
   ARRANGEMENTS, DOCK_LIMITS, LAYOUT_KEY, RAIL_LIMITS, clampWidth, defaultLayout, readLayout,
+  serializeLayout,
 } from "./layoutCore";
 import type { Arrangement, LayoutState, PanelLimits } from "./layoutCore";
 
 function initialLayout(): LayoutState {
+  let layout: LayoutState;
   try {
-    return readLayout(globalThis.localStorage?.getItem(LAYOUT_KEY));
+    layout = readLayout(globalThis.localStorage?.getItem(LAYOUT_KEY));
   } catch {
-    return defaultLayout();
+    layout = defaultLayout();
   }
+  // The instrument dock is a sheet below 900px. Opening it on first paint would cover the
+  // writing surface before the reader has asked for it, so the narrow default is closed even
+  // when a desktop session persisted an open dock.
+  if (globalThis.matchMedia?.("(max-width: 900px)").matches) {
+    return { ...layout, dockOpen: false };
+  }
+  return layout;
 }
 
 let current: LayoutState = initialLayout();
@@ -45,7 +54,7 @@ function emit() {
 function commit(next: LayoutState) {
   current = next;
   try {
-    globalThis.localStorage?.setItem(LAYOUT_KEY, JSON.stringify(next));
+    globalThis.localStorage?.setItem(LAYOUT_KEY, serializeLayout(next));
   } catch {
     // Private mode or a full quota: the layout still applies for this session.
   }
@@ -74,6 +83,9 @@ export const layoutStore = {
   toggleDock() {
     commit({ ...current, dockOpen: !current.dockOpen });
   },
+  toggleDockCollapsed() {
+    commit({ ...current, dockCollapsed: !current.dockCollapsed });
+  },
   reset() {
     commit(defaultLayout());
   },
@@ -81,24 +93,28 @@ export const layoutStore = {
 
 export function useLayout() {
   const layout = useSyncExternalStore(layoutStore.subscribe, layoutStore.get, layoutStore.get);
+  const [narrow, setNarrow] = useState(
+    () => globalThis.matchMedia?.("(max-width: 900px)").matches ?? false,
+  );
 
-  // Alt+1/2/3, not 1/2/3: the plain digits already switch surfaces (1 chat, 2 explore,
-  // 3 graph, 4 compare), and giving one key two meanings is how a shortcut layer starts
-  // fighting itself.
+  // Crossing into the narrow layout turns the dock into a full-height sheet. Leaving it open on
+  // that transition would cover the surface the reader just moved to, so close it once. A
+  // deliberate later open is not touched: the listener only fires on the breakpoint change.
   useEffect(() => {
-    const onKey = (event: KeyboardEvent) => {
-      if (!event.altKey || event.ctrlKey || event.metaKey) return;
-      const map: Record<string, Arrangement> = { "1": "compose", "2": "explore", "3": "inspect" };
-      const next = map[event.key];
-      if (!next) return;
-      const target = event.target as HTMLElement | null;
-      if (target && (target.tagName === "INPUT" || target.tagName === "TEXTAREA")) return;
-      event.preventDefault();
-      layoutStore.setArrangement(next);
+    const query = globalThis.matchMedia?.("(max-width: 900px)");
+    if (!query) return;
+    const update = () => {
+      setNarrow(query.matches);
+      if (query.matches && layoutStore.get().dockOpen) layoutStore.toggleDock();
     };
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
+    update();
+    query.addEventListener("change", update);
+    return () => query.removeEventListener("change", update);
   }, []);
+
+  // The old Alt+1/2/3 arrangement shortcut was removed with the duplicate
+  // Compose/Explore/Inspect arrangement switch. The primary destinations now own 1/2/3/4;
+  // layout widths remain persisted, but no hidden modifier can silently change the surface.
 
   const setArrangement = useCallback((next: Arrangement) => layoutStore.setArrangement(next), []);
   const resize = useCallback((panel: "rail" | "dock", width: number) => {
@@ -106,6 +122,7 @@ export function useLayout() {
   }, []);
   const reset = useCallback(() => layoutStore.reset(), []);
   const toggleDock = useCallback(() => layoutStore.toggleDock(), []);
+  const toggleDockCollapsed = useCallback(() => layoutStore.toggleDockCollapsed(), []);
 
-  return { layout, setArrangement, resize, reset, toggleDock };
+  return { layout, narrow, setArrangement, resize, reset, toggleDock, toggleDockCollapsed };
 }

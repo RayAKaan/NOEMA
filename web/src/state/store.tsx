@@ -26,6 +26,7 @@ import {
 import type { GraphEdge, GraphNode, RealityDetails, RealityGraph } from "./realityGraph";
 import { useRealityGraph } from "./realityGraph";
 import { GRAPH_STYLES } from "../graph/styles";
+import { getPreferences } from "./preferences";
 import type {
   BranchConfig,
   BranchPayload,
@@ -113,6 +114,12 @@ export interface AppState {
   busy: boolean;
   reloadKey: number;
   pendingParentId: string | null;
+  /** What the next generation asks the server to record: continuation or fork. */
+  pendingRelation: "continuation" | "fork";
+  /** The composer's text. Kept here so changing workspace cannot discard a half-written prompt. */
+  draft: string;
+  /** A completed Reality the manuscript should append once Compose is mounted. */
+  pendingManuscriptAppend: string | null;
   /**
    * Text handed to the composer by something other than the composer itself — currently the
    * selection bar's "explore as a prompt" action.
@@ -157,11 +164,14 @@ function loadSession(): SessionBlob | null {
 
 function initialState(): AppState {
   const session = loadSession();
+  const preferences = getPreferences();
   return {
-    mode: "chat",
+    mode: preferences.defaultDestination,
     graphStyle: session?.graphStyle && GRAPH_STYLES.some((s) => s.id === session.graphStyle)
       ? session.graphStyle
-      : "organic",
+      : GRAPH_STYLES.some((s) => s.id === preferences.defaultGraphStyle)
+        ? preferences.defaultGraphStyle
+        : "organic",
     conversationId: session?.conversationId || newConversationId(),
     /** the Reality being inspected / acted on */
     selectedId: session?.selectedId || null,
@@ -183,6 +193,9 @@ function initialState(): AppState {
     busy: false,
     reloadKey: 0,
     pendingParentId: null, // set when the user asks to branch from a specific Reality
+    pendingRelation: "continuation",
+    draft: "",
+    pendingManuscriptAppend: null,
     composerSeed: null,
   };
 }
@@ -198,7 +211,10 @@ type Action =
   | { type: "capabilities"; capabilities: Capabilities }
   | { type: "health"; health: Health }
   | { type: "offline"; error: string }
-  | { type: "parents"; id: string | null }
+  | { type: "parents"; id: string | null; relation?: "continuation" | "fork" }
+  | { type: "draft"; text: string }
+  | { type: "manuscript:append"; id: string }
+  | { type: "manuscript:appended" }
   | { type: "composer:seed"; text: string }
   | { type: "plan:pricing" }
   | { type: "plan:priced"; plan: PlanResponse }
@@ -244,11 +260,22 @@ function reducer(state: AppState, action: Action): AppState {
         capabilities: state.capabilities,
       };
     case "parents":
-      return { ...state, pendingParentId: action.id };
+      return {
+        ...state,
+        pendingParentId: action.id,
+        pendingRelation: action.relation ?? "continuation",
+      };
+    case "draft":
+      return { ...state, draft: action.text };
+    case "manuscript:append":
+      return { ...state, pendingManuscriptAppend: action.id };
+    case "manuscript:appended":
+      return { ...state, pendingManuscriptAppend: null };
     case "composer:seed":
       return {
         ...state,
         pendingParentId: null,
+        pendingRelation: "continuation",
         composerSeed: { text: action.text, nonce: (state.composerSeed?.nonce ?? 0) + 1 },
       };
     case "plan:pricing":
@@ -268,6 +295,7 @@ function reducer(state: AppState, action: Action): AppState {
         busy: false,
         selectedId: action.selectedId ?? state.selectedId,
         pendingParentId: null,
+        pendingRelation: "continuation",
         reloadKey: state.reloadKey + 1,
       };
     case "runtime:loading":
@@ -318,6 +346,8 @@ function reducer(state: AppState, action: Action): AppState {
         runtimeStatus: {},
         runtimeError: {},
         pendingParentId: null,
+        pendingRelation: "continuation",
+        pendingManuscriptAppend: null,
         notice: null,
         busy: false,
         reloadKey: state.reloadKey + 1,
@@ -346,7 +376,10 @@ export interface StoreActions {
   swapCompare: () => void;
   clearCompare: () => void;
   clearNotice: () => void;
-  setParent: (id: string | null) => void;
+  setParent: (id: string | null, relation?: "continuation" | "fork") => void;
+  setDraft: (text: string) => void;
+  requestManuscriptAppend: (realityId: string) => void;
+  clearManuscriptAppend: () => void;
   /** Hand text to the writing composer and drop any pending parent, so it is sent as its own prompt. */
   seedComposer: (text: string) => void;
   newConversation: () => void;
@@ -695,7 +728,11 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
         swapCompare: () => dispatch({ type: "compare:swap" }),
         clearCompare: () => dispatch({ type: "compare:clear" }),
         clearNotice: () => dispatch({ type: "notice:clear" }),
-        setParent: (id: string | null) => dispatch({ type: "parents", id }),
+        setParent: (id: string | null, relation?: "continuation" | "fork") =>
+          dispatch({ type: "parents", id, relation }),
+        setDraft: (text: string) => dispatch({ type: "draft", text }),
+        requestManuscriptAppend: (id: string) => dispatch({ type: "manuscript:append", id }),
+        clearManuscriptAppend: () => dispatch({ type: "manuscript:appended" }),
         seedComposer: (text: string) => dispatch({ type: "composer:seed", text }),
         newConversation: () => dispatch({ type: "new-conversation" }),
         openConversation: (id: string | null) => dispatch({ type: "open-conversation", id }),

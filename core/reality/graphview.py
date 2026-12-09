@@ -159,6 +159,7 @@ def hidden_ids(collapse: Collapse, realities: Sequence[Reality]) -> set[str]:
 class GraphView:
     nodes: list[dict[str, Any]] = field(default_factory=list)
     edges: list[dict[str, Any]] = field(default_factory=list)
+    clusters: list[dict[str, Any]] = field(default_factory=list)
     hidden: dict[str, int] = field(default_factory=dict)
     matched: int = 0
     total: int = 0
@@ -173,13 +174,14 @@ class GraphView:
         return f"{len(self.nodes)} of {self.total}"
 
     def as_dict(self) -> dict[str, Any]:
-        return {"nodes": self.nodes, "edges": self.edges, "hidden": self.hidden,
-                "matched": self.matched, "total": self.total,
+        return {"nodes": self.nodes, "edges": self.edges, "clusters": self.clusters,
+                "hidden": self.hidden, "matched": self.matched, "total": self.total,
                 "filter": self.filter.as_dict(), "count_label": self.count_label}
 
 
 def _node(reality: Reality, hidden_count: int) -> dict[str, Any]:
     return {
+        "id": reality.reality_id,
         "reality_id": reality.reality_id,
         "label": reality.label,
         "relation": reality.relation_type.value,
@@ -190,9 +192,56 @@ def _node(reality: Reality, hidden_count: int) -> dict[str, Any]:
         "alpha": peak_alpha(reality),
         "steered": bool(reality.resolved_masks),
         "tokens": len(reality.token_history.generated_ids),
+        "gen_tokens": reality.gen_tokens,
+        "config_hash": reality.config_hash,
+        "cache_mode": reality.cache_mode.value,
+        "simulated": reality.model.family == "fake",
         "hidden_children": hidden_count,
         "turn_index": reality.turn_index,
     }
+
+
+def cluster_realities(realities: Sequence[Reality]) -> list[dict[str, Any]]:
+    """Group one branch of the graph without inventing membership.
+
+    A recorded ``cycle_id`` is authoritative: every Reality that shares one is one fan-out
+    group. Only when it is absent do we fall back to the parent signature, then to the recorded
+    mutual sibling set. A root with neither stays its own group. Every input node appears in
+    exactly one cluster.
+    """
+    ordered = sorted(realities, key=lambda r: (r.turn_index, r.reality_id))
+    by_id = {r.reality_id: r for r in ordered}
+    groups: dict[tuple[str, tuple[str, ...]], list[Reality]] = {}
+
+    for reality in ordered:
+        if reality.cycle_id:
+            key = ("cycle", (reality.cycle_id,))
+        else:
+            parents = tuple(sorted(p for p in reality.parent_ids if p in by_id))
+            if parents:
+                key = ("parents", parents)
+            else:
+                siblings = tuple(sorted({reality.reality_id,
+                                         *(s for s in reality.sibling_ids if s in by_id)}))
+                key = ("siblings", siblings) if len(siblings) > 1 else ("root", siblings)
+        groups.setdefault(key, []).append(reality)
+
+    out: list[dict[str, Any]] = []
+    for (kind, key_parts), members in groups.items():
+        members = sorted(members, key=lambda r: (r.turn_index, r.reality_id))
+        completed = [r for r in members if r.state is RealityState.COMPLETED]
+        representative = (completed or members)[0]
+        cluster_id = "cy:" + key_parts[0] if kind == "cycle" else f"{kind}:" + "|".join(key_parts)
+        out.append({
+            "key": cluster_id,
+            "kind": kind,
+            "cycle_id": key_parts[0] if kind == "cycle" else None,
+            "node_ids": [r.reality_id for r in members],
+            "representative_id": representative.reality_id,
+            "count": len(members),
+        })
+    out.sort(key=lambda c: (by_id[c["node_ids"][0]].turn_index, c["key"]))
+    return out
 
 
 def build_view(realities: Sequence[Reality], *, criteria: GraphFilter | None = None,
@@ -208,6 +257,7 @@ def build_view(realities: Sequence[Reality], *, criteria: GraphFilter | None = N
     visible = [r for r in matched if r.reality_id not in hidden]
     view = GraphView(
         nodes=[_node(r, counts.get(r.reality_id, 0)) for r in visible],
+        clusters=cluster_realities(visible),
         matched=len(matched_ids),
         total=len(realities),
         filter=criteria,

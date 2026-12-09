@@ -21,7 +21,10 @@ interface NodeMarkerProps {
   inAncestry: boolean;
   dimmed?: boolean;
   onSelect: (id: string) => void;
+  onAddSelect?: (id: string) => void;
+  multiSelected?: boolean;
   onHover?: (id: string | null) => void;
+  onContextMenu?: (id: string, x: number, y: number) => void;
   /** True when the node's caption hangs below the drawing box and must sit above the marker. */
   flipLabel?: boolean;
   registerRef?: (id: string, el: SVGGElement | null) => void;
@@ -46,24 +49,27 @@ export function NodeMarker({
   inAncestry,
   dimmed = false,
   onSelect,
+  onAddSelect,
+  multiSelected = false,
   onHover,
+  onContextMenu,
   flipLabel = false,
   registerRef,
 }: NodeMarkerProps) {
   const weight = alphaWeight(node);
   const radius = NODE_BASE_R + weight * 3.4; // measured steering -> visibly larger
   const isOrigin = !node.parent_ids?.length;
-  const active = selected;
+  const active = selected || multiSelected;
 
   const fill = active
     ? "var(--vermilion)"
     : weight > 0
-      ? `rgba(232, 85, 47, ${0.28 + weight * 0.5})`
+      ? `rgba(122, 46, 46, ${0.18 + weight * 0.42})`
       : isOrigin
         ? "var(--ember)"
         : "var(--bg-raised)";
   const stroke = active
-    ? "#ffb0a3"
+    ? "var(--vermilion)"
     : inAncestry
       ? "var(--copper)"
       : weight > 0
@@ -127,7 +133,9 @@ export function NodeMarker({
       data-node-id={node.id}
       role="button"
       tabIndex={0}
-      aria-label={`Reality ${node.id}, ${node.label}, ${node.state}${
+      aria-label={`Reality ${node.id}, ${node.label}, ${node.relation}, ${node.state}, ${node.gen_tokens} generated tokens${
+        node.parent_ids?.length ? `, parent ${node.parent_ids.join(", ")}` : ", root Reality"
+      }${
         weight > 0 && node.details?.masks?.length
           ? `, steering alpha ${node.details.masks[0].alpha_raw}`
           : ""
@@ -141,16 +149,27 @@ export function NodeMarker({
       style={{ cursor: "pointer", opacity: dimmed ? 0.62 : 1, pointerEvents: "all" }}
       onClick={(event) => {
         event.stopPropagation();
-        onSelect(node.id);
+        if (event.shiftKey && onAddSelect) onAddSelect(node.id);
+        else onSelect(node.id);
       }}
       onKeyDown={(event) => {
         if (event.key === "Enter" || event.key === " ") {
           event.preventDefault();
-          onSelect(node.id);
+          if (event.shiftKey && onAddSelect) onAddSelect(node.id);
+          else onSelect(node.id);
+        } else if (event.key === "ContextMenu" || (event.shiftKey && event.key === "F10")) {
+          event.preventDefault();
+          const rect = event.currentTarget.getBoundingClientRect();
+          onContextMenu?.(node.id, rect.left + rect.width / 2, rect.top + rect.height / 2);
         }
       }}
       onMouseEnter={() => onHover?.(node.id)}
       onMouseLeave={() => onHover?.(null)}
+      onContextMenu={(event) => {
+        event.preventDefault();
+        event.stopPropagation();
+        onContextMenu?.(node.id, event.clientX, event.clientY);
+      }}
       ref={(el) => registerRef?.(node.id, el)}
     >
       {/* Explicit hit area.
@@ -286,7 +305,7 @@ export function NodeMarker({
         textAnchor="middle"
         className="mono"
         style={{
-          fill: active ? "#f3c3b8" : inAncestry ? "#c9bdaf" : "var(--text-muted)",
+          fill: active ? "var(--vermilion)" : inAncestry ? "var(--text-muted)" : "var(--text-faint)",
           // 10px: the caption is the one place a reader reads *words* off the canvas, so it sits
           // deliberately above the 8.5px chrome floor. The two rows below it are metadata.
           fontSize: 10,
@@ -310,7 +329,7 @@ export function NodeMarker({
            label step rather than the chrome floor. */
         style={{ fill: "var(--text-muted)", fontSize: 9, pointerEvents: "none" }}
       >
-        {alphaText}
+        {alphaText} · {node.gen_tokens} tok
       </text>
       <text
         x={x}
@@ -324,17 +343,6 @@ export function NodeMarker({
       >
         {node.state}
       </text>
-      {selected && (
-        <text
-          x={x}
-          y={captionBase + 30}
-          textAnchor="middle"
-          className="mono"
-          style={{ fill: "var(--copper)", fontSize: 9, pointerEvents: "none", letterSpacing: "0.12em" }}
-        >
-          SELECTED
-        </text>
-      )}
     </g>
   );
 }

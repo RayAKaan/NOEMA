@@ -14,6 +14,7 @@ import type { GraphNode } from "../state/realityGraph";
 import { ancestryOf, childrenOf, describeMask, siblingsOf } from "../state/realityGraph";
 import { IconChevron } from "./icons";
 import RuntimePanel from "./RuntimePanel";
+import ShadowPanel from "./ShadowPanel";
 
 interface FieldProps {
   label: string;
@@ -38,14 +39,27 @@ function Field({ label, value, hint, mono = true }: FieldProps) {
       <dt className="mono">{label}</dt>
       <dd className={unavailable ? "field-none" : mono ? "mono-value" : "field-text"}>
         {unavailable ? "not provided" : value}
+        {hint ? <p className="field-hint mono-plain">{hint}</p> : null}
       </dd>
-      {hint ? <p className="field-hint mono-plain">{hint}</p> : null}
     </div>
   );
 }
 
 function Loading() {
   return <p className="inspector-note mono-plain">loading the Reality document…</p>;
+}
+
+
+/** Server timestamps are epoch seconds in this API; keep the raw value available on hover. */
+function stamp(value: number | null | undefined): React.ReactNode {
+  if (value === null || value === undefined) return null;
+  const date = new Date(value * 1000);
+  if (Number.isNaN(date.getTime())) return String(value);
+  return (
+    <time dateTime={date.toISOString()} title={`raw ${value}`}>
+      {date.toLocaleString()}
+    </time>
+  );
 }
 
 
@@ -69,6 +83,7 @@ const TABS = [
   { id: "tokens", label: "Tokens" },
   { id: "cache", label: "Cache" },
   { id: "relationships", label: "Relations" },
+  { id: "shadow", label: "Shadow" },
 ] as const;
 
 type TabId = (typeof TABS)[number]["id"];
@@ -101,12 +116,12 @@ export default function Inspector({ compact = false }: { compact?: boolean }) {
 
   if (!selectedNode) {
     return (
-      <aside className={`inspector ${compact ? "is-compact" : ""}`} aria-label="Reality inspector">
+      <aside className={`inspector ${compact ? "is-compact" : ""}`} aria-label="Reality provenance">
         <header className="panel-head">
-          <span className="mono">Inspector</span>
+          <span className="mono">Provenance</span>
         </header>
         <p className="inspector-note mono-plain">
-          Nothing selected. Generate a Reality in Chat, or select a node in the graph.
+          Nothing selected. Generate a Reality in the Manuscript, or select a node in the genealogy.
         </p>
   
     </aside>
@@ -126,9 +141,9 @@ export default function Inspector({ compact = false }: { compact?: boolean }) {
   };
 
   return (
-    <aside className={`inspector ${compact ? "is-compact" : ""}`} aria-label="Reality inspector">
+    <aside className={`inspector ${compact ? "is-compact" : ""}`} aria-label="Reality provenance">
       <header className="panel-head">
-        <span className="mono">Inspector</span>
+        <span className="mono">Provenance</span>
         <span className={`chip ${selectedNode.simulated ? "sim" : "ok"}`}>
           {selectedNode.simulated ? "simulated" : "real"}
         </span>
@@ -196,6 +211,35 @@ export default function Inspector({ compact = false }: { compact?: boolean }) {
           <Field label="relation" value={selectedNode.relation} />
           <Field label="state" value={selectedNode.state} />
           <Field label="stop reason" value={details?.stop_reason} />
+          <Field label="created" value={stamp(details?.created_at)} />
+          <Field label="completed" value={stamp(details?.completed_at)} />
+          <Field
+            label="children / siblings"
+            value={details ? `${kids.length} children / ${sibs.length} siblings` : null}
+          />
+          <Field
+            label="tokens"
+            value={
+              details?.content
+                ? `${details.content.prompt_token_ids?.length ?? 0} prompt + ${details.content.token_ids?.length ?? 0} generated`
+                : details?.cost
+                  ? `${details.cost.prompt_tokens ?? 0} prompt + ${details.cost.gen_tokens ?? 0} generated`
+                  : null
+            }
+          />
+          <Field
+            label="runtime"
+            value={
+              details?.execution?.runtime
+                ? `${details.execution.runtime.adapter ?? "adapter not provided"} / ${details.execution.runtime.engine ?? "engine not provided"}`
+                : null
+            }
+          />
+          <Field
+            label="fault"
+            value={details?.fault ? `${details.fault.kind ?? "unknown"} ? ${details.fault.detail ?? "no detail"}` : null}
+            hint={details?.fault ? undefined : "no fault recorded"}
+          />
         </dl>
       </section>
 
@@ -238,6 +282,12 @@ export default function Inspector({ compact = false }: { compact?: boolean }) {
               <Field label="seed" value={details.generation?.sampling?.seed} />
               <Field label="max tokens" value={details.generation?.max_new_tokens} />
             </dl>
+            <h3 className="mono insp-title" style={{ marginTop: 14 }}>Recorded output</h3>
+            {details.content?.text ? (
+              <pre className="gen-output prose">{details.content.text}</pre>
+            ) : (
+              <p className="inspector-note mono-plain">no decoded text recorded for this Reality</p>
+            )}
           </>
         ) : (
           <p className="inspector-note mono-plain">not loaded</p>
@@ -354,17 +404,36 @@ export default function Inspector({ compact = false }: { compact?: boolean }) {
           <Field label="siblings" value={sibs.length} />
         </dl>
         {kids.length > 0 && (
-          <ul className="nav-list">
-            {kids.map((node) => (
-              <li key={node.id}>
-                <button type="button" className="nav-item" onClick={() => open(node.id)}>
-                  <IconChevron width="12" height="12" />
-                  <span className="mono-value">{node.label}</span>
-                  <span className="nav-id mono">{node.id.slice(-6)}</span>
-                </button>
-              </li>
-            ))}
-          </ul>
+          <>
+            <h4 className="mono insp-subtitle">children</h4>
+            <ul className="nav-list">
+              {kids.map((node) => (
+                <li key={node.id}>
+                  <button type="button" className="nav-item" onClick={() => open(node.id)}>
+                    <IconChevron width="12" height="12" />
+                    <span className="mono-value">{node.label}</span>
+                    <span className="nav-id mono">{node.id.slice(-6)}</span>
+                  </button>
+                </li>
+              ))}
+            </ul>
+          </>
+        )}
+        {sibs.length > 0 && (
+          <>
+            <h4 className="mono insp-subtitle">siblings</h4>
+            <ul className="nav-list">
+              {sibs.map((node) => (
+                <li key={node.id}>
+                  <button type="button" className="nav-item" onClick={() => open(node.id)}>
+                    <IconChevron width="12" height="12" />
+                    <span className="mono-value">{node.label}</span>
+                    <span className="nav-id mono">{node.id.slice(-6)}</span>
+                  </button>
+                </li>
+              ))}
+            </ul>
+          </>
         )}
         <div className="insp-actions">
           <button
@@ -460,10 +529,38 @@ export default function Inspector({ compact = false }: { compact?: boolean }) {
               /api/reality/{"{id}"}/selection</span> whether the two line up, and refuses when
               they do not.
             </p>
+            {details.content.token_ids?.length ? (
+              <div className="token-table-wrap">
+                <table className="token-table">
+                  <caption className="mono-plain">
+                    Generated token sequence. Per-token text is not provided by this API; the
+                    decoded generation is shown under Generation.
+                  </caption>
+                  <thead>
+                    <tr>
+                      <th className="mono" scope="col">position</th>
+                      <th className="mono" scope="col">token id</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {details.content.token_ids.map((token, index) => (
+                      <tr key={`${token}-${index}`}>
+                        <td className="mono">{details.content!.start_token + index}</td>
+                        <td className="mono-value">{token}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            ) : null}
           </>
         ) : (
           <p className="inspector-note mono-plain">not loaded</p>
         )}
+      </section>
+
+      <section className="insp-section" hidden={tab !== "shadow"} role="presentation">
+        <ShadowPanel />
       </section>
       </div>
     </aside>

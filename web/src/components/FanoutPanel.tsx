@@ -146,7 +146,7 @@ export default function FanoutPanel({
 
       {!parentId ? (
         <p className="inspector-note mono-plain">
-          Select a Reality first. A fan-out is generated *from* one, so it needs a parent.
+          Select a generation first. Alternatives are generated from one selected generation.
         </p>
       ) : (
         <div className="fanout-body">

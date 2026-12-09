@@ -13,6 +13,7 @@
 import { useEffect, useState } from "react";
 
 import { ApiError, getComparison, type ComparisonResponse, type ComparisonDelta } from "../lib/api";
+import { sideSegments, type SideSegment } from "../lib/textDiff";
 
 export interface ComparisonDetailProps {
   a: string | null;
@@ -41,6 +42,22 @@ function render(value: unknown): string {
   if (value === null || value === undefined) return "—";
   if (typeof value === "object") return JSON.stringify(value).slice(0, 220);
   return String(value);
+}
+
+function MarkedText({ segments, side }: { segments: SideSegment[]; side: "a" | "b" }) {
+  return (
+    <>
+      {segments.map((segment, index) =>
+        segment.changed ? (
+          <mark key={index} className={`cmp-mark cmp-mark--${side}`} data-changed="true">
+            {segment.text}
+          </mark>
+        ) : (
+          <span key={index}>{segment.text}</span>
+        ),
+      )}
+    </>
+  );
 }
 
 export default function ComparisonDetail({ a, b, onSelect, onContinue }: ComparisonDetailProps) {
@@ -91,6 +108,11 @@ export default function ComparisonDetail({ a, b, onSelect, onContinue }: Compari
     deltas: report.deltas.filter((delta) => delta.class === kind),
   })).filter((group) => group.deltas.length > 0);
 
+  const opcodes = Array.isArray(report.text.opcodes) ? report.text.opcodes : [];
+  const segmentsA = sideSegments(report.a.text, opcodes, "a");
+  const segmentsB = sideSegments(report.b.text, opcodes, "b");
+  const changedRegions = opcodes.filter((opcode) => opcode[0] !== "equal").length;
+
   return (
     <div className="cmp" data-comparable={report.comparable}>
       <section className="cmp-verdict">
@@ -102,13 +124,13 @@ export default function ComparisonDetail({ a, b, onSelect, onContinue }: Compari
         ) : null}
       </section>
 
-      <section className="cmp-tokens" aria-label="Token divergence">
+      <section className="cmp-tokens" id="cmp-tokens" aria-label="Token divergence">
         <dl className="cmp-facts">
-          <div>
+          <div id="cmp-shared-prefix">
             <dt>shared prefix</dt>
             <dd className="mono">{report.tokens.shared_prefix} tokens</dd>
           </div>
-          <div>
+          <div id="cmp-first-divergence">
             <dt>first divergence</dt>
             <dd className="mono">
               {report.tokens.first_divergence === null
@@ -129,25 +151,49 @@ export default function ComparisonDetail({ a, b, onSelect, onContinue }: Compari
         </dl>
       </section>
 
-      <section className="cmp-text" aria-label="Text difference">
-        <div className="cmp-side">
-          <header className="mono">A · shared</header>
-          <pre className="cmp-pre">{report.text.shared || "—"}</pre>
-        </div>
-        <div className="cmp-side cmp-side--a">
-          <header className="mono">A only</header>
-          <pre className="cmp-pre">{report.text.a_only || "—"}</pre>
-        </div>
-        <div className="cmp-side cmp-side--b">
-          <header className="mono">B only</header>
-          <pre className="cmp-pre">{report.text.b_only || "—"}</pre>
-        </div>
+      <section className="cmp-text" id="cmp-text" aria-label="Text difference">
+        {segmentsA && segmentsB ? (
+          <>
+            <p className="cmp-text-note mono-plain">
+              Shared text is unmarked. Changed spans are marked;{" "}
+              {changedRegions} differing {changedRegions === 1 ? "region" : "regions"}.
+            </p>
+            {(["a", "b"] as const).map((side) => {
+              const segments = side === "a" ? segmentsA : segmentsB;
+              const id = side === "a" ? report.a.reality_id : report.b.reality_id;
+              return (
+                <div key={side} className={`cmp-col cmp-col--${side}`} data-side={side}>
+                  <header className="cmp-col-head mono">
+                    <span>{side === "a" ? "A" : "B"}</span>
+                    <span>{id.slice(-8)}</span>
+                  </header>
+                  <pre className="cmp-col-body"><MarkedText segments={segments} side={side} /></pre>
+                </div>
+              );
+            })}
+          </>
+        ) : (
+          <>
+            <div className="cmp-side">
+              <header className="mono">A · shared</header>
+              <pre className="cmp-pre">{report.text.shared || "—"}</pre>
+            </div>
+            <div className="cmp-side cmp-side--a">
+              <header className="mono">A only</header>
+              <pre className="cmp-pre">{report.text.a_only || "—"}</pre>
+            </div>
+            <div className="cmp-side cmp-side--b">
+              <header className="mono">B only</header>
+              <pre className="cmp-pre">{report.text.b_only || "—"}</pre>
+            </div>
+          </>
+        )}
       </section>
 
       {grouped.length > 0 ? (
-        <section className="cmp-deltas" aria-label="Metadata differences">
+        <section className="cmp-deltas" id="cmp-deltas" aria-label="Metadata differences">
           {grouped.map((group) => (
-            <div key={group.kind} className="cmp-delta-group" data-class={group.kind}>
+            <div key={group.kind} id={`cmp-delta-${group.kind}`} className="cmp-delta-group" data-class={group.kind}>
               <h3 className="mono">{group.kind}</h3>
               <p className="cmp-delta-note mono-plain">{CLASS_COPY[group.kind]}</p>
               <table className="cmp-table">

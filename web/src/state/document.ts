@@ -55,6 +55,7 @@ export function useManuscript(conversationId: string) {
   const queue = useRef<DocumentOp[]>([]);
   const running = useRef(false);
   const documentIdRef = useRef<string | null>(null);
+  const loadTokenRef = useRef(0);
 
   const drain = useCallback(async () => {
     const documentId = documentIdRef.current;
@@ -66,10 +67,12 @@ export function useManuscript(conversationId: string) {
         try {
           const updated = await patchDocument(documentId, op);
           queue.current.shift();
+          if (documentIdRef.current !== documentId) return;
           setState((current) => ({
             ...current, document: updated, saving: queue.current.length > 0,
           }));
         } catch (error) {
+          if (documentIdRef.current !== documentId) return;
           setState((current) => ({
             ...current,
             saving: false,
@@ -80,7 +83,9 @@ export function useManuscript(conversationId: string) {
       }
     } finally {
       running.current = false;
-      setState((current) => ({ ...current, saving: queue.current.length > 0 }));
+      if (documentIdRef.current === documentId) {
+        setState((current) => ({ ...current, saving: queue.current.length > 0 }));
+      }
     }
   }, []);
 
@@ -90,6 +95,7 @@ export function useManuscript(conversationId: string) {
   }, [conversationId]);
 
   const load = useCallback(async () => {
+    const token = ++loadTokenRef.current;
     documentIdRef.current = null;
     setState((current) => ({ ...current, status: "loading", error: null }));
     try {
@@ -98,10 +104,12 @@ export function useManuscript(conversationId: string) {
       const document = first
         ? await getDocument(first.document_id)
         : await createDocument(conversationId, "Manuscript");
+      if (token !== loadTokenRef.current) return;
       documentIdRef.current = document.document_id;
       setState({ document, status: "ready", error: null, saving: false });
       void drain();
     } catch (error) {
+      if (token !== loadTokenRef.current) return;
       setState({
         document: null,
         status: "error",

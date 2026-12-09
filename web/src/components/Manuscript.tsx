@@ -1,19 +1,8 @@
 /**
  * The manuscript: one continuous document, not a stack of cards.
- *
- * Every segment states its own authorship, and the statement is not decoration — it decides
- * what the interface may offer. A `generated` segment carries `data-select-source`, so the
- * selection bar can ask the server to verify a highlight against that Reality's stored ids.
- * An `edited` or `user` segment does not, because there is no exact token sequence behind its
- * characters any more, and offering one would be the lie this whole architecture exists to
- * prevent.
- *
- * Editing is direct (the text is focusable and editable in place). When a segment is committed
- * the server decides the new authorship and returns the document; this component never guesses
- * the transition itself.
  */
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { documentExportUrl } from "../lib/api";
 import { segmentIsExact, segmentLimitation } from "../state/document";
 import type { useManuscript } from "../state/document";
@@ -21,18 +10,18 @@ import type { DocumentSegment } from "../types/api";
 
 function shortId(id: string | null): string {
   if (!id) return "—";
-  return id.length > 12 ? `${id.slice(0, 11)}…` : id;
+  return id.length > 12 ? `${id.slice(0, 8)}` : id;
 }
 
 function Marker({ segment }: { segment: DocumentSegment }) {
   if (segment.kind === "generated") {
     return (
       <span className="ms-marker mono">
-        <span className="ms-kind">generated</span>
-        <span className="ms-origin">{shortId(segment.reality_id)}</span>
+        <span className="ms-kind">Generated continuation</span>
+        <span className="ms-origin">from {shortId(segment.reality_id)}</span>
         {segment.token_span ? (
           <span className="ms-span">
-            tokens {segment.token_span.start}–{segment.token_span.end}
+            tokens {segment.token_span.start}-{segment.token_span.end}
           </span>
         ) : null}
       </span>
@@ -41,15 +30,15 @@ function Marker({ segment }: { segment: DocumentSegment }) {
   if (segment.kind === "edited") {
     return (
       <span className="ms-marker mono is-edited">
-        <span className="ms-kind">edited</span>
-        <span className="ms-origin">from {shortId(segment.reality_id)}</span>
-        <span className="ms-span">not exact tokens</span>
+        <span className="ms-kind">Edited from generation</span>
+        <span className="ms-origin">{shortId(segment.reality_id)}</span>
+        <span className="ms-span">no longer exact tokens</span>
       </span>
     );
   }
   return (
     <span className="ms-marker mono is-user">
-      <span className="ms-kind">written</span>
+      <span className="ms-kind">You wrote</span>
     </span>
   );
 }
@@ -62,10 +51,21 @@ export default function Manuscript({
   const [titleDraft, setTitleDraft] = useState<string | null>(null);
   const document = manuscript.document;
 
+  const bodyRef = useRef<HTMLDivElement | null>(null);
+  const segmentCount = document?.segments.length ?? 0;
+  const seenCount = useRef(segmentCount);
+  useEffect(() => {
+    if (segmentCount > seenCount.current) {
+      const last = bodyRef.current?.querySelector<HTMLElement>(".ms-seg:last-of-type");
+      last?.scrollIntoView({ block: "nearest", behavior: "smooth" });
+    }
+    seenCount.current = segmentCount;
+  }, [segmentCount]);
+
   if (manuscript.status === "loading" || manuscript.status === "idle") {
     return (
       <section className="manuscript" aria-label="Manuscript" aria-busy="true">
-        <p className="mono-plain ms-note">opening the manuscript…</p>
+        <p className="mono-plain ms-note">Opening the manuscript…</p>
       </section>
     );
   }
@@ -74,10 +74,10 @@ export default function Manuscript({
     return (
       <section className="manuscript" aria-label="Manuscript">
         <p className="mono-plain ms-note is-error">
-          the manuscript could not be opened — {manuscript.error ?? "the server did not say why"}
+          The manuscript could not be opened. {manuscript.error ?? "The server did not provide a reason."}
         </p>
         <button type="button" className="ghost" onClick={() => void manuscript.reload()}>
-          try again
+          Try again
         </button>
       </section>
     );
@@ -92,25 +92,33 @@ export default function Manuscript({
   return (
     <section className="manuscript" aria-label="Manuscript">
       <header className="ms-head">
-        <input
-          className="ms-title"
-          value={titleDraft ?? document.title}
-          aria-label="Document title"
-          onChange={(event) => setTitleDraft(event.target.value)}
-          onBlur={() => {
-            if (titleDraft !== null && titleDraft.trim() && titleDraft !== document.title) {
-              manuscript.rename(titleDraft.trim());
-            }
-            setTitleDraft(null);
-          }}
-        />
-        <span className="ms-meta mono">
-          rev {document.revision}
-          {manuscript.saving ? " · saving…" : manuscript.error ? " · unsaved" : " · saved"}
-        </span>
-        <a className="ms-export mono" href={documentExportUrl(document.document_id)} download>
-          export
-        </a>
+        <div className="ms-head-main">
+          <p className="ms-eyebrow mono">Manuscript</p>
+          <input
+            className="ms-title"
+            value={titleDraft ?? document.title}
+            aria-label="Document title"
+            onChange={(event) => setTitleDraft(event.target.value)}
+            onBlur={() => {
+              if (titleDraft !== null && titleDraft.trim() && titleDraft !== document.title) {
+                manuscript.rename(titleDraft.trim());
+              }
+              setTitleDraft(null);
+            }}
+          />
+          <p className="ms-byline">
+            A working manuscript. Generated continuations remain exact until you edit them.
+          </p>
+        </div>
+        <div className="ms-head-meta">
+          <span className="ms-meta mono-plain">
+            Revision {document.revision}
+            {manuscript.saving ? " · Saving…" : manuscript.error ? " · Unsaved changes" : " · Saved"}
+          </span>
+          <a className="ms-export mono" href={documentExportUrl(document.document_id)} download>
+            Export
+          </a>
+        </div>
       </header>
 
       {manuscript.error ? (
@@ -119,14 +127,20 @@ export default function Manuscript({
         </p>
       ) : null}
 
-      <div className="ms-body scroll">
+      <div
+        className="ms-body scroll"
+        ref={bodyRef}
+        tabIndex={0}
+        aria-label="Manuscript body"
+      >
         {document.segments.length === 0 ? (
           <div className="ms-empty">
-            <p className="mono">empty document</p>
+            <p className="ms-empty-kicker mono">Start writing</p>
+            <h2 className="ms-empty-title">This manuscript is where generations land.</h2>
             <p className="mono-plain">
-              Write a prompt below and generate — the result lands here as a segment that
-              remembers which Reality produced it. Text you type is marked as yours, and edited
-              generated text is marked as edited, because it stops being exact tokens.
+              Write an opening passage below and generate. The result appears here as a recorded
+              continuation. Text you add is marked as yours, and edited generated text is marked
+              as edited because it is no longer the exact generated token sequence.
             </p>
           </div>
         ) : null}
@@ -142,7 +156,6 @@ export default function Manuscript({
             >
               <div
                 className="ms-text prose"
-                // Only an unedited generated segment can be checked against stored ids.
                 data-select-source={exact ? segment.reality_id : undefined}
                 contentEditable
                 suppressContentEditableWarning
@@ -176,6 +189,10 @@ export default function Manuscript({
           );
         })}
       </div>
+      <footer className="ms-page-foot mono">
+        <span>Generated text remains exact until edited.</span>
+        <span>{document.segments.length} segments · revision {document.revision}</span>
+      </footer>
     </section>
   );
 }

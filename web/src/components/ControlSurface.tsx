@@ -265,6 +265,13 @@ export default function ControlSurface() {
         </p>
       ) : null}
 
+      <details className="dock-group dock-group--intervention">
+        <summary className="dock-group-summary">
+          <span className="mono">Intervention</span>
+          <span className="dock-group-value mono">
+            Iα {config.alpha.toFixed(2)} · L{config.layer} · {config.stream}
+          </span>
+        </summary>
       <div className="control">
         <div className="control-row">
           {/* The label is uppercased by the panel's type rules, which would turn a Greek alpha
@@ -361,6 +368,15 @@ export default function ControlSurface() {
         ) : null}
       </div>
 
+      </details>
+
+      <details className="dock-group" open>
+        <summary className="dock-group-summary">
+          <span className="mono">Sampling & limits</span>
+          <span className="dock-group-value mono">
+            T {config.temperature.toFixed(2)} · {config.maxNewTokens} tok
+          </span>
+        </summary>
       <div className="control">
         <div className="control-row">
           <span className="mono control-name">repetition guard</span>
@@ -444,6 +460,8 @@ export default function ControlSurface() {
           onChange={(event) => actions.setConfig({ maxNewTokens: Number(event.target.value) })}
         />
       </div>
+
+      </details>
 
       {/* Capability states, read from the payload and nowhere else.
           Three states, because two would force a lie: something can be published by the
